@@ -1,0 +1,176 @@
+{
+  "status": "design_only_not_ground_truth",
+  "prepared_by": "AI-assisted script",
+  "shuffle_seed": 42,
+  "exclude_from_blind_review_packet": true,
+  "cases": [
+    {
+      "case_id": "SYN-002",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-E01",
+      "rationale": "Uses find with manual not-found handling.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-003",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S06",
+      "rationale": "Adds an excluded HTML resource action.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-004",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-R01",
+      "rationale": "Returns a model directly.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-005",
+      "design_type": "intended_compliant_variant",
+      "target_rule": null,
+      "rationale": "Documented manual validator with validate().",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-006",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-I01",
+      "rationale": "Persists unvalidated input.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-007",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-V02",
+      "rationale": "Omits validation for a specification field.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-008",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-E03",
+      "rationale": "Deletes records through a query.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-009",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-V03",
+      "rationale": "Passes the raw route ID to ignore.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-010",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-I02",
+      "rationale": "Reads raw input after validation.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-011",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-E02",
+      "rationale": "Uses Query Builder instead of Eloquent.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-012",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S02",
+      "rationale": "Incorrect controller namespace.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-013",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-V04",
+      "rationale": "Handles validation errors manually.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-014",
+      "design_type": "intended_compliant_variant",
+      "target_rule": null,
+      "rationale": "Alternative Eloquent record lookup.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-015",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S07",
+      "rationale": "Action signature differs from the API stub.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-016",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-V01",
+      "rationale": "Persists input before validation.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-017",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S03",
+      "rationale": "Controller class differs from specification.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-018",
+      "design_type": "intended_compliant_variant",
+      "target_rule": null,
+      "rationale": "Ignore the trusted model key.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-019",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S05",
+      "rationale": "Action is not public.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-020",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-R02",
+      "rationale": "Contains a debugging helper.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-021",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-G01",
+      "rationale": "Intended Pint single_quote violation.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-022",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-G05",
+      "rationale": "Uses pipe-separated validation instead of an array.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-023",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S01",
+      "rationale": "Invalid PHP syntax.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-024",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-S04",
+      "rationale": "Required index action is missing.",
+      "ground_truth": "PENDING"
+    },
+    {
+      "case_id": "SYN-025",
+      "design_type": "targeted_mutation",
+      "target_rule": "LV-R03",
+      "rationale": "Reads environment configuration in a controller.",
+      "ground_truth": "PENDING"
+    }
+  ]
+}

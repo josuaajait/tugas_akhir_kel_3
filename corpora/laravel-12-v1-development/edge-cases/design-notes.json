@@ -1,0 +1,82 @@
+{
+  "status": "design_only_not_ground_truth",
+  "prepared_by": "AI-assisted script",
+  "source": "evaluation/laravel-development-t2/rule-review.md",
+  "exclude_from_blind_review_packet": true,
+  "shuffle_seed": 43,
+  "total_t2_limitations": 9,
+  "generated_cases": 8,
+  "not_applicable": [
+    {
+      "rule_id": "LV-V05",
+      "reason": "Optional fields are unsupported by the MVP contract.",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "EDGE-001",
+      "target_rule": "LV-E03",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Mass deletion is performed through a query variable.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-002",
+      "target_rule": "LV-R01",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Response does not explicitly call json or noContent.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-003",
+      "target_rule": "LV-I01",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Validated variable is overwritten before persistence.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-004",
+      "target_rule": "LV-V04",
+      "hypothesis": "potential_false_positive",
+      "rationale": "422 is a query value rather than a response status.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-005",
+      "target_rule": "LV-V01",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Validator exists but validation is never executed.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-006",
+      "target_rule": "LV-I02",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Raw input exception is broader than the draft rule.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-007",
+      "target_rule": "LV-V03",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Unique validation checks a different column.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    },
+    {
+      "case_id": "EDGE-008",
+      "target_rule": "LV-S07",
+      "hypothesis": "potential_false_negative",
+      "rationale": "Explicit return type outside the locked signature.",
+      "ground_truth": "PENDING",
+      "empirical_result": "NOT_TESTED"
+    }
+  ]
+}
