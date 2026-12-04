@@ -1,0 +1,1148 @@
+{
+  "run_id": "20261204T083143Z_loop_5213303ac273492690a18055b01438b5",
+  "status": "BELUM LOLOS",
+  "stop_reason": "max_revisions",
+  "revision_count": 3,
+  "attempts": [
+    {
+      "iteration": 0,
+      "dynamic_status": "PASSED_INTERNAL",
+      "findings": [
+        {
+          "source": "laravel",
+          "check": "LV-G05",
+          "location": {
+            "method": "store",
+            "line": 19
+          },
+          "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+          "evidence": "'title' => 'required|string|max:80'",
+          "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+          "id": "F-01"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G05",
+          "location": {
+            "method": "store",
+            "line": 20
+          },
+          "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+          "evidence": "'pages' => 'required|integer|min:1|max:5000'",
+          "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+          "id": "F-02"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G05",
+          "location": {
+            "method": "update",
+            "line": 48
+          },
+          "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+          "evidence": "'title' => 'required|string|max:80'",
+          "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+          "id": "F-03"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G05",
+          "location": {
+            "method": "update",
+            "line": 49
+          },
+          "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+          "evidence": "'pages' => 'required|integer|min:1|max:5000'",
+          "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+          "id": "F-04"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "show",
+            "line": 28
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "No findOrFail()/firstOrFail() call.",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-05"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "show",
+            "line": 30
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "Book :: find ( $id ) ; if",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-06"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "update",
+            "line": 39
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "No findOrFail()/firstOrFail() call.",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-07"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "update",
+            "line": 41
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "Book :: find ( $id ) ; if",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-08"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "destroy",
+            "line": 57
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "No findOrFail()/firstOrFail() call.",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-09"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-E01",
+          "location": {
+            "method": "destroy",
+            "line": 59
+          },
+          "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+          "evidence": "Book :: find ( $id ) ; if",
+          "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+          "id": "F-10"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "blank_line_before_statement"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n@@ -29,7 +30,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -40,7 +41,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -58,7 +59,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -66,4 +67,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-11"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "not_operator_with_successor_space"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n@@ -29,7 +30,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -40,7 +41,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -58,7 +59,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -66,4 +67,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-12"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "ordered_imports"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n@@ -29,7 +30,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -40,7 +41,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -58,7 +59,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -66,4 +67,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-13"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "single_blank_line_at_eof"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n@@ -29,7 +30,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -40,7 +41,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -58,7 +59,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -66,4 +67,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-14"
+        }
+      ],
+      "prompt_sha256": "ac67ac6b1b204a4de418e8586f7c0843dffa7dc3ee2ab86d0c4321733f07fb69",
+      "model_called": true,
+      "model_request": {
+        "options": {
+          "temperature": 0.2,
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 4096
+        },
+        "timeout_seconds": 300,
+        "transport_attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "elapsed_seconds": 106.428325
+          }
+        ]
+      },
+      "code_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+      "static": {
+        "ruleset": "laravel-12-v1",
+        "status": "RULES_FAIL",
+        "structure_ok": true,
+        "dynamic_tests": "not_run",
+        "findings": [
+          {
+            "source": "laravel",
+            "check": "LV-G05",
+            "location": {
+              "method": "store",
+              "line": 19
+            },
+            "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+            "evidence": "'title' => 'required|string|max:80'",
+            "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-G05",
+            "location": {
+              "method": "store",
+              "line": 20
+            },
+            "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+            "evidence": "'pages' => 'required|integer|min:1|max:5000'",
+            "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-G05",
+            "location": {
+              "method": "update",
+              "line": 48
+            },
+            "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+            "evidence": "'title' => 'required|string|max:80'",
+            "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-G05",
+            "location": {
+              "method": "update",
+              "line": 49
+            },
+            "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+            "evidence": "'pages' => 'required|integer|min:1|max:5000'",
+            "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "show",
+              "line": 28
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "No findOrFail()/firstOrFail() call.",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "show",
+              "line": 30
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "Book :: find ( $id ) ; if",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "update",
+              "line": 39
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "No findOrFail()/firstOrFail() call.",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "update",
+              "line": 41
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "Book :: find ( $id ) ; if",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "destroy",
+              "line": 57
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "No findOrFail()/firstOrFail() call.",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          },
+          {
+            "source": "laravel",
+            "check": "LV-E01",
+            "location": {
+              "method": "destroy",
+              "line": 59
+            },
+            "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+            "evidence": "Book :: find ( $id ) ; if",
+            "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+          }
+        ]
+      },
+      "dynamic": {
+        "status": "PASSED_INTERNAL",
+        "reason": "all_tests_passed",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-686702bafa6249a0a74369c197e38d74",
+        "created_at": "2026-12-04T08:33:43.781786+00:00",
+        "image": "critic-resource-books:dev",
+        "mode": "candidate",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-686702bafa6249a0a74369c197e38d74",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=768m",
+          "--cpus=1",
+          "--pids-limit=128",
+          "--tmpfs",
+          "/work:rw,nosuid,nodev,size=512m,mode=1777",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-686702bafa6249a0a74369c197e38d74\\candidate.php,dst=/input/controller.php,readonly",
+          "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+          "resource-candidate"
+        ],
+        "timeout_seconds": 120,
+        "expected_tests": 12,
+        "candidate_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+        "image_id": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "exit_code": 0,
+        "summary": {
+          "status": "PASSED",
+          "total": 12,
+          "passed": 12,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "test_index_returns_records_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_store_persists_payload_and_preserves_other",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_show_returns_requested_record_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_update_changes_only_target",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_destroy_removes_only_target_and_returns_empty_204",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            }
+          ]
+        },
+        "cleanup_exit_code": 0,
+        "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-1cdcbe5037144707b92fb0a36a383642"
+      },
+      "style": {
+        "status": "FAILED_STYLE",
+        "reason": "style_checked",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-82ed20c3c40e4c4bb82b858a7fc24d7e",
+        "created_at": "2026-12-04T08:33:47.810943+00:00",
+        "image": "critic-pint:dev",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-pint-82ed20c3c40e4c4bb82b858a7fc24d7e",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=256m",
+          "--cpus=1",
+          "--pids-limit=64",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-82ed20c3c40e4c4bb82b858a7fc24d7e\\BookController.php,dst=/input/BookController.php,readonly",
+          "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+          "--test",
+          "--no-config",
+          "--preset=laravel",
+          "--format=json",
+          "-v",
+          "--no-ansi",
+          "/input/BookController.php"
+        ],
+        "timeout_seconds": 120,
+        "candidate_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+        "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "exit_code": 1,
+        "fixers": [
+          "blank_line_before_statement",
+          "not_operator_with_successor_space",
+          "ordered_imports",
+          "single_blank_line_at_eof"
+        ],
+        "diff": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n@@ -29,7 +30,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -40,7 +41,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -58,7 +59,7 @@\n     {\n         $book = Book::find($id);\n \n-        if (!$book) {\n+        if (! $book) {\n             return response()->json(['error' => 'Book not found'], 404);\n         }\n \n@@ -66,4 +67,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+        "cleanup_exit_code": 0
+      },
+      "style_status": "FAILED_STYLE",
+      "elapsed_seconds": 125.228747
+    },
+    {
+      "iteration": 1,
+      "dynamic_status": "PASSED_INTERNAL",
+      "findings": [
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "blank_line_before_statement"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-01"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "ordered_imports"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-02"
+        }
+      ],
+      "prompt_sha256": "9ac08c1226de09b805f850186beb0812bf889083a9400f5eb64b9c39bcfc6fc7",
+      "model_called": true,
+      "model_request": {
+        "options": {
+          "temperature": 0.2,
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 4096
+        },
+        "timeout_seconds": 300,
+        "transport_attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "elapsed_seconds": 110.909299
+          }
+        ]
+      },
+      "code_sha256": "67dbdbe82beed59ed027d1e3b06372868735dbe6e6f3e1eccc0fddad2486bbbc",
+      "static": {
+        "ruleset": "laravel-12-v1",
+        "status": "RULES_PASSED",
+        "structure_ok": true,
+        "dynamic_tests": "not_run",
+        "findings": []
+      },
+      "dynamic": {
+        "status": "PASSED_INTERNAL",
+        "reason": "all_tests_passed",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-2ac0cea8b184470b9e10726214551076",
+        "created_at": "2026-12-04T08:35:46.394305+00:00",
+        "image": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "mode": "candidate",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-2ac0cea8b184470b9e10726214551076",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=768m",
+          "--cpus=1",
+          "--pids-limit=128",
+          "--tmpfs",
+          "/work:rw,nosuid,nodev,size=512m,mode=1777",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-2ac0cea8b184470b9e10726214551076\\candidate.php,dst=/input/controller.php,readonly",
+          "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+          "resource-candidate"
+        ],
+        "timeout_seconds": 120,
+        "expected_tests": 12,
+        "candidate_sha256": "67dbdbe82beed59ed027d1e3b06372868735dbe6e6f3e1eccc0fddad2486bbbc",
+        "image_id": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "exit_code": 0,
+        "summary": {
+          "status": "PASSED",
+          "total": 12,
+          "passed": 12,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "test_index_returns_records_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_store_persists_payload_and_preserves_other",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_show_returns_requested_record_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_update_changes_only_target",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_destroy_removes_only_target_and_returns_empty_204",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            }
+          ]
+        },
+        "cleanup_exit_code": 0,
+        "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-a6e854927d504a4f82fbdc29a89b946d"
+      },
+      "style": {
+        "status": "FAILED_STYLE",
+        "reason": "style_checked",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-99c2669f7765474984d3ffa21e2ecf65",
+        "created_at": "2026-12-04T08:35:50.490071+00:00",
+        "image": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-pint-99c2669f7765474984d3ffa21e2ecf65",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=256m",
+          "--cpus=1",
+          "--pids-limit=64",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-99c2669f7765474984d3ffa21e2ecf65\\BookController.php,dst=/input/BookController.php,readonly",
+          "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+          "--test",
+          "--no-config",
+          "--preset=laravel",
+          "--format=json",
+          "-v",
+          "--no-ansi",
+          "/input/BookController.php"
+        ],
+        "timeout_seconds": 120,
+        "candidate_sha256": "67dbdbe82beed59ed027d1e3b06372868735dbe6e6f3e1eccc0fddad2486bbbc",
+        "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "exit_code": 1,
+        "fixers": [
+          "blank_line_before_statement",
+          "ordered_imports"
+        ],
+        "diff": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+        "cleanup_exit_code": 0
+      },
+      "style_status": "FAILED_STYLE",
+      "elapsed_seconds": 122.499535
+    },
+    {
+      "iteration": 2,
+      "dynamic_status": "PASSED_INTERNAL",
+      "findings": [
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "no_whitespace_in_blank_line"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `no_whitespace_in_blank_line`: Remove trailing whitespace at the end of blank lines. Configuration: true. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n-        \n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-01"
+        },
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "ordered_imports"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n-        \n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-02"
+        }
+      ],
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "model_called": true,
+      "model_request": {
+        "options": {
+          "temperature": 0.2,
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 4096
+        },
+        "timeout_seconds": 300,
+        "transport_attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "elapsed_seconds": 101.641701
+          }
+        ]
+      },
+      "code_sha256": "75fb720046c65308a83c5265ba885de0cc8e99be9ccad4d60a12edd0459bc8df",
+      "static": {
+        "ruleset": "laravel-12-v1",
+        "status": "RULES_PASSED",
+        "structure_ok": true,
+        "dynamic_tests": "not_run",
+        "findings": []
+      },
+      "dynamic": {
+        "status": "PASSED_INTERNAL",
+        "reason": "all_tests_passed",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-8467b921d0764c9caa52cb7217df2f03",
+        "created_at": "2026-12-04T08:37:39.082308+00:00",
+        "image": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "mode": "candidate",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-8467b921d0764c9caa52cb7217df2f03",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=768m",
+          "--cpus=1",
+          "--pids-limit=128",
+          "--tmpfs",
+          "/work:rw,nosuid,nodev,size=512m,mode=1777",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-8467b921d0764c9caa52cb7217df2f03\\candidate.php,dst=/input/controller.php,readonly",
+          "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+          "resource-candidate"
+        ],
+        "timeout_seconds": 120,
+        "expected_tests": 12,
+        "candidate_sha256": "75fb720046c65308a83c5265ba885de0cc8e99be9ccad4d60a12edd0459bc8df",
+        "image_id": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "exit_code": 0,
+        "summary": {
+          "status": "PASSED",
+          "total": 12,
+          "passed": 12,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "test_index_returns_records_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_store_persists_payload_and_preserves_other",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_show_returns_requested_record_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_update_changes_only_target",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_destroy_removes_only_target_and_returns_empty_204",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            }
+          ]
+        },
+        "cleanup_exit_code": 0,
+        "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-af1ce5c534634d949aba4b1c1593c52f"
+      },
+      "style": {
+        "status": "FAILED_STYLE",
+        "reason": "style_checked",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-42152054e24740d8bbc417f1c4f9844e",
+        "created_at": "2026-12-04T08:37:43.075608+00:00",
+        "image": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-pint-42152054e24740d8bbc417f1c4f9844e",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=256m",
+          "--cpus=1",
+          "--pids-limit=64",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-42152054e24740d8bbc417f1c4f9844e\\BookController.php,dst=/input/BookController.php,readonly",
+          "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+          "--test",
+          "--no-config",
+          "--preset=laravel",
+          "--format=json",
+          "-v",
+          "--no-ansi",
+          "/input/BookController.php"
+        ],
+        "timeout_seconds": 120,
+        "candidate_sha256": "75fb720046c65308a83c5265ba885de0cc8e99be9ccad4d60a12edd0459bc8df",
+        "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "exit_code": 1,
+        "fixers": [
+          "no_whitespace_in_blank_line",
+          "ordered_imports"
+        ],
+        "diff": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $books = Book::all();\n-        \n+\n         return response()->json(['data' => $books], 200);\n     }\n \n",
+        "cleanup_exit_code": 0
+      },
+      "style_status": "FAILED_STYLE",
+      "elapsed_seconds": 112.297231
+    },
+    {
+      "iteration": 3,
+      "dynamic_status": "PASSED_INTERNAL",
+      "findings": [
+        {
+          "source": "laravel",
+          "check": "LV-G01",
+          "location": {
+            "class": "BookController",
+            "pint_rule": "ordered_imports"
+          },
+          "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+          "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n",
+          "documentation": "https://laravel.com/docs/12.x/pint#presets",
+          "id": "F-01"
+        }
+      ],
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "model_called": true,
+      "model_request": {
+        "options": {
+          "temperature": 0.2,
+          "seed": 42,
+          "num_ctx": 8192,
+          "num_predict": 4096
+        },
+        "timeout_seconds": 300,
+        "transport_attempts": [
+          {
+            "attempt": 1,
+            "outcome": "ok",
+            "elapsed_seconds": 98.768674
+          }
+        ]
+      },
+      "code_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+      "static": {
+        "ruleset": "laravel-12-v1",
+        "status": "RULES_PASSED",
+        "structure_ok": true,
+        "dynamic_tests": "not_run",
+        "findings": []
+      },
+      "dynamic": {
+        "status": "PASSED_INTERNAL",
+        "reason": "all_tests_passed",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-a5f23ee308a1420aa3841df11aad7f94",
+        "created_at": "2026-12-04T08:39:28.571801+00:00",
+        "image": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "mode": "candidate",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-a5f23ee308a1420aa3841df11aad7f94",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=768m",
+          "--cpus=1",
+          "--pids-limit=128",
+          "--tmpfs",
+          "/work:rw,nosuid,nodev,size=512m,mode=1777",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-a5f23ee308a1420aa3841df11aad7f94\\candidate.php,dst=/input/controller.php,readonly",
+          "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+          "resource-candidate"
+        ],
+        "timeout_seconds": 120,
+        "expected_tests": 12,
+        "candidate_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+        "image_id": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+        "exit_code": 0,
+        "summary": {
+          "status": "PASSED",
+          "total": 12,
+          "passed": 12,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0,
+          "cases": [
+            {
+              "name": "test_index_returns_records_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_store_persists_payload_and_preserves_other",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_show_returns_requested_record_without_mutation",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_update_changes_only_target",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_destroy_removes_only_target_and_returns_empty_204",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"store_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_required_field_rejection_preserves_data with data set \"update_pages\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            },
+            {
+              "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+              "class": "Tests.Feature.ResourceContractTest",
+              "outcome": "passed",
+              "evidence": ""
+            }
+          ]
+        },
+        "cleanup_exit_code": 0,
+        "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-11c60eb21cee4d518ac29fcaaea4d837"
+      },
+      "style": {
+        "status": "FAILED_STYLE",
+        "reason": "style_checked",
+        "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-1d132b58276a458082d613c0c21edf0a",
+        "created_at": "2026-12-04T08:39:32.482873+00:00",
+        "image": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "command": [
+          "docker",
+          "run",
+          "--name",
+          "critic-pint-1d132b58276a458082d613c0c21edf0a",
+          "--pull=never",
+          "--network=none",
+          "--read-only",
+          "--log-driver=none",
+          "--cap-drop=ALL",
+          "--security-opt=no-new-privileges",
+          "--user=10001:10001",
+          "--memory=256m",
+          "--cpus=1",
+          "--pids-limit=64",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+          "--mount",
+          "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-1d132b58276a458082d613c0c21edf0a\\BookController.php,dst=/input/BookController.php,readonly",
+          "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+          "--test",
+          "--no-config",
+          "--preset=laravel",
+          "--format=json",
+          "-v",
+          "--no-ansi",
+          "/input/BookController.php"
+        ],
+        "timeout_seconds": 120,
+        "candidate_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+        "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+        "exit_code": 1,
+        "fixers": [
+          "ordered_imports"
+        ],
+        "diff": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n",
+        "cleanup_exit_code": 0
+      },
+      "style_status": "FAILED_STYLE",
+      "elapsed_seconds": 109.493255
+    }
+  ]
+}

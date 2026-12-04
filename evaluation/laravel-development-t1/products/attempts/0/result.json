@@ -1,0 +1,575 @@
+{
+  "iteration": 0,
+  "dynamic_status": "PASSED_INTERNAL",
+  "findings": [
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 19
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'name' => 'required|string|max:100'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-01"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 20
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'price' => 'required|integer|min:0'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-02"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 21
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'sku' => 'required|string|unique:products,sku'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-03"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 49
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'name' => 'required|string|max:100'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-04"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 50
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'price' => 'required|integer|min:0'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-05"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 51
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'sku' => 'required|string|unique:products,sku,' . $product -> id",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-06"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-V03",
+      "location": {
+        "method": "update",
+        "line": 51
+      },
+      "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore().",
+      "evidence": "'sku' => 'required|string|unique:products,sku,' . $product -> id",
+      "documentation": "https://laravel.com/docs/12.x/validation#rule-unique",
+      "id": "F-07"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 29
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-08"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 31
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Product :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-09"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 40
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-10"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 42
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Product :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-11"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 59
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-12"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 61
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Product :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-13"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "blank_line_before_statement"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validated",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-14"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "concat_space"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validated",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-15"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "not_operator_with_successor_space"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validated",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-16"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validated",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-17"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "single_blank_line_at_eof"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validated",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-18"
+    }
+  ],
+  "prompt_sha256": "a58e51bbf5692be90edb77fc276f901c1833b896d5bf23852bb6c04ada93abd7",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 123.29195
+      }
+    ]
+  },
+  "code_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+  "static": {
+    "ruleset": "laravel-12-v1",
+    "status": "RULES_FAIL",
+    "structure_ok": true,
+    "dynamic_tests": "not_run",
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'name' => 'required|string|max:100'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'price' => 'required|integer|min:0'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'sku' => 'required|string|unique:products,sku'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'name' => 'required|string|max:100'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'price' => 'required|integer|min:0'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'sku' => 'required|string|unique:products,sku,' . $product -> id",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore().",
+        "evidence": "'sku' => 'required|string|unique:products,sku,' . $product -> id",
+        "documentation": "https://laravel.com/docs/12.x/validation#rule-unique"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 29
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Product :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 40
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Product :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Product :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      }
+    ]
+  },
+  "dynamic": {
+    "status": "PASSED_INTERNAL",
+    "reason": "all_tests_passed",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\harness\\critic-35f971822cdd436287989a1774164f54",
+    "created_at": "2026-12-04T08:13:51.980650+00:00",
+    "image": "critic-laravel:dev",
+    "mode": "candidate",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-35f971822cdd436287989a1774164f54",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=768m",
+      "--cpus=1",
+      "--pids-limit=128",
+      "--tmpfs",
+      "/work:rw,nosuid,nodev,size=512m,mode=1777",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\harness\\critic-35f971822cdd436287989a1774164f54\\candidate.php,dst=/input/controller.php,readonly",
+      "sha256:6b75a05376acc09e0bf0be75c58ab7bcddb0bf5beaafb60975ed81079d87cc7c",
+      "candidate"
+    ],
+    "timeout_seconds": 120,
+    "expected_tests": 14,
+    "candidate_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+    "image_id": "sha256:6b75a05376acc09e0bf0be75c58ab7bcddb0bf5beaafb60975ed81079d87cc7c",
+    "exit_code": 0,
+    "summary": {
+      "status": "PASSED",
+      "total": 14,
+      "passed": 14,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_index_returns_records_without_changing_data",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_store_persists_one_record_and_preserves_other_records",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_show_returns_target_without_changing_data",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_update_changes_only_target",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_destroy_removes_only_target_and_returns_empty_body",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_name\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_price\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_sku\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_name\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_price\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_sku\"",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_changing_data with data set #0",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_changing_data with data set #1",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_changing_data with data set #2",
+          "class": "Tests.Feature.ProductsContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        }
+      ]
+    },
+    "cleanup_exit_code": 0,
+    "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\harness\\critic-d8a456d093494e33b8eb357e76f41cfd"
+  },
+  "style": {
+    "status": "FAILED_STYLE",
+    "reason": "style_checked",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-01cb252983104afeb9fc4dd709afecb4",
+    "created_at": "2026-12-04T08:13:56.095568+00:00",
+    "image": "critic-pint:dev",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-pint-01cb252983104afeb9fc4dd709afecb4",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=256m",
+      "--cpus=1",
+      "--pids-limit=64",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-01cb252983104afeb9fc4dd709afecb4\\ProductController.php,dst=/input/ProductController.php,readonly",
+      "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+      "--test",
+      "--no-config",
+      "--preset=laravel",
+      "--format=json",
+      "-v",
+      "--no-ansi",
+      "/input/ProductController.php"
+    ],
+    "timeout_seconds": 120,
+    "candidate_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+    "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "exit_code": 1,
+    "fixers": [
+      "blank_line_before_statement",
+      "concat_space",
+      "not_operator_with_successor_space",
+      "ordered_imports",
+      "single_blank_line_at_eof"
+    ],
+    "diff": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -48,7 +49,7 @@\n         $validatedData = $request->validate([\n             'name' => 'required|string|max:100',\n             'price' => 'required|integer|min:0',\n-            'sku' => 'required|string|unique:products,sku,' . $product->id,\n+            'sku' => 'required|string|unique:products,sku,'.$product->id,\n         ]);\n \n         $product->update($validatedData);\n@@ -60,7 +61,7 @@\n     {\n         $product = Product::find($id);\n \n-        if (!$product) {\n+        if (! $product) {\n             return response()->json(['error' => 'Product not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+    "cleanup_exit_code": 0
+  },
+  "style_status": "FAILED_STYLE",
+  "elapsed_seconds": 140.554723
+}

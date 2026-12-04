@@ -1,0 +1,31 @@
+{
+  "iteration": 2,
+  "status": "FAIL",
+  "total_findings": 2,
+  "findings": [
+    {
+      "id": "F-01",
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "blank_line_before_statement"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets"
+    },
+    {
+      "id": "F-02",
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets"
+    }
+  ]
+}

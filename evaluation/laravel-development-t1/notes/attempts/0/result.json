@@ -1,0 +1,548 @@
+{
+  "iteration": 0,
+  "dynamic_status": "FAILED_INTERNAL",
+  "findings": [
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "destroy"
+      },
+      "explanation": "Pemeriksaan perilaku destroy gagal pada test_destroy_removes_only_target_and_returns_empty_204.",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_destroy_removes_only_target_and_returns_empty_204\nExpected response status code [204] but received 500.\nFailed asserting that 500 is identical to 204.\n\nThe following exception occurred during the last request:\n\nBadMethodCallException: Method Illuminate\\Routing\\ResponseFactory::status does not exist. in /work/app/vendor/laravel/framework/src/Illuminate/Macroable/Traits/Macroable.php:117",
+      "id": "F-01"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 19
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'title' => 'required|string|min:1|max:100'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-02"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 20
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'content' => 'required|string|min:1|max:256'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-03"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 21
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'priority' => 'required|integer|min:1|max:5'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-04"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 49
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'title' => 'required|string|min:1|max:100'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-05"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 50
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'content' => 'required|string|min:1|max:256'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-06"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 51
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'priority' => 'required|integer|min:1|max:5'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-07"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 29
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-08"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 31
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Note :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-09"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 40
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-10"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 42
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Note :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-11"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 59
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-12"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 61
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Note :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-13"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "blank_line_before_statement"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -60,7 +61,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->status(204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-14"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "not_operator_with_successor_space"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -60,7 +61,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->status(204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-15"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -60,7 +61,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->status(204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-16"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "single_blank_line_at_eof"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -60,7 +61,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->status(204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-17"
+    }
+  ],
+  "prompt_sha256": "db190bebcf40de3c18b7abf065cbe8b5cb326e739cdef94e6977e498e28fa3ec",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 103.035992
+      }
+    ]
+  },
+  "code_sha256": "452d34c690551627e4d18274b3f3278b362eb3786556a3b119a787a52be602a3",
+  "static": {
+    "ruleset": "laravel-12-v1",
+    "status": "RULES_FAIL",
+    "structure_ok": true,
+    "dynamic_tests": "not_run",
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'title' => 'required|string|min:1|max:100'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'content' => 'required|string|min:1|max:256'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'priority' => 'required|integer|min:1|max:5'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'title' => 'required|string|min:1|max:100'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'content' => 'required|string|min:1|max:256'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+        "evidence": "'priority' => 'required|integer|min:1|max:5'",
+        "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 29
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Note :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 40
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Note :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "No findOrFail()/firstOrFail() call.",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+        "evidence": "Note :: find ( $id ) ; if",
+        "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+      }
+    ]
+  },
+  "dynamic": {
+    "status": "FAILED_INTERNAL",
+    "reason": "tests_failed",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-250c379556f341d39f8c7d622b51f7df",
+    "created_at": "2026-12-04T08:57:02.003113+00:00",
+    "image": "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+    "mode": "candidate",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-250c379556f341d39f8c7d622b51f7df",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=768m",
+      "--cpus=1",
+      "--pids-limit=128",
+      "--tmpfs",
+      "/work:rw,nosuid,nodev,size=512m,mode=1777",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-250c379556f341d39f8c7d622b51f7df\\candidate.php,dst=/input/controller.php,readonly",
+      "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+      "resource-candidate"
+    ],
+    "timeout_seconds": 120,
+    "expected_tests": 14,
+    "candidate_sha256": "452d34c690551627e4d18274b3f3278b362eb3786556a3b119a787a52be602a3",
+    "image_id": "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+    "exit_code": 1,
+    "summary": {
+      "status": "FAILED",
+      "total": 14,
+      "passed": 13,
+      "failure": 1,
+      "error": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_index_returns_records_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_store_persists_payload_and_preserves_other",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_show_returns_requested_record_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_update_changes_only_target",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_destroy_removes_only_target_and_returns_empty_204",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "failure",
+          "evidence": "\nTests\\Feature\\ResourceContractTest::test_destroy_removes_only_target_and_returns_empty_204\nExpected response status code [204] but received 500.\nFailed asserting that 500 is identical to 204.\n\nThe following exception occurred during the last request:\n\nBadMethodCallException: Method Illuminate\\Routing\\ResponseFactory::status does not exist. in /work/app/vendor/laravel/framework/src/Illuminate/Macroable/Traits/Macroable.php:117\nStack trace:\n#0 /work/app/app/Http/Controllers/NoteController.php(69): Illuminate\\Routing\\ResponseFactory->__call('status', Array)\n#1 /work/app/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(46): App\\Http\\Controllers\\NoteController->destroy('1')\n#2 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php(265): Illuminate\\Routing\\ControllerDispatcher->dispatch(Object(Illuminate\\Routing\\Route), Object(App\\Http\\Controllers\\NoteController), 'destroy')\n#3 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Route.php(211): Illuminate\\Routing\\Route->runController()\n#4 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php(822): Illuminate\\Routing\\Route->run()\n#5 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Routing\\Router->Illuminate\\Routing\\{closure}(Object(Illuminate\\Http\\Request))\n#6 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(50): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#7 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Routing\\Middleware\\SubstituteBindings->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#8 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#9 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php(821): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))\n#10 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php(800): Illuminate\\Routing\\Router->runRouteWithinStack(Object(Illuminate\\Routing\\Route), Object(Illuminate\\Http\\Request))\n#11 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php(764): Illuminate\\Routing\\Router->runRoute(Object(Illuminate\\Http\\Request), Object(Illuminate\\Routing\\Route))\n#12 /work/app/vendor/laravel/framework/src/Illuminate/Routing/Router.php(753): Illuminate\\Routing\\Router->dispatchToRoute(Object(Illuminate\\Http\\Request))\n#13 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\\Routing\\Router->dispatch(Object(Illuminate\\Http\\Request))\n#14 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\\Foundation\\Http\\Kernel->Illuminate\\Foundation\\Http\\{closure}(Object(Illuminate\\Http\\Request))\n#15 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#16 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#17 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\ConvertEmptyStringsToNull->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#18 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#19 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\\Foundation\\Http\\Middleware\\TransformsRequest->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#20 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\TrimStrings->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#21 /work/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#22 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePostSize->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#23 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(109): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#24 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\PreventRequestsDuringMaintenance->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#25 /work/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(74): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#26 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\HandleCors->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#27 /work/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#28 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\TrustProxies->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#29 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#30 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Foundation\\Http\\Middleware\\InvokeDeferredCallbacks->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#31 /work/app/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#32 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\\Http\\Middleware\\ValidatePathEncoding->handle(Object(Illuminate\\Http\\Request), Object(Closure))\n#33 /work/app/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\\Pipeline\\Pipeline->Illuminate\\Pipeline\\{closure}(Object(Illuminate\\Http\\Request))\n#34 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\\Pipeline\\Pipeline->then(Object(Closure))\n#35 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\\Foundation\\Http\\Kernel->sendRequestThroughRouter(Object(Illuminate\\Http\\Request))\n#36 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\\Foundation\\Http\\Kernel->handle(Object(Illuminate\\Http\\Request))\n#37 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(573): Illuminate\\Foundation\\Testing\\TestCase->call('DELETE', '/api/notes/1', Array, Array, Array, Array, '[]')\n#38 /work/app/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(501): Illuminate\\Foundation\\Testing\\TestCase->json('DELETE', '/api/notes/1', Array, Array, 0)\n#39 /work/app/tests/Feature/ResourceContractTest.php(64): Illuminate\\Foundation\\Testing\\TestCase->deleteJson('/api/notes/1')\n#40 /work/app/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): Tests\\Feature\\ResourceContractTest->test_destroy_removes_only_target_and_returns_empty_204()\n#41 /work/app/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\\Framework\\TestCase->runTest()\n#42 /work/app/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(87): PHPUnit\\Framework\\TestCase->runBare()\n#43 /work/app/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\\Framework\\TestRunner->run(Object(Tests\\Feature\\ResourceContractTest))\n#44 /work/app/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestCase->run()\n#45 /work/app/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()\n#46 /work/app/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\\Framework\\TestSuite->run()\n#47 /work/app/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\\Framework\\TestSuite->run()\n#48 /work/app/vendor/phpunit/phpunit/src/TextUI/Application.php(211): PHPUnit\\TextUI\\TestRunner->run(Object(PHPUnit\\TextUI\\Configuration\\Configuration), Object(PHPUnit\\Runner\\ResultCache\\NullResultCache), Object(PHPUnit\\Framework\\TestSuite))\n#49 /work/app/vendor/phpunit/phpunit/phpunit(104): PHPUnit\\TextUI\\Application->run(Array)\n#50 /work/app/vendor/bin/phpunit(122): include('/work/app/vendo...')\n#51 {main}\n\n----------------------------------------------------------------------------------\n\nMethod Illuminate\\Routing\\ResponseFactory::status does not exist.\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:47\n/work/app/tests/Feature/ResourceContractTest.php:64"
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_content\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_priority\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_content\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_priority\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        }
+      ]
+    },
+    "cleanup_exit_code": 0,
+    "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-2fb9f6d15e224e8fbbdcbd1264e66cef"
+  },
+  "style": {
+    "status": "FAILED_STYLE",
+    "reason": "style_checked",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\pint\\critic-pint-aa57f4362edf4b96960374791b617176",
+    "created_at": "2026-12-04T08:57:04.106731+00:00",
+    "image": "critic-pint:dev",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-pint-aa57f4362edf4b96960374791b617176",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=256m",
+      "--cpus=1",
+      "--pids-limit=64",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\pint\\critic-pint-aa57f4362edf4b96960374791b617176\\NoteController.php,dst=/input/NoteController.php,readonly",
+      "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+      "--test",
+      "--no-config",
+      "--preset=laravel",
+      "--format=json",
+      "-v",
+      "--no-ansi",
+      "/input/NoteController.php"
+    ],
+    "timeout_seconds": 120,
+    "candidate_sha256": "452d34c690551627e4d18274b3f3278b362eb3786556a3b119a787a52be602a3",
+    "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "exit_code": 1,
+    "fixers": [
+      "blank_line_before_statement",
+      "not_operator_with_successor_space",
+      "ordered_imports",
+      "single_blank_line_at_eof"
+    ],
+    "diff": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n@@ -30,7 +31,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -41,7 +42,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -60,7 +61,7 @@\n     {\n         $note = Note::find($id);\n \n-        if (!$note) {\n+        if (! $note) {\n             return response()->json(['error' => 'Note not found'], 404);\n         }\n \n@@ -68,4 +69,4 @@\n \n         return response()->status(204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+    "cleanup_exit_code": 0
+  },
+  "style_status": "FAILED_STYLE",
+  "elapsed_seconds": 111.068779
+}

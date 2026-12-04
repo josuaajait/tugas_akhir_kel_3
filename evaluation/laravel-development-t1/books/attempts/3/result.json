@@ -1,0 +1,211 @@
+{
+  "iteration": 3,
+  "dynamic_status": "PASSED_INTERNAL",
+  "findings": [
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "BookController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-01"
+    }
+  ],
+  "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 98.768674
+      }
+    ]
+  },
+  "code_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+  "static": {
+    "ruleset": "laravel-12-v1",
+    "status": "RULES_PASSED",
+    "structure_ok": true,
+    "dynamic_tests": "not_run",
+    "findings": []
+  },
+  "dynamic": {
+    "status": "PASSED_INTERNAL",
+    "reason": "all_tests_passed",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-a5f23ee308a1420aa3841df11aad7f94",
+    "created_at": "2026-12-04T08:39:28.571801+00:00",
+    "image": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+    "mode": "candidate",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-a5f23ee308a1420aa3841df11aad7f94",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=768m",
+      "--cpus=1",
+      "--pids-limit=128",
+      "--tmpfs",
+      "/work:rw,nosuid,nodev,size=512m,mode=1777",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-a5f23ee308a1420aa3841df11aad7f94\\candidate.php,dst=/input/controller.php,readonly",
+      "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+      "resource-candidate"
+    ],
+    "timeout_seconds": 120,
+    "expected_tests": 12,
+    "candidate_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+    "image_id": "sha256:f08b2f110c78fa2c0788fc1155d1d4ce13aba51f614c385674fec4de4f393965",
+    "exit_code": 0,
+    "summary": {
+      "status": "PASSED",
+      "total": 12,
+      "passed": 12,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_index_returns_records_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_store_persists_payload_and_preserves_other",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_show_returns_requested_record_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_update_changes_only_target",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_destroy_removes_only_target_and_returns_empty_204",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_pages\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_pages\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        }
+      ]
+    },
+    "cleanup_exit_code": 0,
+    "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\resource-harness\\critic-11c60eb21cee4d518ac29fcaaea4d837"
+  },
+  "style": {
+    "status": "FAILED_STYLE",
+    "reason": "style_checked",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-1d132b58276a458082d613c0c21edf0a",
+    "created_at": "2026-12-04T08:39:32.482873+00:00",
+    "image": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-pint-1d132b58276a458082d613c0c21edf0a",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=256m",
+      "--cpus=1",
+      "--pids-limit=64",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\pint\\critic-pint-1d132b58276a458082d613c0c21edf0a\\BookController.php,dst=/input/BookController.php,readonly",
+      "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+      "--test",
+      "--no-config",
+      "--preset=laravel",
+      "--format=json",
+      "-v",
+      "--no-ansi",
+      "/input/BookController.php"
+    ],
+    "timeout_seconds": 120,
+    "candidate_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+    "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "exit_code": 1,
+    "fixers": [
+      "ordered_imports"
+    ],
+    "diff": "--- /input/BookController.php\n+++ /input/BookController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Book;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Book;\n \n class BookController extends Controller\n {\n",
+    "cleanup_exit_code": 0
+  },
+  "style_status": "FAILED_STYLE",
+  "elapsed_seconds": 109.493255
+}

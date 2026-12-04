@@ -1,0 +1,288 @@
+{
+  "iteration": 1,
+  "dynamic_status": "reused",
+  "findings": [
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target.",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_update_changes_only_target\nFailed asserting that two strings are identical.\n--- Expected\n+++ Actual\n@@ @@\n-'dxxxxxxxxxxx'\n+'bxxxxxxxxxxx'\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/AssertableJsonString.php:243\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:880\n/work/app/tests/Support/ResourceFixtures.php:44\n/work/app/tests/Feature/ResourceContractTest.php:53",
+      "id": "F-01"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\".",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_required_field_rejection_preserves_data with data set \"update_label\"\nExpected response status code [422] but received 200.\nFailed asserting that 200 is identical to 422.\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:221\n/work/app/tests/Feature/ResourceContractTest.php:89",
+      "id": "F-02"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\".",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_required_field_rejection_preserves_data with data set \"update_stock\"\nExpected response status code [422] but received 200.\nFailed asserting that 200 is identical to 422.\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:221\n/work/app/tests/Feature/ResourceContractTest.php:89",
+      "id": "F-03"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\".",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"\nExpected response status code [422] but received 200.\nFailed asserting that 200 is identical to 422.\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:221\n/work/app/tests/Feature/ResourceContractTest.php:89",
+      "id": "F-04"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\".",
+      "evidence": "Tests\\Feature\\ResourceContractTest::test_required_field_rejection_preserves_data with data set \"update_reorder_level\"\nExpected response status code [422] but received 200.\nFailed asserting that 200 is identical to 422.\n\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175\n/work/app/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:221\n/work/app/tests/Feature/ResourceContractTest.php:89",
+      "id": "F-05"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 19
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'label' => 'required|string|max:80'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-06"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 20
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'stock' => 'required|integer|min:0|max:9999'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-07"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 21
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'warehouse_code' => 'required|string|max:24|unique:inventory_items,warehouse_code'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-08"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "store",
+        "line": 22
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'reorder_level' => 'required|integer|min:0|max:500'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-09"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-V02",
+      "location": {
+        "method": "update",
+        "line": 49
+      },
+      "explanation": "The validation rules must be an inline array (or a local array variable) with a key for every field of the specification.",
+      "evidence": "Fields without rules: warehouse_code",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-10"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 50
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'label' => 'string|max:80'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-11"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 51
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'stock' => 'integer|min:0|max:9999'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-12"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G05",
+      "location": {
+        "method": "update",
+        "line": 52
+      },
+      "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string'].",
+      "evidence": "'reorder_level' => 'integer|min:0|max:500'",
+      "documentation": "https://laravel.com/docs/12.x/validation#quick-writing-the-validation-logic",
+      "id": "F-13"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 30
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-14"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 32
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "StockItem :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-15"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 41
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-16"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 43
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "StockItem :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-17"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 60
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-18"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 62
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "StockItem :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions",
+      "id": "F-19"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "StockItemController",
+        "pint_rule": "blank_line_before_statement"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/StockItemController.php\n+++ /input/StockItemController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\StockItem;\n use Illuminate\\Http\\Request;\n-use App\\Models\\StockItem;\n \n class StockItemController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $items = StockItem::all();\n+\n         return response()->json(['data' => $items], 200);\n     }\n \n@@ -31,7 +32,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -42,7 +43,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -61,7 +62,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -69,4 +70,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-20"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "StockItemController",
+        "pint_rule": "not_operator_with_successor_space"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/StockItemController.php\n+++ /input/StockItemController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\StockItem;\n use Illuminate\\Http\\Request;\n-use App\\Models\\StockItem;\n \n class StockItemController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $items = StockItem::all();\n+\n         return response()->json(['data' => $items], 200);\n     }\n \n@@ -31,7 +32,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -42,7 +43,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -61,7 +62,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -69,4 +70,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-21"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "StockItemController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/StockItemController.php\n+++ /input/StockItemController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\StockItem;\n use Illuminate\\Http\\Request;\n-use App\\Models\\StockItem;\n \n class StockItemController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $items = StockItem::all();\n+\n         return response()->json(['data' => $items], 200);\n     }\n \n@@ -31,7 +32,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -42,7 +43,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -61,7 +62,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -69,4 +70,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-22"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "StockItemController",
+        "pint_rule": "single_blank_line_at_eof"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/StockItemController.php\n+++ /input/StockItemController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\StockItem;\n use Illuminate\\Http\\Request;\n-use App\\Models\\StockItem;\n \n class StockItemController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $items = StockItem::all();\n+\n         return response()->json(['data' => $items], 200);\n     }\n \n@@ -31,7 +32,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -42,7 +43,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -61,7 +62,7 @@\n     {\n         $item = StockItem::find($id);\n \n-        if (!$item) {\n+        if (! $item) {\n             return response()->json(['error' => 'Resource not found'], 404);\n         }\n \n@@ -69,4 +70,4 @@\n \n         return response()->json([], 204);\n     }\n-}\n\\ No newline at end of file\n+}\n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-23"
+    }
+  ],
+  "prompt_sha256": "3681e438a0a619b8d1d01b6b7ae6b58689f43ccf895f8a29caa0c6056cf24b86",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 119.450985
+      }
+    ]
+  },
+  "code_sha256": "e45b70a7967bae99248285ccbb30dda22d045378c01e277d027b651f7ab6ae8f",
+  "reused_from": 0,
+  "elapsed_seconds": 119.456012
+}

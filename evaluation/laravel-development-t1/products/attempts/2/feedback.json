@@ -1,0 +1,55 @@
+{
+  "iteration": 2,
+  "status": "FAIL",
+  "total_findings": 7,
+  "findings": [
+    {
+      "id": "F-01",
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target.",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_update_changes_only_target\nExpected response status code [200] but received 500.\nFailed asserting that 500 is identical to 200.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43"
+    },
+    {
+      "id": "F-02",
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_name\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43"
+    },
+    {
+      "id": "F-03",
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_price\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43"
+    },
+    {
+      "id": "F-04",
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_sku\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43"
+    },
+    {
+      "id": "F-05",
+      "source": "laravel",
+      "check": "LV-V03",
+      "location": {
+        "method": "update",
+        "line": 43
+      },
+      "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore().",
+      "evidence": "'sku' => [ 'required' , 'string' , Rule :: unique ( 'products' ) -> ignore ( $product -> id ) ]",
+      "documentation": "https://laravel.com/docs/12.x/validation#rule-unique"
+    }
+  ]
+}
