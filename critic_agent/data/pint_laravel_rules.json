@@ -1,0 +1,739 @@
+{
+    "source": "Laravel Pint preset \"laravel\" (resources/presets/laravel.php) and PHP-CS-Fixer fixer summaries, extracted from the Pint phar",
+    "pint_version": "1.32.3",
+    "php_cs_fixer_version": "3.95.30",
+    "preset_sha256": "3650247f3fec48c913353704e4238b8d2bddf7046ee1755848adc63e82a12cb2",
+    "extracted_at": "2026-12-04",
+    "rules": {
+        "array_indentation": {
+            "summary": "Each element of an array must be indented exactly once.",
+            "configuration": true
+        },
+        "array_syntax": {
+            "summary": "PHP arrays should be declared using the configured syntax.",
+            "configuration": {
+                "syntax": "short"
+            }
+        },
+        "binary_operator_spaces": {
+            "summary": "Binary operators should be surrounded by space as configured.",
+            "configuration": {
+                "default": "single_space"
+            }
+        },
+        "blank_line_after_namespace": {
+            "summary": "There MUST be one blank line after the namespace declaration.",
+            "configuration": true
+        },
+        "blank_line_after_opening_tag": {
+            "summary": "Ensure there is no code on the same line as the PHP open tag and it is followed by a blank line.",
+            "configuration": true
+        },
+        "blank_line_before_statement": {
+            "summary": "An empty line feed must precede any configured statement.",
+            "configuration": {
+                "statements": [
+                    "continue",
+                    "return"
+                ]
+            }
+        },
+        "blank_line_between_import_groups": {
+            "summary": "Putting blank lines between `use` statement groups.",
+            "configuration": true
+        },
+        "blank_lines_before_namespace": {
+            "summary": "Controls blank lines before a namespace declaration.",
+            "configuration": true
+        },
+        "braces_position": {
+            "summary": "Braces must be placed as configured.",
+            "configuration": {
+                "control_structures_opening_brace": "same_line",
+                "functions_opening_brace": "next_line_unless_newline_at_signature_end",
+                "anonymous_functions_opening_brace": "same_line",
+                "classes_opening_brace": "next_line_unless_newline_at_signature_end",
+                "anonymous_classes_opening_brace": "next_line_unless_newline_at_signature_end",
+                "allow_single_line_empty_anonymous_classes": false,
+                "allow_single_line_anonymous_functions": false
+            }
+        },
+        "cast_spaces": {
+            "summary": "A single space or none should be between cast and variable.",
+            "configuration": true
+        },
+        "class_attributes_separation": {
+            "summary": "Class, trait and interface elements must be separated with one or none blank line.",
+            "configuration": {
+                "elements": {
+                    "const": "one",
+                    "method": "one",
+                    "property": "one",
+                    "trait_import": "none"
+                }
+            }
+        },
+        "class_definition": {
+            "summary": "Whitespace around the keywords of a class, trait, enum or interfaces definition should be one space.",
+            "configuration": {
+                "multi_line_extends_each_single_line": true,
+                "single_item_single_line": true,
+                "single_line": true
+            }
+        },
+        "clean_namespace": {
+            "summary": "Namespace must not contain spacing, comments or PHPDoc.",
+            "configuration": true
+        },
+        "compact_nullable_type_declaration": {
+            "summary": "Remove extra spaces in a nullable type declaration.",
+            "configuration": true
+        },
+        "concat_space": {
+            "summary": "Concatenation should be spaced according to configuration.",
+            "configuration": {
+                "spacing": "none"
+            }
+        },
+        "constant_case": {
+            "summary": "The PHP constants `true`, `false`, and `null` MUST be written using the correct casing.",
+            "configuration": {
+                "case": "lower"
+            }
+        },
+        "control_structure_braces": {
+            "summary": "The body of each control structure MUST be enclosed within braces.",
+            "configuration": true
+        },
+        "control_structure_continuation_position": {
+            "summary": "Control structure continuation keyword must be on the configured line.",
+            "configuration": {
+                "position": "same_line"
+            }
+        },
+        "declare_equal_normalize": {
+            "summary": "Equal sign in declare statement should be surrounded by spaces or not following configuration.",
+            "configuration": true
+        },
+        "declare_parentheses": {
+            "summary": "There must not be spaces around `declare` statement parentheses.",
+            "configuration": true
+        },
+        "elseif": {
+            "summary": "The keyword `elseif` should be used instead of `else if` so that all control keywords look like single words.",
+            "configuration": true
+        },
+        "encoding": {
+            "summary": "PHP code MUST use only UTF-8 without BOM (remove BOM).",
+            "configuration": true
+        },
+        "full_opening_tag": {
+            "summary": "PHP code must use the long `<?php` tags or short-echo `<?=` tags and not other tag variations.",
+            "configuration": true
+        },
+        "fully_qualified_strict_types": {
+            "summary": "Removes the leading part of fully qualified symbol references if a given symbol is imported or belongs to the current namespace.",
+            "configuration": {
+                "import_symbols": true,
+                "phpdoc_tags": [
+                    "param",
+                    "phpstan-param",
+                    "phpstan-property",
+                    "phpstan-property-read",
+                    "phpstan-property-write",
+                    "phpstan-return",
+                    "phpstan-var",
+                    "property",
+                    "property-read",
+                    "property-write",
+                    "psalm-param",
+                    "psalm-property",
+                    "psalm-property-read",
+                    "psalm-property-write",
+                    "psalm-return",
+                    "psalm-var",
+                    "return",
+                    "see",
+                    "throws",
+                    "var",
+                    "extends",
+                    "implements",
+                    "use",
+                    "phpstan-extends",
+                    "phpstan-implements",
+                    "phpstan-use",
+                    "psalm-extends",
+                    "psalm-implements",
+                    "psalm-use",
+                    "mixin",
+                    "param-out",
+                    "param-closure-this",
+                    "phpstan-param-out",
+                    "phpstan-assert",
+                    "phpstan-assert-if-true",
+                    "phpstan-assert-if-false",
+                    "phpstan-self-out",
+                    "phpstan-this-out",
+                    "phpstan-require-extends",
+                    "phpstan-require-implements"
+                ]
+            }
+        },
+        "function_declaration": {
+            "summary": "Spaces should be properly placed in a function declaration.",
+            "configuration": true
+        },
+        "general_phpdoc_tag_rename": {
+            "summary": "Renames PHPDoc tags.",
+            "configuration": true
+        },
+        "heredoc_to_nowdoc": {
+            "summary": "Convert `heredoc` to `nowdoc` where possible.",
+            "configuration": true
+        },
+        "include": {
+            "summary": "Include/Require and file path should be divided with a single space. File path should not be placed within parentheses.",
+            "configuration": true
+        },
+        "increment_style": {
+            "summary": "Pre- or post-increment and decrement operators should be used if possible.",
+            "configuration": {
+                "style": "post"
+            }
+        },
+        "indentation_type": {
+            "summary": "Code MUST use configured indentation type.",
+            "configuration": true
+        },
+        "integer_literal_case": {
+            "summary": "Integer literals must be in correct case.",
+            "configuration": true
+        },
+        "lambda_not_used_import": {
+            "summary": "Lambda must not import variables it doesn't use.",
+            "configuration": true
+        },
+        "line_ending": {
+            "summary": "All PHP files must use same line ending.",
+            "configuration": true
+        },
+        "linebreak_after_opening_tag": {
+            "summary": "Ensure there is no code on the same line as the PHP open tag.",
+            "configuration": true
+        },
+        "list_syntax": {
+            "summary": "List (`array` destructuring) assignment should be declared using the configured syntax.",
+            "configuration": true
+        },
+        "lowercase_cast": {
+            "summary": "Cast should be written in lower case.",
+            "configuration": true
+        },
+        "lowercase_keywords": {
+            "summary": "PHP keywords MUST be in lower case.",
+            "configuration": true
+        },
+        "lowercase_static_reference": {
+            "summary": "Class static references `self`, `static` and `parent` MUST be in lower case.",
+            "configuration": true
+        },
+        "magic_constant_casing": {
+            "summary": "Magic constants should be referred to using the correct casing.",
+            "configuration": true
+        },
+        "magic_method_casing": {
+            "summary": "Magic method definitions and calls must be using the correct casing.",
+            "configuration": true
+        },
+        "method_argument_space": {
+            "summary": "In method arguments and method call, there MUST NOT be a space before each comma and there MUST be one space after each comma. Argument lists MAY be split across multiple lines, where each subsequent line is indented once. When doing so, the first item in the list MUST be on the next line, and there MUST be only one argument per line.",
+            "configuration": {
+                "on_multiline": "ignore"
+            }
+        },
+        "method_chaining_indentation": {
+            "summary": "Method chaining MUST be properly indented. Method chaining with different levels of indentation is not supported.",
+            "configuration": true
+        },
+        "modifier_keywords": {
+            "summary": "Classes, constants, properties, and methods MUST have visibility declared, and keyword modifiers MUST be in the following order: inheritance modifier (`abstract` or `final`), visibility modifier (`public`, `protected`, or `private`), set-visibility modifier (`public(set)`, `protected(set)`, or `private(set)`), scope modifier (`static`), mutation modifier (`readonly`), type declaration, name.",
+            "configuration": {
+                "elements": [
+                    "method",
+                    "property"
+                ]
+            }
+        },
+        "multiline_whitespace_before_semicolons": {
+            "summary": "Forbid multi-line whitespace before the closing semicolon or move the semicolon to the new line for chained calls.",
+            "configuration": {
+                "strategy": "no_multi_line"
+            }
+        },
+        "native_function_casing": {
+            "summary": "Function defined by PHP should be called using the correct casing.",
+            "configuration": true
+        },
+        "native_type_declaration_casing": {
+            "summary": "Native type declarations should be used in the correct case.",
+            "configuration": true
+        },
+        "new_with_parentheses": {
+            "summary": "All instances created with `new` keyword must (not) be followed by parentheses.",
+            "configuration": {
+                "named_class": false,
+                "anonymous_class": false
+            }
+        },
+        "no_alias_functions": {
+            "summary": "Master functions shall be used instead of aliases.",
+            "configuration": true
+        },
+        "no_alias_language_construct_call": {
+            "summary": "Master language constructs shall be used instead of aliases.",
+            "configuration": true
+        },
+        "no_alternative_syntax": {
+            "summary": "Replace control structure alternative syntax to use braces.",
+            "configuration": true
+        },
+        "no_binary_string": {
+            "summary": "There should not be a binary flag before strings.",
+            "configuration": true
+        },
+        "no_blank_lines_after_class_opening": {
+            "summary": "There should be no empty lines after class opening brace.",
+            "configuration": true
+        },
+        "no_blank_lines_after_phpdoc": {
+            "summary": "There should not be blank lines between docblock and the documented element.",
+            "configuration": true
+        },
+        "no_closing_tag": {
+            "summary": "The closing `?>` tag MUST be omitted from files containing only PHP.",
+            "configuration": true
+        },
+        "no_empty_phpdoc": {
+            "summary": "There should not be empty PHPDoc blocks.",
+            "configuration": true
+        },
+        "no_empty_statement": {
+            "summary": "Remove useless (semicolon) statements.",
+            "configuration": true
+        },
+        "no_extra_blank_lines": {
+            "summary": "Removes extra blank lines and/or blank lines following configuration.",
+            "configuration": {
+                "tokens": [
+                    "extra",
+                    "throw",
+                    "use"
+                ]
+            }
+        },
+        "no_leading_import_slash": {
+            "summary": "Remove leading slashes in `use` clauses.",
+            "configuration": true
+        },
+        "no_leading_namespace_whitespace": {
+            "summary": "The namespace declaration line shouldn't contain leading whitespace.",
+            "configuration": true
+        },
+        "no_mixed_echo_print": {
+            "summary": "Either language construct `print` or `echo` should be used.",
+            "configuration": {
+                "use": "echo"
+            }
+        },
+        "no_multiline_whitespace_around_double_arrow": {
+            "summary": "Operator `=>` should not be surrounded by multi-line whitespaces.",
+            "configuration": true
+        },
+        "no_multiple_statements_per_line": {
+            "summary": "There must not be more than one statement per line.",
+            "configuration": true
+        },
+        "no_short_bool_cast": {
+            "summary": "Short cast `bool` using double exclamation mark should not be used.",
+            "configuration": true
+        },
+        "no_singleline_whitespace_before_semicolons": {
+            "summary": "Single-line whitespace before closing semicolon are prohibited.",
+            "configuration": true
+        },
+        "no_space_around_double_colon": {
+            "summary": "There must be no space around double colons (also called Scope Resolution Operator or Paamayim Nekudotayim).",
+            "configuration": true
+        },
+        "no_spaces_after_function_name": {
+            "summary": "When making a method or function call, there MUST NOT be a space between the method or function name and the opening parenthesis.",
+            "configuration": true
+        },
+        "no_spaces_around_offset": {
+            "summary": "There MUST NOT be spaces around offset braces.",
+            "configuration": {
+                "positions": [
+                    "inside",
+                    "outside"
+                ]
+            }
+        },
+        "no_superfluous_phpdoc_tags": {
+            "summary": "Removes `@param`, `@return` and `@var` tags that don't provide any useful information.",
+            "configuration": {
+                "allow_mixed": true,
+                "allow_unused_params": true
+            }
+        },
+        "no_trailing_comma_in_singleline": {
+            "summary": "If a list of values separated by a comma is contained on a single line, then the last item MUST NOT have a trailing comma.",
+            "configuration": true
+        },
+        "no_trailing_whitespace": {
+            "summary": "There must be no trailing whitespace at the end of non-blank lines.",
+            "configuration": true
+        },
+        "no_trailing_whitespace_in_comment": {
+            "summary": "There must be no trailing whitespace at the end of lines in comments and PHPDocs.",
+            "configuration": true
+        },
+        "no_unneeded_braces": {
+            "summary": "Removes unneeded braces that are superfluous and aren't part of a control structure's body.",
+            "configuration": true
+        },
+        "no_unneeded_control_parentheses": {
+            "summary": "Removes unneeded parentheses around control statements.",
+            "configuration": {
+                "statements": [
+                    "break",
+                    "clone",
+                    "continue",
+                    "echo_print",
+                    "return",
+                    "switch_case",
+                    "yield"
+                ]
+            }
+        },
+        "no_unneeded_import_alias": {
+            "summary": "Imports should not be aliased as the same name.",
+            "configuration": true
+        },
+        "no_unreachable_default_argument_value": {
+            "summary": "In function arguments there must not be arguments with default values before non-default ones.",
+            "configuration": true
+        },
+        "no_unset_cast": {
+            "summary": "Variables must be set `null` instead of using `(unset)` casting.",
+            "configuration": true
+        },
+        "no_unused_imports": {
+            "summary": "Unused `use` statements must be removed.",
+            "configuration": true
+        },
+        "no_useless_return": {
+            "summary": "There should not be an empty `return` statement at the end of a function.",
+            "configuration": true
+        },
+        "no_whitespace_before_comma_in_array": {
+            "summary": "In array declaration, there MUST NOT be a whitespace before each comma.",
+            "configuration": true
+        },
+        "no_whitespace_in_blank_line": {
+            "summary": "Remove trailing whitespace at the end of blank lines.",
+            "configuration": true
+        },
+        "normalize_index_brace": {
+            "summary": "Array index should always be written by using square braces.",
+            "configuration": true
+        },
+        "not_operator_with_successor_space": {
+            "summary": "Logical NOT operators (`!`) should have one trailing whitespace.",
+            "configuration": true
+        },
+        "nullable_type_declaration": {
+            "summary": "Nullable single type declaration should be standardised using configured syntax.",
+            "configuration": true
+        },
+        "nullable_type_declaration_for_default_null_value": {
+            "summary": "Adds or removes `?` before single type declarations or `|null` at the end of union types when parameters have a default `null` value.",
+            "configuration": true
+        },
+        "object_operator_without_whitespace": {
+            "summary": "There should not be space before or after object operators `->` and `?->`.",
+            "configuration": true
+        },
+        "ordered_imports": {
+            "summary": "Ordering `use` statements.",
+            "configuration": {
+                "sort_algorithm": "alpha",
+                "imports_order": [
+                    "const",
+                    "class",
+                    "function"
+                ]
+            }
+        },
+        "ordered_interfaces": {
+            "summary": "Orders the interfaces in an `implements` or `interface extends` clause.",
+            "configuration": true
+        },
+        "ordered_traits": {
+            "summary": "Trait `use` statements must be sorted alphabetically.",
+            "configuration": true
+        },
+        "php_unit_method_casing": {
+            "summary": "Enforce camel (or snake) case for PHPUnit test methods, following configuration.",
+            "configuration": {
+                "case": "snake_case"
+            }
+        },
+        "php_unit_set_up_tear_down_visibility": {
+            "summary": "Changes the visibility of the `setUp()` and `tearDown()` functions of PHPUnit to `protected`, to match the PHPUnit TestCase.",
+            "configuration": true
+        },
+        "phpdoc_align": {
+            "summary": "All items of the given PHPDoc tags must be either left-aligned or (by default) aligned vertically.",
+            "configuration": {
+                "align": "left",
+                "spacing": {
+                    "param": 2
+                }
+            }
+        },
+        "phpdoc_indent": {
+            "summary": "Docblocks should have the same indentation as the documented subject.",
+            "configuration": true
+        },
+        "phpdoc_inline_tag_normalizer": {
+            "summary": "Fixes PHPDoc inline tags.",
+            "configuration": true
+        },
+        "phpdoc_no_access": {
+            "summary": "`@access` annotations must be removed from PHPDoc.",
+            "configuration": true
+        },
+        "phpdoc_no_package": {
+            "summary": "`@package` and `@subpackage` annotations must be removed from PHPDoc.",
+            "configuration": true
+        },
+        "phpdoc_no_useless_inheritdoc": {
+            "summary": "Classy that does not inherit must not have `@inheritdoc` tags.",
+            "configuration": true
+        },
+        "phpdoc_order": {
+            "summary": "Annotations in PHPDoc should be ordered in defined sequence.",
+            "configuration": {
+                "order": [
+                    "param",
+                    "return",
+                    "throws"
+                ]
+            }
+        },
+        "phpdoc_scalar": {
+            "summary": "Scalar types should always be written in the same form. `int` not `integer`, `bool` not `boolean`, `float` not `real` or `double`.",
+            "configuration": true
+        },
+        "phpdoc_separation": {
+            "summary": "Annotations in PHPDoc should be grouped together so that annotations of the same type immediately follow each other. Annotations of a different type are separated by a single blank line.",
+            "configuration": {
+                "groups": [
+                    [
+                        "deprecated",
+                        "link",
+                        "see",
+                        "since"
+                    ],
+                    [
+                        "author",
+                        "copyright",
+                        "license"
+                    ],
+                    [
+                        "category",
+                        "package",
+                        "subpackage"
+                    ],
+                    [
+                        "property",
+                        "property-read",
+                        "property-write"
+                    ],
+                    [
+                        "param",
+                        "return"
+                    ]
+                ]
+            }
+        },
+        "phpdoc_single_line_var_spacing": {
+            "summary": "Single line `@var` PHPDoc should have proper spacing.",
+            "configuration": true
+        },
+        "phpdoc_summary": {
+            "summary": "PHPDoc summary should end in either a full stop, exclamation mark, or question mark.",
+            "configuration": false
+        },
+        "phpdoc_tag_type": {
+            "summary": "Forces PHPDoc tags to be either regular annotations or inline.",
+            "configuration": {
+                "tags": {
+                    "inheritdoc": "inline"
+                }
+            }
+        },
+        "phpdoc_to_comment": {
+            "summary": "Docblocks should only be used on structural elements.",
+            "configuration": false
+        },
+        "phpdoc_trim": {
+            "summary": "PHPDoc should start and end with content, excluding the very first and last line of the docblocks.",
+            "configuration": true
+        },
+        "phpdoc_types": {
+            "summary": "The correct case must be used for standard PHP types in PHPDoc.",
+            "configuration": true
+        },
+        "phpdoc_var_without_name": {
+            "summary": "`@var` and `@type` annotations of classy properties should not contain the name.",
+            "configuration": true
+        },
+        "psr_autoloading": {
+            "summary": "Classes must be in a path that matches their namespace, be at least one namespace deep and the class name should match the file name.",
+            "configuration": false
+        },
+        "return_type_declaration": {
+            "summary": "Adjust spacing around colon in return type declarations and backed enum types.",
+            "configuration": {
+                "space_before": "none"
+            }
+        },
+        "self_accessor": {
+            "summary": "Inside class or interface element `self` should be preferred to the class name itself.",
+            "configuration": false
+        },
+        "self_static_accessor": {
+            "summary": "Inside an enum or `final`/anonymous class, `self` should be preferred over `static`.",
+            "configuration": true
+        },
+        "short_scalar_cast": {
+            "summary": "Cast `(boolean)` and `(integer)` should be written as `(bool)` and `(int)`, `(double)` and `(real)` as `(float)`, `(binary)` as `(string)`.",
+            "configuration": true
+        },
+        "simplified_null_return": {
+            "summary": "A return statement wishing to return `void` should not return `null`.",
+            "configuration": false
+        },
+        "single_blank_line_at_eof": {
+            "summary": "A PHP file without end tag must always end with a single empty line feed.",
+            "configuration": true
+        },
+        "single_class_element_per_statement": {
+            "summary": "There MUST NOT be more than one property or constant declared per statement.",
+            "configuration": {
+                "elements": [
+                    "const",
+                    "property"
+                ]
+            }
+        },
+        "single_import_per_statement": {
+            "summary": "There MUST be one use keyword per declaration.",
+            "configuration": true
+        },
+        "single_line_after_imports": {
+            "summary": "Each namespace use MUST go on its own line and there MUST be one blank line after the use statements block.",
+            "configuration": true
+        },
+        "single_line_comment_spacing": {
+            "summary": "Single-line comments must have proper spacing.",
+            "configuration": true
+        },
+        "single_line_comment_style": {
+            "summary": "Single-line comments and multi-line comments with only one line of actual content should use the `//` syntax.",
+            "configuration": {
+                "comment_types": [
+                    "hash"
+                ]
+            }
+        },
+        "single_line_empty_body": {
+            "summary": "Empty body of class, interface, trait, enum or function must be abbreviated as `{}` and placed on the same line as the previous symbol, separated by a single space.",
+            "configuration": true
+        },
+        "single_quote": {
+            "summary": "Convert double quotes to single quotes for simple strings.",
+            "configuration": true
+        },
+        "single_space_around_construct": {
+            "summary": "Ensures a single space after language constructs.",
+            "configuration": true
+        },
+        "space_after_semicolon": {
+            "summary": "Fix whitespace after a semicolon.",
+            "configuration": true
+        },
+        "spaces_inside_parentheses": {
+            "summary": "Parentheses must be declared using the configured whitespace.",
+            "configuration": true
+        },
+        "standardize_not_equals": {
+            "summary": "Replace all `<>` with `!=`.",
+            "configuration": true
+        },
+        "statement_indentation": {
+            "summary": "Each statement must be indented.",
+            "configuration": true
+        },
+        "switch_case_semicolon_to_colon": {
+            "summary": "A case should be followed by a colon and not a semicolon.",
+            "configuration": true
+        },
+        "switch_case_space": {
+            "summary": "Removes extra spaces between colon and case value.",
+            "configuration": true
+        },
+        "ternary_operator_spaces": {
+            "summary": "Standardize spaces around ternary operator.",
+            "configuration": true
+        },
+        "trailing_comma_in_multiline": {
+            "summary": "Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma.",
+            "configuration": {
+                "elements": [
+                    "arrays"
+                ]
+            }
+        },
+        "trim_array_spaces": {
+            "summary": "Arrays should be formatted like function/method arguments, without leading or trailing single line space.",
+            "configuration": true
+        },
+        "type_declaration_spaces": {
+            "summary": "Ensure single space between a variable and its type declaration in function arguments and properties.",
+            "configuration": true
+        },
+        "types_spaces": {
+            "summary": "A single space or none should be around union type and intersection type operators.",
+            "configuration": true
+        },
+        "unary_operator_spaces": {
+            "summary": "Unary operators should be placed adjacent to their operands.",
+            "configuration": true
+        },
+        "whitespace_after_comma_in_array": {
+            "summary": "In array declaration, there MUST be a whitespace after each comma.",
+            "configuration": true
+        },
+        "yoda_style": {
+            "summary": "Write conditions in Yoda style (`true`), non-Yoda style (`['equal' => false, 'identical' => false, 'less_and_greater' => false]`) or ignore those conditions (`null`) based on configuration.",
+            "configuration": {
+                "always_move_variable": false,
+                "equal": false,
+                "identical": false,
+                "less_and_greater": false
+            }
+        }
+    }
+}

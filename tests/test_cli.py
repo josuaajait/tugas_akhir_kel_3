@@ -60,9 +60,24 @@ class CliTests(unittest.TestCase):
             code = Path(folder)/'code.php'
             path.write_text(json.dumps(SPEC))
             code.write_text(GOOD)
-            result = self.command('analyze', path, code)
+            result = self.command('analyze', path, code, '--profile', 'spec-v1')
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(json.loads(result.stdout)['status'], 'AWAITING_DYNAMIC_TESTS')
+
+    @unittest.skipUnless(shutil.which('php'), 'PHP not available')
+    def test_analyze_defaults_to_laravel_profile(self):
+        with temporary_directory() as folder:
+            path = Path(folder)/'spec.json'
+            path.write_text(json.dumps(SPEC))
+            fixture = Path(__file__).parent/'fixtures'/'laravel'/'ProductController.php'
+            result = self.command('analyze', path, fixture)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout)['status'], 'RULES_PASSED')
+            code = Path(folder)/'code.php'
+            code.write_text(GOOD)
+            result = self.command('analyze', path, code)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn('LV-S07', {f['check'] for f in json.loads(result.stdout)['findings']})
 
 
 if __name__ == '__main__':

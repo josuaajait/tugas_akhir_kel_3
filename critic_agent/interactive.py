@@ -17,6 +17,8 @@ from .resources import build_resource, resource_contract, ResourceDockerRunner, 
 from .sandbox import SandboxError
 from .spec import OPERATIONS, SpecError
 from .console import current_console, progress
+from .laravel_profile import PROFILES, LARAVEL_PROFILE
+from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,15 +177,30 @@ def prepare_base(folder, *, timeout, write=_write):
     return image
 
 
+def prepare_pint(folder, *, timeout, write=_write):
+    inspection = _docker(['docker', 'image', 'inspect', '--format', '{{.Id}}', PINT_IMAGE],
+                         folder, 'pint-inspect', timeout)
+    if inspection.returncode == 0:
+        return PINT_IMAGE
+    image = 'critic-interactive-pint-'+uuid4().hex+':dev'
+    write('Menyiapkan image Laravel Pint. Build pertama memerlukan jaringan.')
+    result = _docker(['docker', 'build', '--tag', image, str(ROOT/'harness'/'pint')], folder, 'pint-build', timeout)
+    if result.returncode:
+        raise SandboxError('Build image Pint gagal. Baca pint-build.stderr.log pada folder sesi.')
+    return image
+
+
 def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0.2, seed=42,
                       timeout=300, test_timeout=120, build_timeout=600, max_revisions=3,
-                      read=None, write=_write):
+                      read=None, write=_write, profile=LARAVEL_PROFILE):
     # Validate CLI options before asking questions or creating any files.
     client = OllamaClient(model=model, temperature=temperature, seed=seed, timeout=timeout)
     if any(not math.isfinite(value) or value <= 0 for value in (test_timeout, build_timeout)):
         raise ValueError('Timeout build dan test harus positif dan finite.')
     if type(max_revisions) is not int or not 0 <= max_revisions <= 3:
         raise ValueError('Maksimal revisi harus 0–3.')
+    if profile not in PROFILES:
+        raise ValueError('Profil loop tidak dikenal.')
     read = read or _read
     session = None
     result = {'status': 'CANCELLED', 'stage': 'input'}
@@ -203,7 +220,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
                   'spec_sha256': hashlib.sha256((session/'spec.json').read_bytes()).hexdigest(),
                   'configuration': {'model': model, 'options': client.options,
                                     'model_timeout_seconds': timeout, 'test_timeout_seconds': test_timeout,
-                                    'build_timeout_seconds': build_timeout, 'max_revisions': max_revisions},
+                                    'build_timeout_seconds': build_timeout, 'max_revisions': max_revisions,
+                                    'profile': profile},
                   'created_at': datetime.now(timezone.utc).isoformat()}
         _save(session/'session.json', result)
         write(f'Spesifikasi dan riwayat sesi disimpan di {session}')
@@ -252,10 +270,19 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         if readiness['status'] != 'READY':
             raise SandboxError('Harness belum siap. Baca readiness.json pada folder sesi.')
         runner.image = readiness['image_id']
+        style = None
+        if profile == LARAVEL_PROFILE:
+            result['stage'] = 'prepare_pint'
+            _save(session/'session.json', result)
+            progress('Menyiapkan Laravel Pint...')
+            pint_image = prepare_pint(session, timeout=build_timeout, write=write)
+            style = PintRunner(image=pint_image, output_root=session/'pint', timeout=test_timeout)
+            result['pint_image'] = pint_image
         result.update(stage='loop', image_id=runner.image)
         _save(session/'session.json', result)
         write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')
-        run = run_resource(spec, session/'runs', client, runner, max_revisions=max_revisions)
+        run = run_resource(spec, session/'runs', client, runner, max_revisions=max_revisions,
+                           profile=profile, style_runner=style)
         history = json.loads((run/'history.json').read_text(encoding='utf-8'))
         result.update(status=history['status'], stage='completed', stop_reason=history['stop_reason'],
                       revision_count=history['revision_count'], run_directory=str(run.resolve()))

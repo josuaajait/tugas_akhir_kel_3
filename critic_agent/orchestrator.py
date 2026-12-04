@@ -18,6 +18,10 @@ from .static import analyze, StaticEnvironmentError
 from .resources import resource_contract
 from .provenance import model_request, run_provenance
 from .console import progress, notice
+from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILE, PROFILES, build_prompt_laravel,
+                              revision_prompt_laravel, combine_findings, build_feedback_laravel, profile_manifest)
+from .laravel_rules import analyze_laravel
+from .pint import pint_findings
 
 
 def _write_json(path, data):
@@ -57,15 +61,16 @@ def _initial_archive(source, spec, client, *, allow_format_failure=False):
 
 
 def run_products(spec, output_root, client, runner, *, initial_run=None,
-                 max_revisions=3, static_analyzer=analyze, ab=None):
+                 max_revisions=3, static_analyzer=None, ab=None, profile=SPEC_PROFILE, style_runner=None):
     validate_products_contract(spec)
     return _run_loop(spec, output_root, client, runner, initial_run=initial_run,
                      max_revisions=max_revisions, static_analyzer=static_analyzer,
-                     expected_tests=14, stage='products_revision_loop', ab=ab)
+                     expected_tests=14, stage='products_revision_loop', ab=ab,
+                     profile=profile, style_runner=style_runner)
 
 
 def run_resource(spec, output_root, client, runner, *, initial_run=None,
-                 max_revisions=3, static_analyzer=analyze, ab=None):
+                 max_revisions=3, static_analyzer=None, ab=None, profile=SPEC_PROFILE, style_runner=None):
     contract = resource_contract(spec)
     if (getattr(runner, 'spec', None) != spec
             or getattr(runner, 'contract_sha256', None) != contract['contract_sha256']
@@ -74,13 +79,21 @@ def run_resource(spec, output_root, client, runner, *, initial_run=None,
     return _run_loop(spec, output_root, client, runner, initial_run=initial_run,
                      max_revisions=max_revisions, static_analyzer=static_analyzer,
                      expected_tests=contract['internal_tests'], stage='resource_revision_loop',
-                     contract_sha256=contract['contract_sha256'], ab=ab)
+                     contract_sha256=contract['contract_sha256'], ab=ab,
+                     profile=profile, style_runner=style_runner)
 
 
 def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, static_analyzer,
-              expected_tests, stage, contract_sha256=None, ab=None):
+              expected_tests, stage, contract_sha256=None, ab=None, profile=SPEC_PROFILE, style_runner=None):
     if type(max_revisions) is not int or not 0 <= max_revisions <= 3:
         raise ValueError('Batas revisi harus bilangan bulat 0–3.')
+    if profile not in PROFILES:
+        raise ValueError('Profil loop tidak dikenal.')
+    laravel = profile == LARAVEL_PROFILE
+    if laravel and (style_runner is None or ab is not None):
+        raise ValueError('Profil laravel membutuhkan runner Pint dan belum mendukung protokol A/B.')
+    if static_analyzer is None:
+        static_analyzer = analyze_laravel if laravel else analyze
     imported = _initial_archive(initial_run, spec, client, allow_format_failure=ab is not None) if initial_run else None
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_loop_'+uuid4().hex
     folder = Path(output_root)/run_id
@@ -98,6 +111,8 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
         manifest['resource_contract_sha256'] = contract_sha256
     if ab is not None:
         manifest['ab'] = ab
+    if laravel:
+        manifest.update(profile_manifest(), pint_image=style_runner.image)
     _write_json(folder/'spec.json', spec)
     manifest['spec_sha256'] = hashlib.sha256((folder/'spec.json').read_bytes()).hexdigest()
     if imported:
@@ -112,6 +127,7 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
     feedback = None
     final_code = None
     image_id = None
+    style_image_id = None
     base_seed = client.options['seed']
     for iteration in range(max_revisions+1):
         label = 'Percobaan awal' if iteration == 0 else f'Revisi {iteration}'
@@ -129,7 +145,11 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                 if source_response.is_file():
                     (attempt_folder/'source_response.json').write_bytes(source_response.read_bytes())
             else:
-                prompt = build_prompt(spec) if iteration == 0 else revision_prompt(spec, previous_output, feedback)
+                if laravel:
+                    prompt = (build_prompt_laravel(spec) if iteration == 0
+                              else revision_prompt_laravel(spec, previous_output, feedback))
+                else:
+                    prompt = build_prompt(spec) if iteration == 0 else revision_prompt(spec, previous_output, feedback)
                 (attempt_folder/'prompt.txt').write_bytes(prompt.encode('utf-8'))
                 entry['prompt_sha256'] = hashlib.sha256(prompt.encode('utf-8')).hexdigest()
                 entry['model_called'] = True
@@ -165,11 +185,12 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                                  findings=history['attempts'][-1]['findings'])
                     history.update(status='BELUM LOLOS', stop_reason='identical_code')
                 else:
-                    progress(f'{label}: memeriksa sintaks dan struktur PHP...')
+                    progress(f'{label}: memeriksa sintaks dan struktur PHP...' if not laravel else
+                             f'{label}: memeriksa sintaks, struktur, dan aturan standar Laravel...')
                     static = static_analyzer(code, spec)
                     entry['static'] = static
                     entry['findings'] = list(static['findings'])
-                    if not entry['findings']:
+                    if (static['structure_ok'] if laravel else not entry['findings']):
                         progress(f'{label}: menjalankan {expected_tests} test internal di Docker...')
                         dynamic = runner.check_candidate(candidate)
                         entry['dynamic'] = dynamic
@@ -190,7 +211,26 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                         # Real DockerRunner exposes image so subsequent attempts use the pinned ID.
                         if hasattr(runner, 'image'):
                             runner.image = image_id
-                        if dynamic['status'] == 'PASSED_INTERNAL':
+                        if laravel:
+                            progress(f'{label}: memeriksa gaya kode dengan Laravel Pint di Docker...')
+                            style = style_runner.check(candidate, spec['controller'])
+                            entry['style'] = style
+                            entry['style_status'] = style['status']
+                            if style['status'] not in ('PASSED_STYLE', 'FAILED_STYLE'):
+                                raise SandboxError(f"Pint tidak dapat dinilai: {style.get('reason', style['status'])}")
+                            if style_image_id is not None and style.get('image_id') != style_image_id:
+                                raise SandboxError('Identitas image Pint berubah atau tidak tersedia.')
+                            style_image_id = style.get('image_id')
+                            style_runner.image = style_image_id
+                            style_findings = pint_findings(style, spec['controller'])
+                            passed = dynamic['status'] == 'PASSED_INTERNAL'
+                            entry['findings'] = combine_findings(static['findings'], None if passed else dynamic,
+                                                                 style_findings)
+                            if passed and not entry['findings']:
+                                history.update(status='LOLOS', stop_reason='all_checks_passed')
+                            elif not passed:
+                                _write_json(attempt_folder/'dynamic.json', dynamic)
+                        elif dynamic['status'] == 'PASSED_INTERNAL':
                             history.update(status='LOLOS', stop_reason='all_checks_passed')
                         else:
                             entry['findings'] = collect_findings([], dynamic)
@@ -200,7 +240,12 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                     history.update(status='BELUM LOLOS', stop_reason='max_revisions')
                 else:
                     dynamic = entry.get('dynamic')
-                    feedback = build_feedback(entry['findings'] if dynamic is None else [], dynamic, iteration)
+                    if laravel:
+                        feedback = build_feedback_laravel(combine_findings(entry['findings'], None, [])
+                                                          if code is None or not entry.get('static', {}).get('structure_ok')
+                                                          else entry['findings'], iteration)
+                    else:
+                        feedback = build_feedback(entry['findings'] if dynamic is None else [], dynamic, iteration)
                     if not feedback['findings']:
                         raise SandboxError('Pemeriksaan gagal tanpa temuan yang dapat dikirim sebagai feedback.')
                     if ab is not None and ab['condition'] == 'B':
@@ -227,8 +272,11 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
             notice(f"{label}: {entry.get('error', 'pemeriksaan tidak dapat dinilai')}", 'ERROR')
         elif entry.get('dynamic'):
             tests = entry['dynamic'].get('summary', {})
-            notice(f"{label}: {tests.get('passed')}/{tests.get('total')} test internal lulus.",
-                   'OK' if history['status'] == 'LOLOS' else 'WARN')
+            message = f"{label}: {tests.get('passed')}/{tests.get('total')} test internal lulus."
+            if laravel:
+                rules = sum(f.get('source') == 'laravel' for f in entry['findings'])
+                message += f' {rules} pelanggaran standar Laravel.'
+            notice(message, 'OK' if history['status'] == 'LOLOS' else 'WARN')
         elif entry['dynamic_status'] != 'reused':
             notice(f"{label}: {len(entry['findings'])} temuan; test dinamis dilewati.", 'WARN')
         if history['status'] == 'RUNNING':
@@ -240,5 +288,7 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
     manifest.update(status=history['status'], stop_reason=history['stop_reason'],
                     revision_count=history['revision_count'], image_id=image_id,
                     final_code_available=final_code is not None)
+    if laravel:
+        manifest['pint_image_id'] = style_image_id
     _write_json(folder/'run_manifest.json', manifest)
     return folder

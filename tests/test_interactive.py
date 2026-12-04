@@ -10,6 +10,58 @@ from unittest.mock import patch
 from test_foundation import temporary_directory
 
 
+BOOKS_CONTROLLER = r"""<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Book;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+
+class BookController extends Controller
+{
+    public function index()
+    {
+        return response()->json(['data' => Book::all()], 200);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:80', 'unique:books,title'],
+            'pages' => ['required', 'integer', 'min:1'],
+        ]);
+
+        return response()->json(['data' => Book::create($validated)], 201);
+    }
+
+    public function show(string $id)
+    {
+        return response()->json(['data' => Book::findOrFail($id)], 200);
+    }
+
+    public function update(Request $request, string $id)
+    {
+        $book = Book::findOrFail($id);
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:80', Rule::unique('books', 'title')->ignore($book)],
+            'pages' => ['required', 'integer', 'min:1'],
+        ]);
+        $book->update($validated);
+
+        return response()->json(['data' => $book->fresh()], 200);
+    }
+
+    public function destroy(string $id)
+    {
+        Book::findOrFail($id)->delete();
+
+        return response()->noContent();
+    }
+}
+"""
+
+
 def answers():
     return ['books', 'Book', 'BookController', '2',
             'title', 'string', '', '80', 'y',
@@ -151,7 +203,7 @@ class StartExecutionTests(unittest.TestCase):
                     patch('critic_agent.ollama.OllamaClient.generate', side_effect=KeyboardInterrupt), \
                     contextlib.redirect_stdout(io.StringIO()) as output, \
                     contextlib.redirect_stderr(io.StringIO()):
-                code = main(['start', '--output', str(folder/'sessions')])
+                code = main(['start', '--output', str(folder/'sessions'), '--profile', 'spec-v1'])
             self.assertEqual(code, 130)
             result = json.loads(output.getvalue())
             self.assertEqual(result['status'], 'CANCELLED')
@@ -163,11 +215,23 @@ class StartExecutionTests(unittest.TestCase):
             self.assertTrue((run/'attempts/0/prompt.txt').is_file())
             self.assertIn('dibatalkan', json.loads((run/'attempts/0/result.json').read_text())['error'])
 
-    def execute(self, *, readiness, expected):
+    def test_laravel_profile_requires_pint_and_rules_for_lolos(self):
+        self.execute(readiness={'status': 'READY', 'image_id': 'sha256:'+'a'*64}, expected='LOLOS',
+                     profile='laravel-12-v1')
+
+    def test_laravel_profile_pint_violation_is_not_lolos(self):
+        self.execute(readiness={'status': 'READY', 'image_id': 'sha256:'+'a'*64}, expected='BELUM LOLOS',
+                     profile='laravel-12-v1', style={'status': 'FAILED_STYLE', 'image_id': 'sha256:'+'c'*64,
+                                                     'fixers': ['blank_line_before_statement'], 'diff': '+'})
+
+    def execute(self, *, readiness, expected, profile='spec-v1', style=None):
         from critic_agent.interactive import start_interactive
+        from critic_agent.pint import PintRunner
         from critic_agent.resources import ResourceDockerRunner
         from test_static import GOOD
-        response = GOOD.replace('ProductController', 'BookController') if expected == 'LOLOS' else 'No PHP code was produced.'
+        compliant = BOOKS_CONTROLLER if profile == 'laravel-12-v1' else GOOD.replace('ProductController', 'BookController')
+        response = compliant if expected == 'LOLOS' or style else 'No PHP code was produced.'
+        style = style or {'status': 'PASSED_STYLE', 'image_id': 'sha256:'+'c'*64, 'fixers': [], 'diff': ''}
         # External Docker and model are controlled; real orchestrator creates immutable attempt archives.
         with temporary_directory() as tmp:
             folder = Path(tmp)
@@ -182,19 +246,23 @@ class StartExecutionTests(unittest.TestCase):
                     patch.object(ResourceDockerRunner, 'check_candidate', return_value={
                         'status': 'PASSED_INTERNAL', 'image_id': 'sha256:'+'a'*64,
                         'summary': {'total': 12, 'passed': 12, 'failure': 0, 'error': 0, 'skipped': 0}}), \
+                    patch('critic_agent.interactive.prepare_pint', return_value='critic-pint:dev'), \
+                    patch.object(PintRunner, 'check', return_value=style), \
                     patch('critic_agent.ollama.OllamaClient.generate', return_value={
                         'done': True, 'response': response}):
                 if expected == 'LOLOS':
                     from critic_agent.cli import main
                     with contextlib.redirect_stdout(io.StringIO()) as output, \
                             contextlib.redirect_stderr(io.StringIO()):
-                        exit_code = main(['start', '--output', str(folder/'sessions'), '--max-revisions', '0'])
+                        exit_code = main(['start', '--output', str(folder/'sessions'), '--max-revisions', '0',
+                                          '--profile', profile])
                     self.assertEqual(exit_code, 0)
                     result = json.loads(output.getvalue())
                     self.assertEqual(result['history'][0]['passed'], 12)
                     self.assertTrue(Path(result['final_controller']).is_file())
                 else:
-                    result = start_interactive(folder/'sessions', write=lambda text: None, max_revisions=0)
+                    result = start_interactive(folder/'sessions', write=lambda text: None, max_revisions=0,
+                                               profile=profile)
             self.assertEqual(result['status'], expected)
             saved = json.loads((Path(result['session_directory'])/'session.json').read_text())
             self.assertEqual(saved['status'], expected)

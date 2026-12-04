@@ -1,0 +1,6 @@
+{
+  "name": "critic/pint-checker",
+  "description": "Pinned Laravel Pint for Critic Agent style checks (LV-G01).",
+  "require": {"laravel/pint": "1.32.3"},
+  "config": {"allow-plugins": false, "sort-packages": true}
+}

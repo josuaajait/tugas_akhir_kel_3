@@ -35,6 +35,9 @@ from .ab_protocol import check_protocol, execute_protocol_pair
 from .ab_final import run_synthetic_pair
 from .ab_report import ab_report
 from .eval_registry import VERSIONS,get_validation_api
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, build_prompt_laravel
+from .laravel_rules import analyze_laravel
+from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE, build_pint_image
 
 
 def emit(value):
@@ -104,6 +107,11 @@ def _main(argv, console) -> int:
     start.add_argument('--test-timeout', type=float, default=120)
     start.add_argument('--build-timeout', type=float, default=600)
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
+    start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
+                       help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+    pint_build = sub.add_parser('pint-build', help='Bangun image Laravel Pint terkunci untuk aturan LV-G01.')
+    pint_build.add_argument('--image', default=PINT_IMAGE)
+    pint_build.add_argument('--timeout', type=float, default=600)
 
     pilot = sub.add_parser(
         'pilot-plan',
@@ -216,6 +224,9 @@ def _main(argv, console) -> int:
     loop.add_argument('--test-timeout', type=float, default=120)
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
+    loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
+                      help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+    loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)
     ab.add_argument('--order-seed', type=int, required=True)
@@ -245,6 +256,8 @@ def _main(argv, console) -> int:
         if name == 'analyze':
             child.add_argument('code', type=Path)
             child.add_argument('--php', default='php')
+        if name in ('analyze', 'prompt'):
+            child.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE)
         if name == 'generate':
             child.add_argument('--output', type=Path, default=Path('runs'))
             child.add_argument('--model', default='qwen2.5:7b-instruct')
@@ -296,11 +309,19 @@ def _main(argv, console) -> int:
         if args.command == 'start':
             result = start_interactive(args.output, model=args.model, temperature=args.temperature,
                                        seed=args.seed, timeout=args.timeout, test_timeout=args.test_timeout,
-                                       build_timeout=args.build_timeout, max_revisions=args.max_revisions)
+                                       build_timeout=args.build_timeout, max_revisions=args.max_revisions,
+                                       profile=args.profile)
             if result.get('run_directory') and result['status'] != 'CANCELLED':
                 result.update(loop_summary(Path(result['run_directory'])))
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3, 'CANCELLED': 130}[result['status']]
+
+        if args.command == 'pint-build':
+            console.stop()
+            result = build_pint_image(args.image, timeout=args.timeout, stdout=sys.stderr, stderr=sys.stderr)
+            emit({'status': 'BUILT' if result.returncode == 0 else 'ERROR', 'image': args.image,
+                  'exit_code': result.returncode})
+            return 0 if result.returncode == 0 else 3
 
         if args.command == 'pilot-report':
             emit(pilot_report(args.manifests, evaluations=args.evaluations))
@@ -481,8 +502,10 @@ def _main(argv, console) -> int:
             else:
                 runner = DockerRunner(image=args.image or 'critic-laravel:dev', output_root=args.output/'harness', timeout=args.test_timeout)
                 run = run_products
+            style = (PintRunner(image=args.pint_image, output_root=args.output/'pint', timeout=args.test_timeout)
+                     if args.profile == LARAVEL_PROFILE else None)
             folder = run(spec, args.output, client, runner, initial_run=args.initial_run,
-                                  max_revisions=args.max_revisions)
+                         max_revisions=args.max_revisions, profile=args.profile, style_runner=style)
             result = loop_summary(folder)
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3}[result['status']]
@@ -510,9 +533,10 @@ def _main(argv, console) -> int:
         if args.command == 'validate':
             emit({'valid': True, 'spec_id': spec['spec_id'], 'contract': 'v1-basic'})
         elif args.command == 'prompt':
-            print(build_prompt(spec))
+            print(build_prompt_laravel(spec) if args.profile == LARAVEL_PROFILE else build_prompt(spec))
         elif args.command == 'analyze':
-            result = analyze(args.code.read_text(encoding='utf-8-sig'), spec, php=args.php)
+            analyzer = analyze_laravel if args.profile == LARAVEL_PROFILE else analyze
+            result = analyzer(args.code.read_text(encoding='utf-8-sig'), spec, php=args.php)
             emit(result)
             return 1 if result['findings'] else 0
         else:
@@ -539,6 +563,8 @@ def loop_summary(folder):
         summary.append({'attempt': entry['iteration'], 'dynamic_status': entry['dynamic_status'],
                         'passed': tests.get('passed'), 'total': tests.get('total'),
                         'findings': len(entry['findings']), 'error': entry.get('error')})
+        if 'style_status' in entry:
+            summary[-1]['style_status'] = entry['style_status']
     return {'status': result['status'], 'stop_reason': result['stop_reason'],
             'revision_count': result['revision_count'], 'run_directory': str(folder.resolve()),
             'final_controller': str((folder/'final_controller.php').resolve()) if (folder/'final_controller.php').is_file() else None,
