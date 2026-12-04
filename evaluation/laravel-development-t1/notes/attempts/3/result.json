@@ -1,0 +1,236 @@
+{
+  "iteration": 3,
+  "dynamic_status": "PASSED_INTERNAL",
+  "findings": [
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "no_whitespace_in_blank_line"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `no_whitespace_in_blank_line`: Remove trailing whitespace at the end of blank lines. Configuration: true. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n-        \n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-01"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "NoteController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n-        \n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-02"
+    }
+  ],
+  "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 95.12344
+      }
+    ]
+  },
+  "code_sha256": "d8001d60e9151726e89be43b73a6ad640ca06efb98120d96f10c51842f2030a7",
+  "static": {
+    "ruleset": "laravel-12-v1",
+    "status": "RULES_PASSED",
+    "structure_ok": true,
+    "dynamic_tests": "not_run",
+    "findings": []
+  },
+  "dynamic": {
+    "status": "PASSED_INTERNAL",
+    "reason": "all_tests_passed",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-06be19e618974315a65c545a53ee074d",
+    "created_at": "2026-12-04T09:03:13.308650+00:00",
+    "image": "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+    "mode": "candidate",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-06be19e618974315a65c545a53ee074d",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=768m",
+      "--cpus=1",
+      "--pids-limit=128",
+      "--tmpfs",
+      "/work:rw,nosuid,nodev,size=512m,mode=1777",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-06be19e618974315a65c545a53ee074d\\candidate.php,dst=/input/controller.php,readonly",
+      "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+      "resource-candidate"
+    ],
+    "timeout_seconds": 120,
+    "expected_tests": 14,
+    "candidate_sha256": "d8001d60e9151726e89be43b73a6ad640ca06efb98120d96f10c51842f2030a7",
+    "image_id": "sha256:c95fe0c3ec34c9dc55513447065bf0e4683df297e9b1f8ece544a8dbc2bb05ae",
+    "exit_code": 0,
+    "summary": {
+      "status": "PASSED",
+      "total": 14,
+      "passed": 14,
+      "failure": 0,
+      "error": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "test_index_returns_records_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_store_persists_payload_and_preserves_other",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_show_returns_requested_record_without_mutation",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_update_changes_only_target",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_destroy_removes_only_target_and_returns_empty_204",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_content\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"store_priority\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_title\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_content\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_required_field_rejection_preserves_data with data set \"update_priority\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"show\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"update\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        },
+        {
+          "name": "test_missing_id_returns_json_404_without_mutation with data set \"destroy\"",
+          "class": "Tests.Feature.ResourceContractTest",
+          "outcome": "passed",
+          "evidence": ""
+        }
+      ]
+    },
+    "cleanup_exit_code": 0,
+    "readiness_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\harness\\critic-397be337b1a1401c954fb67c99f1cc68"
+  },
+  "style": {
+    "status": "FAILED_STYLE",
+    "reason": "style_checked",
+    "run_directory": "D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\pint\\critic-pint-fc5df7467a7a40738e377a0d6add296f",
+    "created_at": "2026-12-04T09:03:15.317398+00:00",
+    "image": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "command": [
+      "docker",
+      "run",
+      "--name",
+      "critic-pint-fc5df7467a7a40738e377a0d6add296f",
+      "--pull=never",
+      "--network=none",
+      "--read-only",
+      "--log-driver=none",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges",
+      "--user=10001:10001",
+      "--memory=256m",
+      "--cpus=1",
+      "--pids-limit=64",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,noexec,size=32m,mode=1777",
+      "--mount",
+      "type=bind,src=D:\\Perkuliahan\\tugas_akhir_kel_3\\runs\\20261204T085356Z_interactive_ab1e4fca5bc74d01a67c57b441bbc0ff\\pint\\critic-pint-fc5df7467a7a40738e377a0d6add296f\\NoteController.php,dst=/input/NoteController.php,readonly",
+      "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+      "--test",
+      "--no-config",
+      "--preset=laravel",
+      "--format=json",
+      "-v",
+      "--no-ansi",
+      "/input/NoteController.php"
+    ],
+    "timeout_seconds": 120,
+    "candidate_sha256": "d8001d60e9151726e89be43b73a6ad640ca06efb98120d96f10c51842f2030a7",
+    "image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80",
+    "exit_code": 1,
+    "fixers": [
+      "no_whitespace_in_blank_line",
+      "ordered_imports"
+    ],
+    "diff": "--- /input/NoteController.php\n+++ /input/NoteController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Note;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Note;\n \n class NoteController extends Controller\n {\n@@ -10,7 +10,7 @@\n     public function index()\n     {\n         $notes = Note::all();\n-        \n+\n         return response()->json(['data' => $notes], 200);\n     }\n \n",
+    "cleanup_exit_code": 0
+  },
+  "style_status": "FAILED_STYLE",
+  "elapsed_seconds": 109.123263
+}

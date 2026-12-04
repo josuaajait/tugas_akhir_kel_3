@@ -1,0 +1,67 @@
+{
+  "run_id": "20261204T084308Z_loop_c6ed6419f2334394b6ff23b987e3745c",
+  "stage": "resource_revision_loop",
+  "created_at": "2026-12-04T08:43:08.648941+00:00",
+  "prototype_version": "0.5.0",
+  "spec_id": "inventory_items_basic",
+  "spec_version": "1.0",
+  "model": "qwen2.5:7b-instruct",
+  "endpoint": "http://127.0.0.1:11434",
+  "options": {
+    "temperature": 0.2,
+    "seed": 42,
+    "num_ctx": 8192,
+    "num_predict": 4096
+  },
+  "model_timeout_seconds": 300,
+  "max_revisions": 3,
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "status": "BELUM LOLOS",
+  "initial_source": null,
+  "expected_internal_tests": 16,
+  "resource_contract_sha256": "aede91dd211cea4270e85a7ccb572175630d79001fc604ac8e41651cc5545349",
+  "profile": "laravel-12-v1",
+  "ruleset": "laravel-12-v1",
+  "ruleset_sha256": "be315ead2a87c3991d170683e91043bc28e5daff1f3e9c19ede415b8bb07fc44",
+  "pint_table_sha256": "dec22395fc2a1fa5d623743533fd10bce3e1bf1b17fa9cdd54b1723c96474219",
+  "feedback_limit": 5,
+  "pint_image": "critic-pint:dev",
+  "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf",
+  "provenance": {
+    "schema_version": "1.0",
+    "prototype_source_sha256": "da8cb84199501be8ad8fab7e8f46216b9d72060bb2ded7b9b2fda2fe7a8dd970",
+    "model_identity": {
+      "status": "observed",
+      "requested_name": "qwen2.5:7b-instruct",
+      "ollama_version": "0.40.19",
+      "resolved_name": "qwen2.5:7b-instruct",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "quantization": "Q4_K_M",
+      "issues": []
+    },
+    "hardware": {
+      "architecture": "AMD64",
+      "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 16,
+      "ram_bytes": 17179869184,
+      "nvidia_gpu_name_and_vram_mib": null
+    },
+    "tools": {
+      "php_cli": "PHP 8.1.10 (cli) (built: Aug 30 2022 18:05:49) (ZTS Visual C++ 2019 x64)\nCopyright (c) The PHP Group\nZend Engine v4.1.10, Copyright (c) Zend Technologies",
+      "docker_server_version": "29.9.2"
+    },
+    "tests": {
+      "configured_image": "critic-resource-inventory_items:dev",
+      "test_timeout_seconds": 120,
+      "resource_contract_sha256": "aede91dd211cea4270e85a7ccb572175630d79001fc604ac8e41651cc5545349"
+    }
+  },
+  "stop_reason": "identical_code",
+  "revision_count": 1,
+  "image_id": "sha256:155e484a93754bfbbdea5337fac651b89f264a505de99e87fa4bf6a7d1d32577",
+  "final_code_available": true,
+  "pint_image_id": "sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80"
+}

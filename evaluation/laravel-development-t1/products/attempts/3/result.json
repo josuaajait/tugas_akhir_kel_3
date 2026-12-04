@@ -1,0 +1,99 @@
+{
+  "iteration": 3,
+  "dynamic_status": "reused",
+  "findings": [
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target.",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_update_changes_only_target\nExpected response status code [200] but received 500.\nFailed asserting that 500 is identical to 200.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43",
+      "id": "F-01"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_name\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43",
+      "id": "F-02"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_price\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43",
+      "id": "F-03"
+    },
+    {
+      "source": "dynamic",
+      "location": {
+        "method": "update"
+      },
+      "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\".",
+      "evidence": "Tests\\Feature\\ProductsContractTest::test_required_field_rejection_preserves_data with data set \"update_sku\"\nExpected response status code [422] but received 500.\nFailed asserting that 500 is identical to 422.\n\nThe following exception occurred during the last request:\n\nError: Class \"App\\Http\\Controllers\\Rule\" not found in /work/app/app/Http/Controllers/ProductController.php:43",
+      "id": "F-04"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-V03",
+      "location": {
+        "method": "update",
+        "line": 43
+      },
+      "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore().",
+      "evidence": "'sku' => [ 'required' , 'string' , Rule :: unique ( 'products' ) -> ignore ( $product -> id ) ]",
+      "documentation": "https://laravel.com/docs/12.x/validation#rule-unique",
+      "id": "F-05"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "blank_line_before_statement"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-06"
+    },
+    {
+      "source": "laravel",
+      "check": "LV-G01",
+      "location": {
+        "class": "ProductController",
+        "pint_rule": "ordered_imports"
+      },
+      "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting.",
+      "evidence": "--- /input/ProductController.php\n+++ /input/ProductController.php\n@@ -2,8 +2,8 @@\n \n namespace App\\Http\\Controllers;\n \n+use App\\Models\\Product;\n use Illuminate\\Http\\Request;\n-use App\\Models\\Product;\n \n class ProductController extends Controller\n {\n@@ -10,6 +10,7 @@\n     public function index()\n     {\n         $products = Product::all();\n+\n         return response()->json(['data' => $products], 200);\n     }\n \n",
+      "documentation": "https://laravel.com/docs/12.x/pint#presets",
+      "id": "F-07"
+    }
+  ],
+  "prompt_sha256": "d2d1104d86ac37688950402261764e7665be287240b1c7dc28a8f989cdb59213",
+  "model_called": true,
+  "model_request": {
+    "options": {
+      "temperature": 0.2,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "timeout_seconds": 300,
+    "transport_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "ok",
+        "elapsed_seconds": 115.744549
+      }
+    ]
+  },
+  "code_sha256": "a8782ae82d919e069d623da399cd4d903dfce3197a1361c200f3022fc5967d6a",
+  "reused_from": 2,
+  "elapsed_seconds": 115.751791
+}

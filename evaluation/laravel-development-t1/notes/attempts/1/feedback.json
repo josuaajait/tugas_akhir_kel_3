@@ -1,0 +1,67 @@
+{
+  "iteration": 1,
+  "status": "FAIL",
+  "total_findings": 9,
+  "findings": [
+    {
+      "id": "F-01",
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 29
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+    },
+    {
+      "id": "F-02",
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "show",
+        "line": 31
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Note :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+    },
+    {
+      "id": "F-03",
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 40
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+    },
+    {
+      "id": "F-04",
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "update",
+        "line": 42
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "Note :: find ( $id ) ; if",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+    },
+    {
+      "id": "F-05",
+      "source": "laravel",
+      "check": "LV-E01",
+      "location": {
+        "method": "destroy",
+        "line": 59
+      },
+      "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404).",
+      "evidence": "No findOrFail()/firstOrFail() call.",
+      "documentation": "https://laravel.com/docs/12.x/eloquent#not-found-exceptions"
+    }
+  ]
+}
