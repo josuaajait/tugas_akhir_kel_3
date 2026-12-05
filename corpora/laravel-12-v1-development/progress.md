@@ -126,3 +126,104 @@ Historical artifacts, source candidates, ruleset definitions, and previous T1–
 Corpus construction, AI-assisted draft annotation, and annotation import tooling have been completed.
 
 The corpus remains in draft status pending actual human review, final approval, and freezing.
+## 10. Second-pass AI Annotation Audit
+
+A second-pass AI annotation audit was conducted on all 45 controllers and 990 case-rule pairs.
+
+The audit retained 987 labels and revised three labels to UNDETERMINED because of unresolved rule interpretations.
+
+### Audited Label Distribution
+
+| Label | Initial Draft | Audited |
+|---|---:|---:|
+| COMPLIANT | 779 | 777 |
+| VIOLATED | 63 | 62 |
+| NOT_APPLICABLE | 53 | 53 |
+| UNDETERMINED | 95 | 98 |
+| Total | 990 | 990 |
+
+Binary label coverage: 839/990 (84.75%).
+
+### Distribution by Origin
+
+| Origin | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
+|---|---:|---:|---:|---:|
+| Synthetic | 431 | 25 | 25 | 69 |
+| Edge case | 143 | 8 | 8 | 17 |
+| Qwen | 203 | 29 | 20 | 12 |
+
+## 11. AI Audit Import Tooling
+
+Added:
+
+- import_ai_audited_annotations.py
+- test_ai_annotation_import.py
+
+The AI audit importer is separate from the human-reviewed annotation importer.
+
+The importer verifies source integrity, audit checksums, label completeness, change history, evidence coverage, and case mapping.
+
+The importer does not generate human attestations, finalize ground truth, or freeze the corpus.
+
+An issue involving directory renaming across Windows drives was resolved by creating temporary staging directories under the output parent directory.
+
+## 12. AI Audit Import Verification
+
+| Test | Result |
+|---|---|
+| Valid audit import | PASS |
+| Missing manifest | PASS |
+| Modified manifest | PASS |
+| Modified label file | PASS |
+| Invalid label | PASS |
+| Duplicate label | PASS |
+| Invalid human attribution | PASS |
+| Invalid change history | PASS |
+| Missing evidence | PASS |
+| Repeated import | PASS |
+
+Total tests: 10.
+
+Passed: 10.
+
+Failed: 0.
+
+Errors: 0.
+
+Observed execution time: 4.457 seconds.
+
+The previous human annotation import tests also passed 8/8.
+
+Actual AI audit import: PASS.
+
+Imported pairs: 990.
+
+Output checksum verification: PASS (3/3).
+
+Original corpus modifications during import: 0.
+
+## 13. Methodological Status
+
+- Annotation method: AI-only second-pass review.
+- Human-reviewed pairs: 0.
+- Independent blind annotation: False.
+- Methodology approval: PENDING.
+- Ground truth finalized: False.
+- Corpus frozen: False.
+- Held-out evaluation: False.
+
+The audited annotations are intended as an exploratory development reference.
+
+The original annotation protocol remains unchanged. Adoption of AI-only annotations as final ground truth requires explicit methodological approval and documented protocol revision.
+
+No new Critic predictions, PHP lint, Pint checks, or candidate execution were performed during the annotation audit.
+
+Binary label coverage must not be interpreted as Critic detection accuracy.
+
+The original review packet, private case mapping, AI draft, audit package, and imported results must be preserved separately.
+
+## 14. Audit Checkpoint Conclusion
+
+The second-pass AI audit and its import tooling have been implemented and verified.
+
+The corpus remains unfrozen pending methodological approval and final annotation decisions.
