@@ -227,3 +227,297 @@ The original review packet, private case mapping, AI draft, audit package, and i
 The second-pass AI audit and its import tooling have been implemented and verified.
 
 The corpus remains unfrozen pending methodological approval and final annotation decisions.
+
+## 15. Reference PHP Lint Verification
+
+Added:
+
+- tools/verify_reference_php_lint.py
+- tools/test_reference_php_lint.py
+
+All 45 controllers were checked using PHP lint in an isolated Docker environment.
+
+The initial per-controller container approach was replaced with a single-container batch mechanism to reduce Docker startup overhead.
+
+### Reference Environment
+
+- PHP: 8.3.37
+- Docker: 29.9.2
+- Image: critic-pint:dev
+- Image ID: sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80
+- Command: php -n -l
+- Network: disabled
+- Candidate mount: read-only
+- Candidate execution: no
+
+### LV-S01 Results
+
+| Label | Before | After |
+|---|---:|---:|
+| COMPLIANT | 0 | 44 |
+| VIOLATED | 1 | 1 |
+| UNDETERMINED | 44 | 0 |
+| Total | 45 | 45 |
+
+SYN-023 was confirmed to contain invalid PHP syntax.
+
+- Controllers checked: 45/45
+- Changed labels: 44
+- Tool errors: 0
+- Original corpus modifications: 0
+- Automated tests: 10/10 PASS
+- Test duration: 0.041 seconds
+
+Evidence:
+
+work/laravel-t3-review/reference-verification/php-lint-evidence.json
+
+SHA256:
+
+83ba4ff747eca031f674f74815127d8ad1bd84fc3a8f32a263ddefe575dc4c51
+
+## 16. Reference Laravel Pint Verification
+
+Added:
+
+- tools/verify_reference_pint.py
+- tools/test_reference_pint.py
+
+Laravel Pint was executed using the same pinned image and configuration as the existing Laravel profile implementation.
+
+### Reference Configuration
+
+- Pint version: 1.32.3
+- Preset: laravel
+- Arguments: --test --no-config --preset=laravel --format=json -v --no-ansi
+- Execution mode: single-container batch
+- Candidate filenames: expected controller filenames
+- Candidate modification: no
+- Candidate execution: no
+
+SYN-023 was excluded from style assessment because PHP lint confirmed invalid syntax.
+
+### LV-G01 Results
+
+| Label | Before | After |
+|---|---:|---:|
+| COMPLIANT | 0 | 25 |
+| VIOLATED | 13 | 19 |
+| UNDETERMINED | 32 | 1 |
+| Total | 45 | 45 |
+
+- Controllers checked: 44
+- Invalid syntax exclusions: 1
+- Changed labels: 31
+- Tool errors: 0
+- Automated tests: 12/12 PASS
+- Test duration: 0.502 seconds
+
+All 13 previously identified style violations were confirmed. Six additional violations were identified among previously undetermined labels.
+
+### Pint Results by Origin
+
+| Origin | COMPLIANT | VIOLATED | UNDETERMINED |
+|---|---:|---:|---:|
+| Synthetic | 20 | 4 | 1 |
+| Edge case | 5 | 3 | 0 |
+| Qwen | 0 | 12 | 0 |
+| Total | 25 | 19 | 1 |
+
+### Pint Fixer Occurrences
+
+| Fixer | Occurrences |
+|---|---:|
+| ordered_imports | 17 |
+| blank_line_before_statement | 9 |
+| fully_qualified_strict_types | 6 |
+| not_operator_with_successor_space | 6 |
+| single_blank_line_at_eof | 4 |
+| no_whitespace_in_blank_line | 2 |
+| single_quote | 1 |
+| concat_space | 1 |
+| Total | 46 |
+
+A controller may contain multiple Pint fixer findings. These findings are limited to the selected development corpus and must not be generalized to all Qwen-generated code.
+
+Evidence:
+
+work/laravel-t3-review/reference-verification/pint-evidence.json
+
+SHA256:
+
+52cb15db0c8b0e922b17f99995ddb3b7ab2d8a8247b16c1c90c74470632ae1ea
+
+## 17. Unresolved Rule Interpretations
+
+Three remaining annotation ambiguities were examined using the original controller source, specification, and documented research rules.
+
+| Case | Rule | Current Label | Proposed Label |
+|---|---|---|---|
+| SYN-020 | LV-R01 | UNDETERMINED | COMPLIANT |
+| SYN-024 | LV-R01 | UNDETERMINED | COMPLIANT |
+| EDGE-005 | LV-V04 | UNDETERMINED | VIOLATED |
+
+### SYN-020
+
+The show method contains a correctly structured return statement after dd().
+
+The proposed interpretation treats LV-R01 as a structural response rule, while LV-R02 addresses the prohibited debugging helper.
+
+### SYN-024
+
+The required index method is missing and is replaced by listing.
+
+The proposed interpretation limits LV-R01 to response structure in existing action methods. Missing required methods remain violations of LV-S04 and LV-S07.
+
+### EDGE-005
+
+Validator::make constructs a validator, but getData() is used without executing validation.
+
+The proposed interpretation requires LV-V04 to positively delegate validation failures to the framework rather than merely avoid manual failure handling.
+
+All three interpretations remain pending approval and have not been applied.
+
+Twenty additional labels associated with SYN-023 remain UNDETERMINED because of invalid PHP syntax.
+
+No research rule definitions were modified.
+
+## 18. Reference Annotation Reconciliation
+
+Added:
+
+- tools/reconcile_reference_annotations.py
+- tools/test_reference_reconciliation.py
+
+The reconciliation combines the AI-audited annotations with the PHP lint and Laravel Pint reference evidence.
+
+The original annotations, review packet, private case mapping, protocol, and corpus are preserved.
+
+### Reconciliation Summary
+
+- Controllers: 45
+- Rules: 22
+- Annotation pairs: 990
+- Reference evidence records: 90
+- Successfully verified reference pairs: 89
+- Reference exclusions: 1
+- PHP lint label changes: 44
+- Pint label changes: 31
+- Total changed labels: 75
+- Unchanged labels: 915
+- Pending interpretations: 3
+- Applied interpretations: 0
+
+### Reconciled Distribution
+
+| Label | AI Audit | Reconciled |
+|---|---:|---:|
+| COMPLIANT | 777 | 846 |
+| VIOLATED | 62 | 68 |
+| NOT_APPLICABLE | 53 | 53 |
+| UNDETERMINED | 98 | 23 |
+| Total | 990 | 990 |
+
+### Distribution by Origin
+
+| Origin | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
+|---|---:|---:|---:|---:|
+| Synthetic | 475 | 28 | 25 | 22 |
+| Edge case | 156 | 11 | 8 | 1 |
+| Qwen | 215 | 29 | 20 | 0 |
+| Total | 846 | 68 | 53 | 23 |
+
+### Annotation Coverage
+
+- Binary labels: 914
+- Total annotation pairs: 990
+- Applicable annotation pairs: 937
+- Overall binary coverage: 92.32%
+- Applicable binary coverage: 97.55%
+
+Coverage represents the availability of binary reference labels, not Critic Agent detection accuracy.
+
+### Reconciliation Outputs
+
+Directory:
+
+work/laravel-t3-review/reference-verification/reconciled-ai-reference/
+
+| File | SHA256 |
+|---|---|
+| reconciled-labels.json | 002f3dc4207a824c6025110f64066b0870cf7773f1e806f976047881681c83ab |
+| label-changes.json | 7cecc0717993ca573ecdc566c4a39ceafdd3791873374c36776eb6b31afa29de |
+| pending-interpretations.json | fbd67b71af8c0e761b9bf3afec027c0db173abd73df1a247c23c748120a62043 |
+| unresolved-labels.json | 8a351421211c9fd02eb7e19598ae31a1be79c68017ed1e651da689b5abfa2730 |
+| reconciliation-manifest.json | 60d29bba6e377e97da861077a113a147bb30b7aa53312136f58e1f39f4fc155d |
+
+All five payload checksums were verified successfully.
+
+The original audit annotations are retained within each reconciled annotation record.
+
+## 19. Reconciliation Testing
+
+| Test | Result |
+|---|---|
+| Actual output checksums | PASS |
+| Complete annotation matrix | PASS |
+| Reconciliation reproducibility | PASS |
+| Label change history | PASS |
+| Label distribution | PASS |
+| Pending interpretation protection | PASS |
+| Unresolved label integrity | PASS |
+| Invalid annotation matrix rejection | PASS |
+| Invalid reference metadata rejection | PASS |
+| Invalid reference results rejection | PASS |
+| Reference checksum mismatch rejection | PASS |
+| Methodology and overwrite protection | PASS |
+
+- Tests executed: 12
+- Tests passed: 12
+- Test duration: 0.584 seconds
+
+Negative tests used in-memory copies and mocking without modifying the original research evidence.
+
+### Accumulated T3 Tooling Tests
+
+| Test Suite | Passed | Total |
+|---|---:|---:|
+| Human annotation importer | 8 | 8 |
+| AI annotation importer | 10 | 10 |
+| PHP lint verifier | 10 | 10 |
+| Laravel Pint verifier | 12 | 12 |
+| Reference reconciliation | 12 | 12 |
+| Total | 52 | 52 |
+
+These results represent separate T3 tooling test executions, including evidence regression tests. They do not represent a full repository regression run.
+
+Evidence regression tests require the original local research artifacts and pinned checksums.
+
+## 20. Methodological Status and Limitations
+
+Current status: RECONCILED_EXPLORATORY_ONLY
+
+- Human-reviewed pairs: 0
+- Human review attested: false
+- Independent blind annotation: false
+- Independent accuracy evidence: false
+- Methodology approval: PENDING
+- Rule interpretation approval: PENDING
+- Ground truth finalized: false
+- Corpus frozen: false
+- Held-out corpus: false
+- Critic predictions used for reconciliation: false
+
+Prior exposure to mutation designs and T1 development results prevents an independent blind annotation claim.
+
+PHP lint and Pint are reference-tool checks. Agreement with Critic components using the same tools must be reported as tool agreement rather than independent detection accuracy.
+
+The three proposed rule interpretations require documented approval before application.
+
+The existing protocol requires actual human review for final ground truth. An AI-only alternative requires an explicitly approved methodological revision.
+
+The corpus remains unfrozen and is restricted to exploratory development use.
+
+No new Critic Agent predictions or dynamic candidate execution were performed during reference reconciliation.
+
+The local research artifacts remain outside Git and require separate backup. Committing the tooling and documenting checksums does not back up the evidence files.
