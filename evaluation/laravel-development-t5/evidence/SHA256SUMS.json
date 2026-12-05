@@ -1,0 +1,9 @@
+{
+  "baseline-comparison.json": "db828de8ab4e8897ff94ff56b6b76a7a55284b64a2ad14a4da53e423b998e4b4",
+  "compatibility-report.json": "a1549baa1714492828b4e0be8be7fa42e77ac83dd12a2ccdb48659c1e9a24b4b",
+  "grouping-summary.json": "a2b44f359ff3a0744ca5a5c2f7621b3c9816dd66c14c4b84b780160d0ae47f41",
+  "prompt-comparison.json": "7425cf08c9486c2fa87b109d89031001d7ec82ddd6c65b72e61748b007262934",
+  "regression-results.json": "eb994c87c75e29067df774f5ab06bbce3f917b6566ce2d2a510fee29fbf6406e",
+  "strategy-comparison.csv": "f9c20ced4e2f24968d49fdb95c10fafed24a8fbfe6173277af0118cee5ae432e",
+  "strategy-comparison.json": "47cd84748b7c547c6981a65066bb9eeb71a34e6ccac8d6877784d49a92db37df"
+}

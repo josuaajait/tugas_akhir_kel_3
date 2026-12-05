@@ -1,0 +1,1003 @@
+{
+  "counterfactual_baseline_prompts": 40,
+  "events": [
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2197,
+      "iteration": 0,
+      "prompt_bytes": 6568,
+      "prompt_sha256": "bbbaae034c447f6d7069c31b1e5337f43a474b2b63130363eedb1dd3fe011552",
+      "resource": "products",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3251,
+      "iteration": 1,
+      "prompt_bytes": 7692,
+      "prompt_sha256": "b3ef7d9b132b91f32dfe60e5397859d0c92aab86d6fe09cebea8997a6b0a0d9b",
+      "resource": "products",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3250,
+      "iteration": 2,
+      "prompt_bytes": 7361,
+      "prompt_sha256": "d2d1104d86ac37688950402261764e7665be287240b1c7dc28a8f989cdb59213",
+      "resource": "products",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2257,
+      "iteration": 0,
+      "prompt_bytes": 6293,
+      "prompt_sha256": "9ac08c1226de09b805f850186beb0812bf889083a9400f5eb64b9c39bcfc6fc7",
+      "resource": "books",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4041,
+      "iteration": 0,
+      "prompt_bytes": 8712,
+      "prompt_sha256": "3681e438a0a619b8d1d01b6b7ae6b58689f43ccf895f8a29caa0c6056cf24b86",
+      "resource": "inventory_items",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2494,
+      "iteration": 0,
+      "prompt_bytes": 6832,
+      "prompt_sha256": "4266e37d0c2124e878eae80442375ef18092ac1469d7b0399498f3923b337cd2",
+      "resource": "notes",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2435,
+      "iteration": 1,
+      "prompt_bytes": 6854,
+      "prompt_sha256": "e9468a9aa4d9e018d5280c67643a1bcc1527bb5e4dcbada20228dd7e92b0608d",
+      "resource": "notes",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "B01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4603,
+      "iteration": 0,
+      "prompt_bytes": 8974,
+      "prompt_sha256": "42df1917eeafd1b0af01903360007753eae6717e4f1a125380e76bf6b23b313c",
+      "resource": "products",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5609,
+      "iteration": 1,
+      "prompt_bytes": 10050,
+      "prompt_sha256": "8185a80688144b9fe6375afbec1361b8d8dbd53ec711915630a58facccb23bb4",
+      "resource": "products",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5203,
+      "iteration": 2,
+      "prompt_bytes": 9314,
+      "prompt_sha256": "b472e2e967b0e60379f19a1bf67b36afdfd4ca74e24ac4c34c6743de38aeb31b",
+      "resource": "products",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4602,
+      "iteration": 0,
+      "prompt_bytes": 8638,
+      "prompt_sha256": "d72390d871e9d5fc09ea3a234d1ab93d8ac56513441486f8ba5386a88a89f778",
+      "resource": "books",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 6259,
+      "iteration": 0,
+      "prompt_bytes": 10930,
+      "prompt_sha256": "00caa7783a559b2fae7cd0eda1961dab1ddad1529c7eca5384d42cbd91e129a9",
+      "resource": "inventory_items",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4765,
+      "iteration": 0,
+      "prompt_bytes": 9103,
+      "prompt_sha256": "948e0a5c73cc553a937624bbef88c7f9a48e5a010cf51285b72eca06bd7abdfa",
+      "resource": "notes",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7570,
+      "iteration": 1,
+      "prompt_bytes": 11989,
+      "prompt_sha256": "48b80b0a2d3820fb23eb7c9f444972a66090351750b9dafa3e2dd49d954245aa",
+      "resource": "notes",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "B02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9558,
+      "iteration": 0,
+      "prompt_bytes": 13929,
+      "prompt_sha256": "2266b2cdf948340ab704f13bdc1eb471da754ea4c2d3755ac7640323a5407633",
+      "resource": "products",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 10963,
+      "iteration": 1,
+      "prompt_bytes": 15404,
+      "prompt_sha256": "dd792147b6fd466729fd5f84dae92e5c4362b877f19468520351b65400776d89",
+      "resource": "products",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5203,
+      "iteration": 2,
+      "prompt_bytes": 9314,
+      "prompt_sha256": "b472e2e967b0e60379f19a1bf67b36afdfd4ca74e24ac4c34c6743de38aeb31b",
+      "resource": "products",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 11256,
+      "iteration": 0,
+      "prompt_bytes": 15292,
+      "prompt_sha256": "ddd4a88f132e05166bc5a559c992bdf8f29d7f027afed2bbb5296e73397f2141",
+      "resource": "books",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 8461,
+      "iteration": 0,
+      "prompt_bytes": 13132,
+      "prompt_sha256": "027847e39fbc4c4bb60d2765b5b9455cbc418b5ecfd8b3d22def75f6467d80d8",
+      "resource": "inventory_items",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9505,
+      "iteration": 0,
+      "prompt_bytes": 13843,
+      "prompt_sha256": "10319506d446c8ffb862cf2ac9c417079058a6f5f9209c754206ae168dde1e84",
+      "resource": "notes",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7570,
+      "iteration": 1,
+      "prompt_bytes": 11989,
+      "prompt_sha256": "48b80b0a2d3820fb23eb7c9f444972a66090351750b9dafa3e2dd49d954245aa",
+      "resource": "notes",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "B03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 14884,
+      "iteration": 0,
+      "prompt_bytes": 19255,
+      "prompt_sha256": "df39c470c4530ce4950272c2466eab413db6ad8b2e0ab65da51ef3f0877bf513",
+      "resource": "products",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 10963,
+      "iteration": 1,
+      "prompt_bytes": 15404,
+      "prompt_sha256": "dd792147b6fd466729fd5f84dae92e5c4362b877f19468520351b65400776d89",
+      "resource": "products",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5203,
+      "iteration": 2,
+      "prompt_bytes": 9314,
+      "prompt_sha256": "b472e2e967b0e60379f19a1bf67b36afdfd4ca74e24ac4c34c6743de38aeb31b",
+      "resource": "products",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 11256,
+      "iteration": 0,
+      "prompt_bytes": 15292,
+      "prompt_sha256": "ddd4a88f132e05166bc5a559c992bdf8f29d7f027afed2bbb5296e73397f2141",
+      "resource": "books",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 12094,
+      "iteration": 0,
+      "prompt_bytes": 16765,
+      "prompt_sha256": "6c963beb6d038c1b3f7f0a92b1358de6d949ae7a06d3f580210f88ed0d0adfef",
+      "resource": "inventory_items",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 12818,
+      "iteration": 0,
+      "prompt_bytes": 17156,
+      "prompt_sha256": "ca222fe0a89e8a2fe406f1a638dda7eeb83b2d4e3e5a330c4e15e0f3be772a17",
+      "resource": "notes",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7570,
+      "iteration": 1,
+      "prompt_bytes": 11989,
+      "prompt_sha256": "48b80b0a2d3820fb23eb7c9f444972a66090351750b9dafa3e2dd49d954245aa",
+      "resource": "notes",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "B04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 14884,
+      "iteration": 0,
+      "prompt_bytes": 19255,
+      "prompt_sha256": "df39c470c4530ce4950272c2466eab413db6ad8b2e0ab65da51ef3f0877bf513",
+      "resource": "products",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 10963,
+      "iteration": 1,
+      "prompt_bytes": 15404,
+      "prompt_sha256": "dd792147b6fd466729fd5f84dae92e5c4362b877f19468520351b65400776d89",
+      "resource": "products",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5203,
+      "iteration": 2,
+      "prompt_bytes": 9314,
+      "prompt_sha256": "b472e2e967b0e60379f19a1bf67b36afdfd4ca74e24ac4c34c6743de38aeb31b",
+      "resource": "products",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 11256,
+      "iteration": 0,
+      "prompt_bytes": 15292,
+      "prompt_sha256": "ddd4a88f132e05166bc5a559c992bdf8f29d7f027afed2bbb5296e73397f2141",
+      "resource": "books",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 17255,
+      "iteration": 0,
+      "prompt_bytes": 21926,
+      "prompt_sha256": "c85a0da4c80644b77c5bd8812d44c746fef8d2836b5c24a8259bbee303edba57",
+      "resource": "inventory_items",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 12818,
+      "iteration": 0,
+      "prompt_bytes": 17156,
+      "prompt_sha256": "ca222fe0a89e8a2fe406f1a638dda7eeb83b2d4e3e5a330c4e15e0f3be772a17",
+      "resource": "notes",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7570,
+      "iteration": 1,
+      "prompt_bytes": 11989,
+      "prompt_sha256": "48b80b0a2d3820fb23eb7c9f444972a66090351750b9dafa3e2dd49d954245aa",
+      "resource": "notes",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "B05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9821,
+      "iteration": 0,
+      "prompt_bytes": 14918,
+      "prompt_sha256": "c73d170f14590c62b40a959ecb443910425c0e4903d68e1fc9b6a5b7beda445e",
+      "resource": "products",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9176,
+      "iteration": 1,
+      "prompt_bytes": 14343,
+      "prompt_sha256": "2a64cbe54d2d23d2de97218e84b8b8d9a1ad3c8cef5ea623b335d9541a9f1dcf",
+      "resource": "products",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "iteration": 2,
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "iteration": 0,
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 1,
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "iteration": 2,
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 11050,
+      "iteration": 0,
+      "prompt_bytes": 16447,
+      "prompt_sha256": "167154766a96d773459267e0e2a39b45931650189ab8cc7192c6f6578322048e",
+      "resource": "inventory_items",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9201,
+      "iteration": 0,
+      "prompt_bytes": 14265,
+      "prompt_sha256": "64d6eac0749d52c48c360c75d562046a513a06eef2323d124f1d63de828be65f",
+      "resource": "notes",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "iteration": 1,
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 2,
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "strategy": "G01"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3373,
+      "iteration": 0,
+      "prompt_bytes": 8470,
+      "prompt_sha256": "67df12865385c1881929c0108680ecad5b0ab5dbdfa821e6bc7bc5b3d81a4adf",
+      "resource": "products",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3916,
+      "iteration": 1,
+      "prompt_bytes": 9083,
+      "prompt_sha256": "f5b7b7329bd01c72e8358da0563a1f2bc098c857a18bc0ea081370a7864c259a",
+      "resource": "products",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3915,
+      "iteration": 2,
+      "prompt_bytes": 8752,
+      "prompt_sha256": "5474a3a81922910690b98c10d7dfd08608c65b54c5a22e83c22e0c707b8503a4",
+      "resource": "products",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4019,
+      "iteration": 0,
+      "prompt_bytes": 8781,
+      "prompt_sha256": "10cda0a925d57db04de7e3cdda04d991d0a1fca263cc8e74cf388d577efe0465",
+      "resource": "books",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 1,
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "iteration": 2,
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3789,
+      "iteration": 0,
+      "prompt_bytes": 9186,
+      "prompt_sha256": "583fdeb17ae1cb873068f7cbfa0a52bf453db8b8f26de617325e123f7b3706b8",
+      "resource": "inventory_items",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3390,
+      "iteration": 0,
+      "prompt_bytes": 8454,
+      "prompt_sha256": "0ddfecc86cdcd4dd5556cc3e0083988b953d69afb52ca9e6cb3027d4be544c0f",
+      "resource": "notes",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2388,
+      "iteration": 1,
+      "prompt_bytes": 7533,
+      "prompt_sha256": "de15cd2efd6e3495cee61dd45f4d0cc0a6aea72a495897f296c4c30912a5ee21",
+      "resource": "notes",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 2,
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "strategy": "G02"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5580,
+      "iteration": 0,
+      "prompt_bytes": 10677,
+      "prompt_sha256": "e4fdaaa0cdf27b7a08ee90a11ec53d495c8d7004adf289617c675e9dfb6a39dd",
+      "resource": "products",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 6124,
+      "iteration": 1,
+      "prompt_bytes": 11291,
+      "prompt_sha256": "194ab088019652e53b9301871316e106771ebcdc2c325a9b28cbe713f141e7cf",
+      "resource": "products",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "iteration": 2,
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5423,
+      "iteration": 0,
+      "prompt_bytes": 10185,
+      "prompt_sha256": "6563f5cd69d16375f9bc7d9b70817fa6621f4a6a2e7cf86d2869398c050732cd",
+      "resource": "books",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 1,
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "iteration": 2,
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 4591,
+      "iteration": 0,
+      "prompt_bytes": 9988,
+      "prompt_sha256": "48369f5ca43688cba7d95a63896008d1eb50280aa87c74e54126b2dd9b9190a7",
+      "resource": "inventory_items",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5594,
+      "iteration": 0,
+      "prompt_bytes": 10658,
+      "prompt_sha256": "006d61a3c8a8ff0477b9397ee7b80f7698a6a3e5f6754d3de6767be52185116a",
+      "resource": "notes",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "iteration": 1,
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 2,
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "strategy": "G03"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7614,
+      "iteration": 0,
+      "prompt_bytes": 12711,
+      "prompt_sha256": "ac0a47d4d66b1cb41b2371017f57db42206c503b1aae94108d2c67970e63310f",
+      "resource": "products",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 6968,
+      "iteration": 1,
+      "prompt_bytes": 12135,
+      "prompt_sha256": "6ca2ed5fba73c6d96fb45207d3f6942291652fdf53d49e45d397e0c1c21fa805",
+      "resource": "products",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "iteration": 2,
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "iteration": 0,
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 1,
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "iteration": 2,
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7365,
+      "iteration": 0,
+      "prompt_bytes": 12762,
+      "prompt_sha256": "0e1a205985d7d3fe7bee20ac4641a84556482d05436ac53ca5183168d159e539",
+      "resource": "inventory_items",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 6997,
+      "iteration": 0,
+      "prompt_bytes": 12061,
+      "prompt_sha256": "229c9e1de1cc9e93be06dfe7aeadf31108bd67a7467c4bc3914936b7f8d7efaf",
+      "resource": "notes",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "iteration": 1,
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 2,
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "strategy": "G04"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1064,
+      "iteration": 0,
+      "prompt_bytes": 6161,
+      "prompt_sha256": "988e7cb12f5bb41075b2532e918dea2adfb965de570fde698e985b955f7b1edf",
+      "resource": "products",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3008,
+      "iteration": 1,
+      "prompt_bytes": 8175,
+      "prompt_sha256": "f72e6b6c9785f54bf145167fcab2e3f4af12b2584a662ceb67fb5c01354b924b",
+      "resource": "products",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3006,
+      "iteration": 2,
+      "prompt_bytes": 7843,
+      "prompt_sha256": "b4410474fdd69bab810006bda7979e8cb80b7c4205215ff5c3a01f246647f0d8",
+      "resource": "products",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1815,
+      "iteration": 0,
+      "prompt_bytes": 6577,
+      "prompt_sha256": "4379c0d864933e86667acc68fcaff3ae0f69156e103d740cbbaccfa128c4d5ff",
+      "resource": "books",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": true,
+      "feedback_bytes": 1982,
+      "iteration": 1,
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": true,
+      "feedback_bytes": 1960,
+      "iteration": 2,
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 3789,
+      "iteration": 0,
+      "prompt_bytes": 9186,
+      "prompt_sha256": "583fdeb17ae1cb873068f7cbfa0a52bf453db8b8f26de617325e123f7b3706b8",
+      "resource": "inventory_items",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1151,
+      "iteration": 0,
+      "prompt_bytes": 6215,
+      "prompt_sha256": "2fbff91b0d21b50b2a3dc2bb1b545efa1e4aa8fda01daedc75110e21d7103967",
+      "resource": "notes",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2388,
+      "iteration": 1,
+      "prompt_bytes": 7533,
+      "prompt_sha256": "de15cd2efd6e3495cee61dd45f4d0cc0a6aea72a495897f296c4c30912a5ee21",
+      "resource": "notes",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": true,
+      "feedback_bytes": 1982,
+      "iteration": 2,
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "strategy": "G05"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9821,
+      "iteration": 0,
+      "prompt_bytes": 14918,
+      "prompt_sha256": "c73d170f14590c62b40a959ecb443910425c0e4903d68e1fc9b6a5b7beda445e",
+      "resource": "products",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9176,
+      "iteration": 1,
+      "prompt_bytes": 14343,
+      "prompt_sha256": "2a64cbe54d2d23d2de97218e84b8b8d9a1ad3c8cef5ea623b335d9541a9f1dcf",
+      "resource": "products",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "iteration": 2,
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "iteration": 0,
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 1,
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "iteration": 2,
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 13259,
+      "iteration": 0,
+      "prompt_bytes": 18656,
+      "prompt_sha256": "5d086ff2883d7ff02fc578f4c712cd2279cfff45e233d1a1342b334f27848dd8",
+      "resource": "inventory_items",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 9201,
+      "iteration": 0,
+      "prompt_bytes": 14265,
+      "prompt_sha256": "64d6eac0749d52c48c360c75d562046a513a06eef2323d124f1d63de828be65f",
+      "resource": "notes",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "iteration": 1,
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "strategy": "G06"
+    },
+    {
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "iteration": 2,
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "strategy": "G06"
+    }
+  ],
+  "experimental_grouped_strategy_prompts": 60,
+  "grouped_mechanism_prompts": 57,
+  "historical_fallback_prompts": 3,
+  "historical_prompts": 10,
+  "new_model_calls": 0,
+  "prompt_records": 110,
+  "schema_version": "t5-offline-evidence-v1",
+  "token_budget_verified": false
+}
