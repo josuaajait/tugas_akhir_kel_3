@@ -1,0 +1,653 @@
+{
+  "events": [
+    {
+      "evidence_bytes_saved": 4996,
+      "evidence_reduction_percent": 76.83,
+      "finding_categories": {
+        "laravel": 13,
+        "pint": 5
+      },
+      "finding_count": 18,
+      "group_categories": {
+        "laravel": 3,
+        "pint": 1
+      },
+      "group_count": 4,
+      "group_reduction_percent": 77.78,
+      "grouped_evidence_bytes": 1507,
+      "grouped_json_bytes": 7156,
+      "groups": [
+        {
+          "category": "laravel",
+          "check": "LV-G05",
+          "finding_count": 6,
+          "group_id": "FG-01",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-01",
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-06"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-V03",
+          "finding_count": 1,
+          "group_id": "FG-02",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-07"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-03",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-08",
+            "F-09",
+            "F-10",
+            "F-11",
+            "F-12",
+            "F-13"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 5,
+          "group_id": "FG-04",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-14",
+            "F-15",
+            "F-16",
+            "F-17",
+            "F-18"
+          ]
+        }
+      ],
+      "iteration": 0,
+      "normalized_json_bytes": 13490,
+      "original_evidence_bytes": 6503,
+      "represented_findings": 18,
+      "resource": "products",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 2750,
+      "evidence_reduction_percent": 56.29,
+      "finding_categories": {
+        "dynamic": 4,
+        "laravel": 7,
+        "pint": 3
+      },
+      "finding_count": 14,
+      "group_categories": {
+        "dynamic": 2,
+        "laravel": 2,
+        "pint": 1
+      },
+      "group_count": 5,
+      "group_reduction_percent": 64.29,
+      "grouped_evidence_bytes": 2135,
+      "grouped_json_bytes": 7291,
+      "groups": [
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 1,
+          "group_id": "FG-01",
+          "grouping_type": "individual",
+          "source_ids": [
+            "F-01"
+          ]
+        },
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 3,
+          "group_id": "FG-02",
+          "grouping_type": "dynamic_parameterized",
+          "source_ids": [
+            "F-02",
+            "F-03",
+            "F-04"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-V03",
+          "finding_count": 1,
+          "group_id": "FG-03",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-05"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-04",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-09",
+            "F-10",
+            "F-11"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 3,
+          "group_id": "FG-05",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-12",
+            "F-13",
+            "F-14"
+          ]
+        }
+      ],
+      "iteration": 1,
+      "normalized_json_bytes": 10103,
+      "original_evidence_bytes": 4885,
+      "represented_findings": 14,
+      "resource": "products",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 952,
+      "evidence_reduction_percent": 39.77,
+      "finding_categories": {
+        "dynamic": 4,
+        "laravel": 1,
+        "pint": 2
+      },
+      "finding_count": 7,
+      "group_categories": {
+        "dynamic": 2,
+        "laravel": 1,
+        "pint": 1
+      },
+      "group_count": 4,
+      "group_reduction_percent": 42.86,
+      "grouped_evidence_bytes": 1442,
+      "grouped_json_bytes": 4848,
+      "groups": [
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 1,
+          "group_id": "FG-01",
+          "grouping_type": "individual",
+          "source_ids": [
+            "F-01"
+          ]
+        },
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 3,
+          "group_id": "FG-02",
+          "grouping_type": "dynamic_parameterized",
+          "source_ids": [
+            "F-02",
+            "F-03",
+            "F-04"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-V03",
+          "finding_count": 1,
+          "group_id": "FG-03",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-05"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 2,
+          "group_id": "FG-04",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-06",
+            "F-07"
+          ]
+        }
+      ],
+      "iteration": 2,
+      "normalized_json_bytes": 4851,
+      "original_evidence_bytes": 2394,
+      "represented_findings": 7,
+      "resource": "products",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 3430,
+      "evidence_reduction_percent": 73.83,
+      "finding_categories": {
+        "laravel": 10,
+        "pint": 4
+      },
+      "finding_count": 14,
+      "group_categories": {
+        "laravel": 2,
+        "pint": 1
+      },
+      "group_count": 3,
+      "group_reduction_percent": 78.57,
+      "grouped_evidence_bytes": 1216,
+      "grouped_json_bytes": 5513,
+      "groups": [
+        {
+          "category": "laravel",
+          "check": "LV-G05",
+          "finding_count": 4,
+          "group_id": "FG-01",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-01",
+            "F-02",
+            "F-03",
+            "F-04"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-02",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-05",
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-09",
+            "F-10"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 4,
+          "group_id": "FG-03",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-11",
+            "F-12",
+            "F-13",
+            "F-14"
+          ]
+        }
+      ],
+      "iteration": 0,
+      "normalized_json_bytes": 10153,
+      "original_evidence_bytes": 4646,
+      "represented_findings": 14,
+      "resource": "books",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 388,
+      "evidence_reduction_percent": 50.0,
+      "finding_categories": {
+        "pint": 2
+      },
+      "finding_count": 2,
+      "group_categories": {
+        "pint": 1
+      },
+      "group_count": 1,
+      "group_reduction_percent": 50.0,
+      "grouped_evidence_bytes": 388,
+      "grouped_json_bytes": 1545,
+      "groups": [
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 2,
+          "group_id": "FG-01",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-01",
+            "F-02"
+          ]
+        }
+      ],
+      "iteration": 1,
+      "normalized_json_bytes": 1750,
+      "original_evidence_bytes": 776,
+      "represented_findings": 2,
+      "resource": "books",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 398,
+      "evidence_reduction_percent": 50.0,
+      "finding_categories": {
+        "pint": 2
+      },
+      "finding_count": 2,
+      "group_categories": {
+        "pint": 1
+      },
+      "group_count": 1,
+      "group_reduction_percent": 50.0,
+      "grouped_evidence_bytes": 398,
+      "grouped_json_bytes": 1512,
+      "groups": [
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 2,
+          "group_id": "FG-01",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-01",
+            "F-02"
+          ]
+        }
+      ],
+      "iteration": 2,
+      "normalized_json_bytes": 1728,
+      "original_evidence_bytes": 796,
+      "represented_findings": 2,
+      "resource": "books",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 4762,
+      "evidence_reduction_percent": 62.46,
+      "finding_categories": {
+        "dynamic": 5,
+        "laravel": 14,
+        "pint": 4
+      },
+      "finding_count": 23,
+      "group_categories": {
+        "dynamic": 2,
+        "laravel": 3,
+        "pint": 1
+      },
+      "group_count": 6,
+      "group_reduction_percent": 73.91,
+      "grouped_evidence_bytes": 2862,
+      "grouped_json_bytes": 10215,
+      "groups": [
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 1,
+          "group_id": "FG-01",
+          "grouping_type": "individual",
+          "source_ids": [
+            "F-01"
+          ]
+        },
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 4,
+          "group_id": "FG-02",
+          "grouping_type": "dynamic_parameterized",
+          "source_ids": [
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-G05",
+          "finding_count": 7,
+          "group_id": "FG-03",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-06",
+            "F-07",
+            "F-08",
+            "F-09",
+            "F-11",
+            "F-12",
+            "F-13"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-V02",
+          "finding_count": 1,
+          "group_id": "FG-04",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-10"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-05",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-14",
+            "F-15",
+            "F-16",
+            "F-17",
+            "F-18",
+            "F-19"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 4,
+          "group_id": "FG-06",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-20",
+            "F-21",
+            "F-22",
+            "F-23"
+          ]
+        }
+      ],
+      "iteration": 0,
+      "normalized_json_bytes": 15804,
+      "original_evidence_bytes": 7624,
+      "represented_findings": 23,
+      "resource": "inventory_items",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 3475,
+      "evidence_reduction_percent": 67.23,
+      "finding_categories": {
+        "dynamic": 1,
+        "laravel": 12,
+        "pint": 4
+      },
+      "finding_count": 17,
+      "group_categories": {
+        "dynamic": 1,
+        "laravel": 2,
+        "pint": 1
+      },
+      "group_count": 4,
+      "group_reduction_percent": 76.47,
+      "grouped_evidence_bytes": 1694,
+      "grouped_json_bytes": 6761,
+      "groups": [
+        {
+          "category": "dynamic",
+          "check": null,
+          "finding_count": 1,
+          "group_id": "FG-01",
+          "grouping_type": "individual",
+          "source_ids": [
+            "F-01"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-G05",
+          "finding_count": 6,
+          "group_id": "FG-02",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-06",
+            "F-07"
+          ]
+        },
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-03",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-08",
+            "F-09",
+            "F-10",
+            "F-11",
+            "F-12",
+            "F-13"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 4,
+          "group_id": "FG-04",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-14",
+            "F-15",
+            "F-16",
+            "F-17"
+          ]
+        }
+      ],
+      "iteration": 0,
+      "normalized_json_bytes": 11559,
+      "original_evidence_bytes": 5169,
+      "represented_findings": 17,
+      "resource": "notes",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 2066,
+      "evidence_reduction_percent": 66.67,
+      "finding_categories": {
+        "laravel": 6,
+        "pint": 3
+      },
+      "finding_count": 9,
+      "group_categories": {
+        "laravel": 1,
+        "pint": 1
+      },
+      "group_count": 2,
+      "group_reduction_percent": 77.78,
+      "grouped_evidence_bytes": 1033,
+      "grouped_json_bytes": 3937,
+      "groups": [
+        {
+          "category": "laravel",
+          "check": "LV-E01",
+          "finding_count": 6,
+          "group_id": "FG-01",
+          "grouping_type": "laravel_rule",
+          "source_ids": [
+            "F-01",
+            "F-02",
+            "F-03",
+            "F-04",
+            "F-05",
+            "F-06"
+          ]
+        },
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 3,
+          "group_id": "FG-02",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-07",
+            "F-08",
+            "F-09"
+          ]
+        }
+      ],
+      "iteration": 1,
+      "normalized_json_bytes": 6831,
+      "original_evidence_bytes": 3099,
+      "represented_findings": 9,
+      "resource": "notes",
+      "schema_version": "grouped-feedback-v1"
+    },
+    {
+      "evidence_bytes_saved": 388,
+      "evidence_reduction_percent": 50.0,
+      "finding_categories": {
+        "pint": 2
+      },
+      "finding_count": 2,
+      "group_categories": {
+        "pint": 1
+      },
+      "group_count": 1,
+      "group_reduction_percent": 50.0,
+      "grouped_evidence_bytes": 388,
+      "grouped_json_bytes": 1545,
+      "groups": [
+        {
+          "category": "pint",
+          "check": "LV-G01",
+          "finding_count": 2,
+          "group_id": "FG-01",
+          "grouping_type": "pint_shared_diff",
+          "source_ids": [
+            "F-01",
+            "F-02"
+          ]
+        }
+      ],
+      "iteration": 2,
+      "normalized_json_bytes": 1750,
+      "original_evidence_bytes": 776,
+      "represented_findings": 2,
+      "resource": "notes",
+      "schema_version": "grouped-feedback-v1"
+    }
+  ],
+  "evidence_bytes_saved": 23605,
+  "evidence_reduction_percent": 64.3749,
+  "group_reduction_percent": 71.2963,
+  "grouped_evidence_bytes": 13063,
+  "lost_findings": 0,
+  "original_evidence_bytes": 36668,
+  "represented_findings": 108,
+  "schema_version": "t5-offline-evidence-v1",
+  "total_findings": 108,
+  "total_groups": 31
+}

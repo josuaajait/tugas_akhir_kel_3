@@ -1,0 +1,7616 @@
+{
+  "events": [
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9821,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 18,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9821,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 13,
+            "omitted": 0,
+            "total": 13
+          },
+          "pint": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 18,
+        "included_group_ids": [
+          "FG-01",
+          "FG-04",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9821,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 18,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14918,
+      "prompt_sha256": "c73d170f14590c62b40a959ecb443910425c0e4903d68e1fc9b6a5b7beda445e",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9176,
+      "feedback_units": 5,
+      "grouped_assessment": {
+        "feedback_units": 5,
+        "included_findings": 14,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9176,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 7,
+            "omitted": 0,
+            "total": 7
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 14,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-05",
+          "FG-04"
+        ],
+        "included_groups": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9176,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 14,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14343,
+      "prompt_sha256": "2a64cbe54d2d23d2de97218e84b8b8d9a1ad3c8cef5ea623b335d9541a9f1dcf",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 14,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 10,
+            "omitted": 0,
+            "total": 10
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 14,
+        "included_group_ids": [
+          "FG-01",
+          "FG-03",
+          "FG-02"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 14,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 11050,
+      "feedback_units": 5,
+      "grouped_assessment": {
+        "feedback_units": 5,
+        "included_findings": 17,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 11050,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 8,
+            "omitted": 6,
+            "total": 14
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 73.913,
+        "group_limit_compliant": true,
+        "included_findings": 17,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-06",
+          "FG-04"
+        ],
+        "included_groups": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "GROUP_LIMIT": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-05",
+            "reason": "GROUP_LIMIT",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-19"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 11050,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 17,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 6,
+      "omitted_ids": [
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19"
+      ],
+      "prompt_bytes": 16447,
+      "prompt_sha256": "167154766a96d773459267e0e2a39b45931650189ab8cc7192c6f6578322048e",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9201,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 17,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9201,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 12,
+            "omitted": 0,
+            "total": 12
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 17,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-04",
+          "FG-03"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9201,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 17,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14265,
+      "prompt_sha256": "64d6eac0749d52c48c360c75d562046a513a06eef2323d124f1d63de828be65f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 9,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 9,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 9,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": 5,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": 5,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G01",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3373,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 11,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18"
+        ],
+        "payload_bytes": 3373,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 7,
+            "omitted": 6,
+            "total": 13
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 5,
+            "total": 5
+          }
+        },
+        "coverage_percent": 38.8889,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 0,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 11,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 5,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 3373,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 0,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 11,
+      "omitted_ids": [
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18"
+      ],
+      "prompt_bytes": 8470,
+      "prompt_sha256": "67df12865385c1881929c0108680ecad5b0ab5dbdfa821e6bc7bc5b3d81a4adf",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3916,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 9,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 3916,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 6,
+            "total": 7
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 3,
+            "total": 3
+          }
+        },
+        "coverage_percent": 35.7143,
+        "group_limit_compliant": true,
+        "included_findings": 5,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "iteration": 1,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 9,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 3,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-12",
+              "F-13",
+              "F-14"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "payload_bytes": 3916,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 5,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05"
+      ],
+      "iteration": 1,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 9,
+      "omitted_ids": [
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "prompt_bytes": 9083,
+      "prompt_sha256": "f5b7b7329bd01c72e8358da0563a1f2bc098c857a18bc0ea081370a7864c259a",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3915,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_ids": [
+          "F-06",
+          "F-07"
+        ],
+        "payload_bytes": 3915,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 2,
+            "total": 2
+          }
+        },
+        "coverage_percent": 71.4286,
+        "group_limit_compliant": true,
+        "included_findings": 5,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "iteration": 2,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 2,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-06",
+          "F-07"
+        ],
+        "payload_bytes": 3915,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 5,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05"
+      ],
+      "iteration": 2,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 2,
+      "omitted_ids": [
+        "F-06",
+        "F-07"
+      ],
+      "prompt_bytes": 8752,
+      "prompt_sha256": "5474a3a81922910690b98c10d7dfd08608c65b54c5a22e83c22e0c707b8503a4",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 4019,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 10,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 4,
+        "omitted_ids": [
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 4019,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 10,
+            "omitted": 0,
+            "total": 10
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 71.4286,
+        "group_limit_compliant": true,
+        "included_findings": 10,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 4,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-11",
+              "F-12",
+              "F-13",
+              "F-14"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 4019,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 10,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 4,
+      "omitted_ids": [
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "prompt_bytes": 8781,
+      "prompt_sha256": "10cda0a925d57db04de7e3cdda04d991d0a1fca263cc8e74cf388d577efe0465",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 1,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3789,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 18,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23"
+        ],
+        "payload_bytes": 3789,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 0,
+            "omitted": 14,
+            "total": 14
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 21.7391,
+        "group_limit_compliant": true,
+        "included_findings": 5,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "iteration": 0,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 4
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 18,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-G05",
+            "finding_count": 7,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-06",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-20",
+              "F-21",
+              "F-22",
+              "F-23"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-V02",
+            "finding_count": 1,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-10"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-19"
+            ]
+          }
+        ],
+        "omitted_groups": 4,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 3789,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 5,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05"
+      ],
+      "iteration": 0,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 18,
+      "omitted_ids": [
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23"
+      ],
+      "prompt_bytes": 9186,
+      "prompt_sha256": "583fdeb17ae1cb873068f7cbfa0a52bf453db8b8f26de617325e123f7b3706b8",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3390,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "payload_bytes": 3390,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 6,
+            "omitted": 6,
+            "total": 12
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 41.1765,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 0,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 3390,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 0,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 10,
+      "omitted_ids": [
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17"
+      ],
+      "prompt_bytes": 8454,
+      "prompt_sha256": "0ddfecc86cdcd4dd5556cc3e0083988b953d69afb52ca9e6cb3027d4be544c0f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2388,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 6,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_ids": [
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "payload_bytes": 2388,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 3,
+            "total": 3
+          }
+        },
+        "coverage_percent": 66.6667,
+        "group_limit_compliant": true,
+        "included_findings": 6,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06"
+        ],
+        "iteration": 1,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 3,
+            "group_id": "FG-02",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-07",
+              "F-08",
+              "F-09"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "payload_bytes": 2388,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 6,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06"
+      ],
+      "iteration": 1,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 3,
+      "omitted_ids": [
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "prompt_bytes": 7533,
+      "prompt_sha256": "de15cd2efd6e3495cee61dd45f4d0cc0a6aea72a495897f296c4c30912a5ee21",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 4096,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 4096,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G02",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5580,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 13,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 5,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18"
+        ],
+        "payload_bytes": 5580,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 13,
+            "omitted": 0,
+            "total": 13
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 5,
+            "total": 5
+          }
+        },
+        "coverage_percent": 72.2222,
+        "group_limit_compliant": true,
+        "included_findings": 13,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 5,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 5,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18"
+        ],
+        "payload_bytes": 5580,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 13,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 5,
+      "omitted_ids": [
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18"
+      ],
+      "prompt_bytes": 10677,
+      "prompt_sha256": "e4fdaaa0cdf27b7a08ee90a11ec53d495c8d7004adf289617c675e9dfb6a39dd",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 6124,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 11,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_ids": [
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 6124,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 7,
+            "omitted": 0,
+            "total": 7
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 3,
+            "total": 3
+          }
+        },
+        "coverage_percent": 78.5714,
+        "group_limit_compliant": true,
+        "included_findings": 11,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "iteration": 1,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 3,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-12",
+              "F-13",
+              "F-14"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 6124,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 11,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11"
+      ],
+      "iteration": 1,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 3,
+      "omitted_ids": [
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "prompt_bytes": 11291,
+      "prompt_sha256": "194ab088019652e53b9301871316e106771ebcdc2c325a9b28cbe713f141e7cf",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 2,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 2,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5423,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 8,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "payload_bytes": 5423,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 4,
+            "omitted": 6,
+            "total": 10
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 57.1429,
+        "group_limit_compliant": true,
+        "included_findings": 8,
+        "included_group_ids": [
+          "FG-01",
+          "FG-03"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "iteration": 0,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-02",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-05",
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "payload_bytes": 5423,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 8,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "iteration": 0,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 6,
+      "omitted_ids": [
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10"
+      ],
+      "prompt_bytes": 10185,
+      "prompt_sha256": "6563f5cd69d16375f9bc7d9b70817fa6621f4a6a2e7cf86d2869398c050732cd",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 1,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 4591,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 6,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 17,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23"
+        ],
+        "payload_bytes": 4591,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 13,
+            "total": 14
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 26.087,
+        "group_limit_compliant": true,
+        "included_findings": 6,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-04"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 3
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 17,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-G05",
+            "finding_count": 7,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-06",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-20",
+              "F-21",
+              "F-22",
+              "F-23"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-19"
+            ]
+          }
+        ],
+        "omitted_groups": 3,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 4591,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 6,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 17,
+      "omitted_ids": [
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23"
+      ],
+      "prompt_bytes": 9988,
+      "prompt_sha256": "48369f5ca43688cba7d95a63896008d1eb50280aa87c74e54126b2dd9b9190a7",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5594,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 13,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 4,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "payload_bytes": 5594,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 12,
+            "omitted": 0,
+            "total": 12
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 76.4706,
+        "group_limit_compliant": true,
+        "included_findings": 13,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 4,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "payload_bytes": 5594,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 13,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 4,
+      "omitted_ids": [
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17"
+      ],
+      "prompt_bytes": 10658,
+      "prompt_sha256": "006d61a3c8a8ff0477b9397ee7b80f7698a6a3e5f6754d3de6767be52185116a",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 9,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 9,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "iteration": 1,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 9,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "iteration": 1,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 6144,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 6144,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G03",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 7614,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 12,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 7614,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 7,
+            "omitted": 6,
+            "total": 13
+          },
+          "pint": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          }
+        },
+        "coverage_percent": 66.6667,
+        "group_limit_compliant": true,
+        "included_findings": 12,
+        "included_group_ids": [
+          "FG-01",
+          "FG-04",
+          "FG-02"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07"
+        ],
+        "iteration": 0,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 7614,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 12,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-07"
+      ],
+      "iteration": 0,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 6,
+      "omitted_ids": [
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "prompt_bytes": 12711,
+      "prompt_sha256": "ac0a47d4d66b1cb41b2371017f57db42206c503b1aae94108d2c67970e63310f",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 6968,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 8,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "payload_bytes": 6968,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 6,
+            "total": 7
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 57.1429,
+        "group_limit_compliant": true,
+        "included_findings": 8,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-05"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "iteration": 1,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "payload_bytes": 6968,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 8,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "iteration": 1,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 6,
+      "omitted_ids": [
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11"
+      ],
+      "prompt_bytes": 12135,
+      "prompt_sha256": "6ca2ed5fba73c6d96fb45207d3f6942291652fdf53d49e45d397e0c1c21fa805",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 2,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 2,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 14,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 10,
+            "omitted": 0,
+            "total": 10
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 14,
+        "included_group_ids": [
+          "FG-01",
+          "FG-03",
+          "FG-02"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 14,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 1,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 7365,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 13,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_ids": [
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23"
+        ],
+        "payload_bytes": 7365,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 8,
+            "omitted": 6,
+            "total": 14
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 56.5217,
+        "group_limit_compliant": true,
+        "included_findings": 13,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-06",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-20",
+              "F-21",
+              "F-22",
+              "F-23"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-19"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 7365,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 13,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 10,
+      "omitted_ids": [
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23"
+      ],
+      "prompt_bytes": 12762,
+      "prompt_sha256": "0e1a205985d7d3fe7bee20ac4641a84556482d05436ac53ca5183168d159e539",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 6997,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 11,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 6997,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 6,
+            "omitted": 6,
+            "total": 12
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 64.7059,
+        "group_limit_compliant": true,
+        "included_findings": 11,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-04"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "iteration": 0,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 6,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 6997,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 11,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17"
+      ],
+      "iteration": 0,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 6,
+      "omitted_ids": [
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "prompt_bytes": 12061,
+      "prompt_sha256": "229c9e1de1cc9e93be06dfe7aeadf31108bd67a7467c4bc3914936b7f8d7efaf",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 9,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 9,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "iteration": 1,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 9,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "iteration": 1,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": 8192,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 8192,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G04",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1064,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 1,
+        "included_ids": [
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 17,
+        "omitted_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18"
+        ],
+        "payload_bytes": 1064,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 1,
+            "omitted": 12,
+            "total": 13
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 5,
+            "total": 5
+          }
+        },
+        "coverage_percent": 5.5556,
+        "group_limit_compliant": true,
+        "included_findings": 1,
+        "included_group_ids": [
+          "FG-02"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-07"
+        ],
+        "iteration": 0,
+        "max_bytes": 2197,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 3
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 17,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-G05",
+            "finding_count": 6,
+            "group_id": "FG-01",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-01",
+              "F-02",
+              "F-03",
+              "F-04",
+              "F-05",
+              "F-06"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 5,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 3,
+        "omitted_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 1064,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 1,
+      "included_ids": [
+        "F-07"
+      ],
+      "iteration": 0,
+      "max_bytes": 2197,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 17,
+      "omitted_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18"
+      ],
+      "prompt_bytes": 6161,
+      "prompt_sha256": "988e7cb12f5bb41075b2532e918dea2adfb965de570fde698e985b955f7b1edf",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3008,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 3008,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 0,
+            "omitted": 7,
+            "total": 7
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 3,
+            "total": 3
+          }
+        },
+        "coverage_percent": 28.5714,
+        "group_limit_compliant": true,
+        "included_findings": 4,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "iteration": 1,
+        "max_bytes": 3251,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 3
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-V03",
+            "finding_count": 1,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-05"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 3,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-12",
+              "F-13",
+              "F-14"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11"
+            ]
+          }
+        ],
+        "omitted_groups": 3,
+        "omitted_ids": [
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "payload_bytes": 3008,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 4,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "iteration": 1,
+      "max_bytes": 3251,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 10,
+      "omitted_ids": [
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "prompt_bytes": 8175,
+      "prompt_sha256": "f72e6b6c9785f54bf145167fcab2e3f4af12b2584a662ceb67fb5c01354b924b",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3006,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "payload_bytes": 3006,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 0,
+            "omitted": 1,
+            "total": 1
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 2,
+            "total": 2
+          }
+        },
+        "coverage_percent": 57.1429,
+        "group_limit_compliant": true,
+        "included_findings": 4,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "iteration": 2,
+        "max_bytes": 3250,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-V03",
+            "finding_count": 1,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-05"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 2,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "payload_bytes": 3006,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 4,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "iteration": 2,
+      "max_bytes": 3250,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 3,
+      "omitted_ids": [
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "prompt_bytes": 7843,
+      "prompt_sha256": "b4410474fdd69bab810006bda7979e8cb80b7c4205215ff5c3a01f246647f0d8",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1815,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_ids": [
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14"
+        ],
+        "payload_bytes": 1815,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 4,
+            "omitted": 6,
+            "total": 10
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 28.5714,
+        "group_limit_compliant": true,
+        "included_findings": 4,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04"
+        ],
+        "iteration": 0,
+        "max_bytes": 2257,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 2
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 10,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-11",
+              "F-12",
+              "F-13",
+              "F-14"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-02",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-05",
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-10"
+            ]
+          }
+        ],
+        "omitted_groups": 2,
+        "omitted_ids": [
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "payload_bytes": 1815,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 4,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04"
+      ],
+      "iteration": 0,
+      "max_bytes": 2257,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 10,
+      "omitted_ids": [
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14"
+      ],
+      "prompt_bytes": 6577,
+      "prompt_sha256": "4379c0d864933e86667acc68fcaff3ae0f69156e103d740cbbaccfa128c4d5ff",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [
+        {
+          "fallback_limit": 2,
+          "feedback_units": 2,
+          "included_findings": 2,
+          "included_ids": [
+            "F-01",
+            "F-02"
+          ],
+          "omitted_critical_ids": [],
+          "omitted_findings": 0,
+          "omitted_ids": [],
+          "payload_bytes": 1982,
+          "rejection_reasons": [],
+          "strategy": "BASELINE_FALLBACK",
+          "valid": true
+        }
+      ],
+      "fallback_used": true,
+      "feedback_bytes": 1982,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 0,
+        "included_findings": 0,
+        "included_ids": [],
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "rejection_reasons": [
+          "EMPTY_FAILURE_FEEDBACK"
+        ],
+        "strategy": "GROUPED",
+        "valid": false
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 0,
+            "omitted": 2,
+            "total": 2
+          }
+        },
+        "coverage_percent": 0.0,
+        "group_limit_compliant": true,
+        "included_findings": 0,
+        "included_group_ids": [],
+        "included_groups": 0,
+        "included_ids": [],
+        "iteration": 1,
+        "max_bytes": 1982,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": false,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 2,
+            "group_id": "FG-01",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-01",
+              "F-02"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": 1982,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 5757,
+      "prompt_sha256": "fde7cb25e92293d7723f8d4659ae02df520e1ddf22e65cbd6e13837cc2695dc1",
+      "resource": "books",
+      "selected_mechanism": "BASELINE_FALLBACK",
+      "strategy": "G05",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [
+        {
+          "fallback_limit": 2,
+          "feedback_units": 2,
+          "included_findings": 2,
+          "included_ids": [
+            "F-01",
+            "F-02"
+          ],
+          "omitted_critical_ids": [],
+          "omitted_findings": 0,
+          "omitted_ids": [],
+          "payload_bytes": 1960,
+          "rejection_reasons": [],
+          "strategy": "BASELINE_FALLBACK",
+          "valid": true
+        }
+      ],
+      "fallback_used": true,
+      "feedback_bytes": 1960,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 0,
+        "included_findings": 0,
+        "included_ids": [],
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "rejection_reasons": [
+          "EMPTY_FAILURE_FEEDBACK"
+        ],
+        "strategy": "GROUPED",
+        "valid": false
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 0,
+            "omitted": 2,
+            "total": 2
+          }
+        },
+        "coverage_percent": 0.0,
+        "group_limit_compliant": true,
+        "included_findings": 0,
+        "included_group_ids": [],
+        "included_groups": 0,
+        "included_ids": [],
+        "iteration": 2,
+        "max_bytes": 1960,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": false,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 2,
+            "group_id": "FG-01",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-01",
+              "F-02"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 1960,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 5745,
+      "prompt_sha256": "eed7ff494f2df8b589496658e217ce07331fe1f5e3af6e0737be66cecb3c738d",
+      "resource": "books",
+      "selected_mechanism": "BASELINE_FALLBACK",
+      "strategy": "G05",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 3789,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 18,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23"
+        ],
+        "payload_bytes": 3789,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 0,
+            "omitted": 14,
+            "total": 14
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 21.7391,
+        "group_limit_compliant": true,
+        "included_findings": 5,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05"
+        ],
+        "iteration": 0,
+        "max_bytes": 4041,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 4
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 18,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-G05",
+            "finding_count": 7,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-06",
+              "F-07",
+              "F-08",
+              "F-09",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-06",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-20",
+              "F-21",
+              "F-22",
+              "F-23"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-V02",
+            "finding_count": 1,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-10"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-05",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17",
+              "F-18",
+              "F-19"
+            ]
+          }
+        ],
+        "omitted_groups": 4,
+        "omitted_ids": [
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "payload_bytes": 3789,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 5,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05"
+      ],
+      "iteration": 0,
+      "max_bytes": 4041,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 18,
+      "omitted_ids": [
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23"
+      ],
+      "prompt_bytes": 9186,
+      "prompt_sha256": "583fdeb17ae1cb873068f7cbfa0a52bf453db8b8f26de617325e123f7b3706b8",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1151,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 1,
+        "included_ids": [
+          "F-01"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 16,
+        "omitted_ids": [
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17"
+        ],
+        "payload_bytes": 1151,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 0,
+            "omitted": 12,
+            "total": 12
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 4,
+            "total": 4
+          }
+        },
+        "coverage_percent": 5.8824,
+        "group_limit_compliant": true,
+        "included_findings": 1,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01"
+        ],
+        "iteration": 0,
+        "max_bytes": 2494,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 3
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 16,
+        "omitted_group_details": [
+          {
+            "category": "laravel",
+            "check": "LV-G05",
+            "finding_count": 6,
+            "group_id": "FG-02",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-02",
+              "F-03",
+              "F-04",
+              "F-05",
+              "F-06",
+              "F-07"
+            ]
+          },
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 4,
+            "group_id": "FG-04",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-14",
+              "F-15",
+              "F-16",
+              "F-17"
+            ]
+          },
+          {
+            "category": "laravel",
+            "check": "LV-E01",
+            "finding_count": 6,
+            "group_id": "FG-03",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-08",
+              "F-09",
+              "F-10",
+              "F-11",
+              "F-12",
+              "F-13"
+            ]
+          }
+        ],
+        "omitted_groups": 3,
+        "omitted_ids": [
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "payload_bytes": 1151,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 1,
+      "included_ids": [
+        "F-01"
+      ],
+      "iteration": 0,
+      "max_bytes": 2494,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 16,
+      "omitted_ids": [
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17"
+      ],
+      "prompt_bytes": 6215,
+      "prompt_sha256": "2fbff91b0d21b50b2a3dc2bb1b545efa1e4aa8fda01daedc75110e21d7103967",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2388,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 6,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_ids": [
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "payload_bytes": 2388,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 0,
+            "omitted": 3,
+            "total": 3
+          }
+        },
+        "coverage_percent": 66.6667,
+        "group_limit_compliant": true,
+        "included_findings": 6,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06"
+        ],
+        "iteration": 1,
+        "max_bytes": 2435,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 3,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 3,
+            "group_id": "FG-02",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-07",
+              "F-08",
+              "F-09"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "payload_bytes": 2388,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 6,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06"
+      ],
+      "iteration": 1,
+      "max_bytes": 2435,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 3,
+      "omitted_ids": [
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "prompt_bytes": 7533,
+      "prompt_sha256": "de15cd2efd6e3495cee61dd45f4d0cc0a6aea72a495897f296c4c30912a5ee21",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G05",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [
+        {
+          "fallback_limit": 2,
+          "feedback_units": 2,
+          "included_findings": 2,
+          "included_ids": [
+            "F-01",
+            "F-02"
+          ],
+          "omitted_critical_ids": [],
+          "omitted_findings": 0,
+          "omitted_ids": [],
+          "payload_bytes": 1982,
+          "rejection_reasons": [],
+          "strategy": "BASELINE_FALLBACK",
+          "valid": true
+        }
+      ],
+      "fallback_used": true,
+      "feedback_bytes": 1982,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 0,
+        "included_findings": 0,
+        "included_ids": [],
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "rejection_reasons": [
+          "EMPTY_FAILURE_FEEDBACK"
+        ],
+        "strategy": "GROUPED",
+        "valid": false
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 0,
+            "omitted": 2,
+            "total": 2
+          }
+        },
+        "coverage_percent": 0.0,
+        "group_limit_compliant": true,
+        "included_findings": 0,
+        "included_group_ids": [],
+        "included_groups": 0,
+        "included_ids": [],
+        "iteration": 2,
+        "max_bytes": 1982,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": false,
+        "omission_reasons": {
+          "BYTE_BUDGET": 1
+        },
+        "omitted_critical_ids": [],
+        "omitted_findings": 2,
+        "omitted_group_details": [
+          {
+            "category": "pint",
+            "check": "LV-G01",
+            "finding_count": 2,
+            "group_id": "FG-01",
+            "reason": "BYTE_BUDGET",
+            "source_ids": [
+              "F-01",
+              "F-02"
+            ]
+          }
+        ],
+        "omitted_groups": 1,
+        "omitted_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "payload_bytes": 182,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": 1982,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6089,
+      "prompt_sha256": "0cfef70d96cf9671a8c13199226efff5fa16b5765d7d6a5c2c63255be6bc70c6",
+      "resource": "notes",
+      "selected_mechanism": "BASELINE_FALLBACK",
+      "strategy": "G05",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9821,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 18,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9821,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 13,
+            "omitted": 0,
+            "total": 13
+          },
+          "pint": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 18,
+        "included_group_ids": [
+          "FG-01",
+          "FG-04",
+          "FG-02",
+          "FG-03"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9821,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 18,
+        "total_groups": 4
+      },
+      "included_findings": 18,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14918,
+      "prompt_sha256": "c73d170f14590c62b40a959ecb443910425c0e4903d68e1fc9b6a5b7beda445e",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 18
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9176,
+      "feedback_units": 5,
+      "grouped_assessment": {
+        "feedback_units": 5,
+        "included_findings": 14,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9176,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 7,
+            "omitted": 0,
+            "total": 7
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 14,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-05",
+          "FG-04"
+        ],
+        "included_groups": 5,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9176,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 5
+      },
+      "included_findings": 14,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14343,
+      "prompt_sha256": "2a64cbe54d2d23d2de97218e84b8b8d9a1ad3c8cef5ea623b335d9541a9f1dcf",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 4,
+      "dynamic_total": 4,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5775,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 7,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          },
+          "laravel": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 7,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-04"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5775,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 7,
+        "total_groups": 4
+      },
+      "included_findings": 7,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10612,
+      "prompt_sha256": "02c2b81283794c514c92c8298c215a87262db9de767c5efeb31d8e300e78b740",
+      "resource": "products",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 7
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 7628,
+      "feedback_units": 3,
+      "grouped_assessment": {
+        "feedback_units": 3,
+        "included_findings": 14,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 10,
+            "omitted": 0,
+            "total": 10
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 14,
+        "included_group_ids": [
+          "FG-01",
+          "FG-03",
+          "FG-02"
+        ],
+        "included_groups": 3,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-14",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-10"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 7628,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 14,
+        "total_groups": 3
+      },
+      "included_findings": 14,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-14",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-10"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 12390,
+      "prompt_sha256": "06f81e8340b207d936e82b25bdf21c65fe811c6ed59aca65b5d19247938f569f",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 14
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6515,
+      "prompt_sha256": "c8a19f0a4ef6a32e6dd0e314f8189e055ebddc6afa117ebe32a67aae42daaa7b",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 1981,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 1981,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6492,
+      "prompt_sha256": "d9adb82c7b06896da86597665bdc9156123d4671eaa987f0cf8fb8780de07398",
+      "resource": "books",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 2
+    },
+    {
+      "dynamic_included": 5,
+      "dynamic_total": 5,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 13259,
+      "feedback_units": 6,
+      "grouped_assessment": {
+        "feedback_units": 6,
+        "included_findings": 23,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 13259,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 5,
+            "omitted": 0,
+            "total": 5
+          },
+          "laravel": {
+            "included": 14,
+            "omitted": 0,
+            "total": 14
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 23,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-03",
+          "FG-06",
+          "FG-04",
+          "FG-05"
+        ],
+        "included_groups": 6,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09",
+          "F-11",
+          "F-12",
+          "F-13",
+          "F-20",
+          "F-21",
+          "F-22",
+          "F-23",
+          "F-10",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-18",
+          "F-19"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 13259,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 23,
+        "total_groups": 6
+      },
+      "included_findings": 23,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09",
+        "F-11",
+        "F-12",
+        "F-13",
+        "F-20",
+        "F-21",
+        "F-22",
+        "F-23",
+        "F-10",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-18",
+        "F-19"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 18656,
+      "prompt_sha256": "5d086ff2883d7ff02fc578f4c712cd2279cfff45e233d1a1342b334f27848dd8",
+      "resource": "inventory_items",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 23
+    },
+    {
+      "dynamic_included": 1,
+      "dynamic_total": 1,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 9201,
+      "feedback_units": 4,
+      "grouped_assessment": {
+        "feedback_units": 4,
+        "included_findings": 17,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9201,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "dynamic": {
+            "included": 1,
+            "omitted": 0,
+            "total": 1
+          },
+          "laravel": {
+            "included": 12,
+            "omitted": 0,
+            "total": 12
+          },
+          "pint": {
+            "included": 4,
+            "omitted": 0,
+            "total": 4
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 17,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02",
+          "FG-04",
+          "FG-03"
+        ],
+        "included_groups": 4,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-14",
+          "F-15",
+          "F-16",
+          "F-17",
+          "F-08",
+          "F-09",
+          "F-10",
+          "F-11",
+          "F-12",
+          "F-13"
+        ],
+        "iteration": 0,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 184,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 9201,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 17,
+        "total_groups": 4
+      },
+      "included_findings": 17,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-14",
+        "F-15",
+        "F-16",
+        "F-17",
+        "F-08",
+        "F-09",
+        "F-10",
+        "F-11",
+        "F-12",
+        "F-13"
+      ],
+      "iteration": 0,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 14265,
+      "prompt_sha256": "64d6eac0749d52c48c360c75d562046a513a06eef2323d124f1d63de828be65f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 17
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 5362,
+      "feedback_units": 2,
+      "grouped_assessment": {
+        "feedback_units": 2,
+        "included_findings": 9,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "laravel": {
+            "included": 6,
+            "omitted": 0,
+            "total": 6
+          },
+          "pint": {
+            "included": 3,
+            "omitted": 0,
+            "total": 3
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 9,
+        "included_group_ids": [
+          "FG-01",
+          "FG-02"
+        ],
+        "included_groups": 2,
+        "included_ids": [
+          "F-01",
+          "F-02",
+          "F-03",
+          "F-04",
+          "F-05",
+          "F-06",
+          "F-07",
+          "F-08",
+          "F-09"
+        ],
+        "iteration": 1,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 5362,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 9,
+        "total_groups": 2
+      },
+      "included_findings": 9,
+      "included_ids": [
+        "F-01",
+        "F-02",
+        "F-03",
+        "F-04",
+        "F-05",
+        "F-06",
+        "F-07",
+        "F-08",
+        "F-09"
+      ],
+      "iteration": 1,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 10507,
+      "prompt_sha256": "90c23c7802a2396206d65ff9acab0fc894978e9d38924dc6141f14b459f46d9f",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 9
+    },
+    {
+      "dynamic_included": 0,
+      "dynamic_total": 0,
+      "fallback_attempts": [],
+      "fallback_used": false,
+      "feedback_bytes": 2014,
+      "feedback_units": 1,
+      "grouped_assessment": {
+        "feedback_units": 1,
+        "included_findings": 2,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "rejection_reasons": [],
+        "strategy": "GROUPED",
+        "valid": true
+      },
+      "grouped_before_fallback": {
+        "all_critical_findings_included": true,
+        "byte_budget_compliant": true,
+        "category_coverage": {
+          "pint": {
+            "included": 2,
+            "omitted": 0,
+            "total": 2
+          }
+        },
+        "coverage_percent": 100.0,
+        "group_limit_compliant": true,
+        "included_findings": 2,
+        "included_group_ids": [
+          "FG-01"
+        ],
+        "included_groups": 1,
+        "included_ids": [
+          "F-01",
+          "F-02"
+        ],
+        "iteration": 2,
+        "max_bytes": null,
+        "max_groups": null,
+        "minimum_payload_bytes": 182,
+        "model_ready": true,
+        "omission_reasons": {},
+        "omitted_critical_ids": [],
+        "omitted_findings": 0,
+        "omitted_group_details": [],
+        "omitted_groups": 0,
+        "omitted_ids": [],
+        "payload_bytes": 2014,
+        "schema_version": "grouped-budget-feedback-v1",
+        "total_findings": 2,
+        "total_groups": 1
+      },
+      "included_findings": 2,
+      "included_ids": [
+        "F-01",
+        "F-02"
+      ],
+      "iteration": 2,
+      "max_bytes": null,
+      "max_groups": null,
+      "omitted_critical_ids": [],
+      "omitted_findings": 0,
+      "omitted_ids": [],
+      "prompt_bytes": 6847,
+      "prompt_sha256": "f249c8f078fa9362fa46ed229f21600535a0ad13a63c43236adc9fbf25254156",
+      "resource": "notes",
+      "selected_mechanism": "GROUPED",
+      "strategy": "G06",
+      "total_findings": 2
+    }
+  ],
+  "schema_version": "t5-offline-evidence-v1",
+  "strategy_selected": false,
+  "summaries": [
+    {
+      "configuration": {
+        "max_bytes": null,
+        "max_groups": 5
+      },
+      "coverage_percent": 94.4444,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 0,
+      "feedback_events": 10,
+      "feedback_growth_percent": 147.6769,
+      "included_findings": 102,
+      "max_feedback_bytes": 11050,
+      "max_prompt_bytes": 16447,
+      "mean_feedback_bytes": 6402.2,
+      "mean_prompt_bytes": 11333.6,
+      "new_model_calls": 0,
+      "omitted_findings": 6,
+      "prompt_growth_percent": 66.9087,
+      "revision_effectiveness_verified": false,
+      "strategy": "G01",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 64022,
+      "total_findings": 108,
+      "total_prompt_bytes": 113336
+    },
+    {
+      "configuration": {
+        "max_bytes": 4096,
+        "max_groups": null
+      },
+      "coverage_percent": 47.2222,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 0,
+      "feedback_events": 10,
+      "feedback_growth_percent": 19.1497,
+      "included_findings": 51,
+      "max_feedback_bytes": 4019,
+      "max_prompt_bytes": 9186,
+      "mean_feedback_bytes": 3079.9,
+      "mean_prompt_bytes": 8011.3,
+      "new_model_calls": 0,
+      "omitted_findings": 57,
+      "prompt_growth_percent": 17.9815,
+      "revision_effectiveness_verified": false,
+      "strategy": "G02",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 30799,
+      "total_findings": 108,
+      "total_prompt_bytes": 80113
+    },
+    {
+      "configuration": {
+        "max_bytes": 6144,
+        "max_groups": null
+      },
+      "coverage_percent": 67.5926,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 0,
+      "feedback_events": 10,
+      "feedback_growth_percent": 71.9912,
+      "included_findings": 73,
+      "max_feedback_bytes": 6124,
+      "max_prompt_bytes": 11291,
+      "mean_feedback_bytes": 4445.8,
+      "mean_prompt_bytes": 9377.2,
+      "new_model_calls": 0,
+      "omitted_findings": 35,
+      "prompt_growth_percent": 38.097,
+      "revision_effectiveness_verified": false,
+      "strategy": "G03",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 44458,
+      "total_findings": 108,
+      "total_prompt_bytes": 93772
+    },
+    {
+      "configuration": {
+        "max_bytes": 8192,
+        "max_groups": null
+      },
+      "coverage_percent": 74.0741,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 0,
+      "feedback_events": 10,
+      "feedback_growth_percent": 107.8146,
+      "included_findings": 80,
+      "max_feedback_bytes": 7628,
+      "max_prompt_bytes": 12762,
+      "mean_feedback_bytes": 5371.8,
+      "mean_prompt_bytes": 10303.2,
+      "new_model_calls": 0,
+      "omitted_findings": 28,
+      "prompt_growth_percent": 51.7341,
+      "revision_effectiveness_verified": false,
+      "strategy": "G04",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 53718,
+      "total_findings": 108,
+      "total_prompt_bytes": 103032
+    },
+    {
+      "configuration": {
+        "max_bytes": "baseline",
+        "max_groups": null
+      },
+      "coverage_percent": 28.7037,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 3,
+      "feedback_events": 10,
+      "feedback_growth_percent": -14.3294,
+      "included_findings": 31,
+      "max_feedback_bytes": 3789,
+      "max_prompt_bytes": 9186,
+      "mean_feedback_bytes": 2214.5,
+      "mean_prompt_bytes": 6928.1,
+      "new_model_calls": 0,
+      "omitted_findings": 77,
+      "prompt_growth_percent": 2.0294,
+      "revision_effectiveness_verified": false,
+      "strategy": "G05",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 22145,
+      "total_findings": 108,
+      "total_prompt_bytes": 69281
+    },
+    {
+      "configuration": {
+        "max_bytes": null,
+        "max_groups": null
+      },
+      "coverage_percent": 100.0,
+      "dynamic_included": 14,
+      "dynamic_total": 14,
+      "fallback_events": 0,
+      "feedback_events": 10,
+      "feedback_growth_percent": 156.2227,
+      "included_findings": 108,
+      "max_feedback_bytes": 13259,
+      "max_prompt_bytes": 18656,
+      "mean_feedback_bytes": 6623.1,
+      "mean_prompt_bytes": 11554.5,
+      "new_model_calls": 0,
+      "omitted_findings": 0,
+      "prompt_growth_percent": 70.1618,
+      "revision_effectiveness_verified": false,
+      "strategy": "G06",
+      "token_budget_verified": false,
+      "total_feedback_bytes": 66231,
+      "total_findings": 108,
+      "total_prompt_bytes": 115545
+    }
+  ]
+}
