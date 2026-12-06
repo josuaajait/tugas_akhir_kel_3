@@ -48,6 +48,13 @@ class RenderTests(unittest.TestCase):
             result = analyze_laravel_v2(render_controller(spec), spec)
             self.assertEqual((result['status'], result['findings']), ('RULES_PASSED', []), name)
 
+    @unittest.skipUnless(shutil.which('php'), 'PHP not available')
+    def test_every_example_also_passes_laravel_12_v3_rules(self):
+        from critic_agent.laravel_rules_v3 import analyze_laravel_v3
+        for name, spec in EXAMPLES.items():
+            result = analyze_laravel_v3(render_controller(spec), spec)
+            self.assertEqual((result['status'], result['findings']), ('RULES_PASSED', []), name)
+
     def test_old_readiness_controllers_are_untouched(self):
         old = (ROOT/'harness'/'laravel'/'app'/'Http'/'Controllers'/'ProductController.php').read_text(encoding='utf-8')
         self.assertIn('public function show($id)', old)

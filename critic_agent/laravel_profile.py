@@ -1,28 +1,31 @@
-"""Loop profiles laravel-12-v1/v2: spec conformance AND Laravel standard rules.
+"""Loop profiles laravel-12-v1/v2/v3: spec conformance AND Laravel standard rules.
 
 The initial prompt stays user-like and never mentions "Laravel standards"; Qwen only
 learns the rules through Critic feedback. Signatures follow the official
 `make:controller --api` stub. Profile spec-v1 (prompts.py/feedback.py) is unchanged.
-laravel-12-v2 differs from v1 only in its ruleset (LV-E01 de-duplication, see
-laravel_rules_v2.py); v1 stays selectable to reproduce earlier development runs.
+laravel-12-v2 and v3 differ from v1 only in their ruleset (v2: LV-E01 de-duplication,
+v3: full LV-R01 return check); older rulesets stay selectable to reproduce earlier runs.
 """
 import hashlib
 import json
 
 from .feedback import collect_findings
-from . import laravel_rules, laravel_rules_v2
+from . import laravel_rules, laravel_rules_v2, laravel_rules_v3
 from .pint import TABLE_PATH
 from .prompts import build_prompt
 
 SPEC_PROFILE = 'spec-v1'
 LARAVEL_V1_PROFILE = laravel_rules.RULESET_ID
 LARAVEL_V2_PROFILE = laravel_rules_v2.RULESET_ID
-LARAVEL_PROFILE = LARAVEL_V2_PROFILE  # default
-LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE)
+LARAVEL_V3_PROFILE = laravel_rules_v3.RULESET_ID
+LARAVEL_PROFILE = LARAVEL_V3_PROFILE  # default
+LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE, LARAVEL_V3_PROFILE)
 PROFILES = (SPEC_PROFILE,)+LARAVEL_PROFILES
-_RULESETS = {LARAVEL_V1_PROFILE: laravel_rules, LARAVEL_V2_PROFILE: laravel_rules_v2}
+_RULESETS = {LARAVEL_V1_PROFILE: laravel_rules, LARAVEL_V2_PROFILE: laravel_rules_v2,
+             LARAVEL_V3_PROFILE: laravel_rules_v3}
 ANALYZERS = {LARAVEL_V1_PROFILE: laravel_rules.analyze_laravel,
-             LARAVEL_V2_PROFILE: laravel_rules_v2.analyze_laravel_v2}
+             LARAVEL_V2_PROFILE: laravel_rules_v2.analyze_laravel_v2,
+             LARAVEL_V3_PROFILE: laravel_rules_v3.analyze_laravel_v3}
 FEEDBACK_LIMIT = 5
 _OLD_SIGNATURES = 'index(), store(Request $request), show($id), update(Request $request, $id), destroy($id).'
 _NEW_SIGNATURES = ('index(), store(Request $request), show(string $id), update(Request $request, string $id), '

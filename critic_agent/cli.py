@@ -108,7 +108,7 @@ def _main(argv, console) -> int:
     start.add_argument('--build-timeout', type=float, default=600)
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                       help='laravel-12-v2 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v1: ruleset lama (LV-E01 dobel); spec-v1: perilaku lama.')
+                       help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     ready3 = sub.add_parser('readiness-v3', help='Bangun dan periksa controller kesiapan v3 yang patuh standar Laravel (aturan, Pint, test kesiapan).')
     ready3.add_argument('spec', type=Path)
     ready3.add_argument('--base-image', default=None, help='Default: critic-laravel:dev (products) atau critic-resource-<resource>:dev.')
@@ -234,7 +234,7 @@ def _main(argv, console) -> int:
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                      help='laravel-12-v2 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v1: ruleset lama (LV-E01 dobel); spec-v1: perilaku lama.')
+                      help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)

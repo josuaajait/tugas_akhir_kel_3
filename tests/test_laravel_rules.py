@@ -281,6 +281,54 @@ class LaravelRulesetV2Tests(unittest.TestCase):
 
 
 @unittest.skipUnless(shutil.which('php'), 'PHP not available')
+class LaravelRulesetV3Tests(unittest.TestCase):
+    """laravel-12-v3: a return must be response()->json(...) or response()->noContent(...)."""
+
+    def v2_v3(self, code):
+        from critic_agent.laravel_rules_v2 import analyze_laravel_v2
+        from critic_agent.laravel_rules_v3 import analyze_laravel_v3
+        return analyze_laravel_v2(code, SPEC), analyze_laravel_v3(code, SPEC)
+
+    @staticmethod
+    def r01(result):
+        return [f['location'] for f in result['findings'] if f['check'] == 'LV-R01']
+
+    def test_plain_response_helper_is_now_a_violation(self):
+        v2, v3 = self.v2_v3(FIXTURE.replace(SHOW, "        return response(['data' => Product::findOrFail($id)], 200);"))
+        self.assertEqual((v2['status'], self.r01(v2)), ('RULES_PASSED', []))
+        self.assertEqual(v3['status'], 'RULES_FAIL')
+        self.assertEqual([loc['method'] for loc in self.r01(v3)], ['show'])
+        self.assertEqual(v3['ruleset'], 'laravel-12-v3')
+
+    def test_other_response_methods_are_violations(self):
+        code = FIXTURE.replace("        return response()->noContent();",
+                               "        return response()->make('', 204);")
+        _, v3 = self.v2_v3(code)
+        self.assertEqual([loc['method'] for loc in self.r01(v3)], ['destroy'])
+
+    def test_fully_qualified_helper_with_json_passes(self):
+        _, v3 = self.v2_v3(FIXTURE.replace("return response()->json(['data' => Product::all()], 200);",
+                                           "return \\response()->json(['data' => Product::all()], 200);"))
+        self.assertEqual((v3['status'], v3['findings']), ('RULES_PASSED', []))
+
+    def test_v1_return_findings_are_not_reported_twice(self):
+        v2, v3 = self.v2_v3(FIXTURE.replace(SHOW, "        return json_encode(['data' => Product::findOrFail($id)]);"))
+        self.assertEqual(v2['findings'], v3['findings'])
+
+    def test_compliant_fixture_and_every_mutation_match_v2(self):
+        for rule, old, new in [(None, '', '')]+MUTATIONS:
+            a, b = self.v2_v3(FIXTURE.replace(old, new, 1) if old else FIXTURE)
+            self.assertEqual((a['status'], a['findings']), (b['status'], b['findings']), rule)
+
+    def test_older_ruleset_hashes_unchanged(self):
+        from critic_agent import laravel_rules, laravel_rules_v2, laravel_rules_v3
+        self.assertEqual(laravel_rules.ruleset_sha256(),
+                         'be315ead2a87c3991d170683e91043bc28e5daff1f3e9c19ede415b8bb07fc44')
+        self.assertEqual(len({laravel_rules.ruleset_sha256(), laravel_rules_v2.ruleset_sha256(),
+                              laravel_rules_v3.ruleset_sha256()}), 3)
+
+
+@unittest.skipUnless(shutil.which('php'), 'PHP not available')
 class LaravelLoopTests(unittest.TestCase):
     def run_loop(self, responses, style_results, dynamic_status='PASSED_INTERNAL', max_revisions=1, profile=None):
         from critic_agent.orchestrator import run_products
@@ -331,7 +379,7 @@ class LaravelLoopTests(unittest.TestCase):
         clean = {'status': 'PASSED_STYLE', 'image_id': 'sha256:'+'c'*64, 'fixers': [], 'diff': ''}
         history, manifest, _, client = self.run_loop([FIXTURE], [clean], max_revisions=0)
         self.assertEqual((history['status'], history['stop_reason']), ('LOLOS', 'all_checks_passed'))
-        self.assertEqual((manifest['profile'], manifest['ruleset']), ('laravel-12-v2', 'laravel-12-v2'))
+        self.assertEqual((manifest['profile'], manifest['ruleset']), ('laravel-12-v3', 'laravel-12-v3'))
         self.assertEqual(manifest['pint_image_id'], 'sha256:'+'c'*64)
         self.assertIn('show(string $id)', client.prompts[0])
 
