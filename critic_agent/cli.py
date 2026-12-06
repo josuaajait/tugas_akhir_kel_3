@@ -35,9 +35,9 @@ from .ab_protocol import check_protocol, execute_protocol_pair
 from .ab_final import run_synthetic_pair
 from .ab_report import ab_report
 from .eval_registry import VERSIONS,get_validation_api
-from .laravel_profile import PROFILES, LARAVEL_PROFILE, build_prompt_laravel
-from .laravel_rules import analyze_laravel
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES, ANALYZERS, build_prompt_laravel
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE, build_pint_image
+from .readiness_v3 import render_controller, verify_readiness
 
 
 def emit(value):
@@ -108,7 +108,16 @@ def _main(argv, console) -> int:
     start.add_argument('--build-timeout', type=float, default=600)
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                       help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+                       help='laravel-12-v2 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v1: ruleset lama (LV-E01 dobel); spec-v1: perilaku lama.')
+    ready3 = sub.add_parser('readiness-v3', help='Bangun dan periksa controller kesiapan v3 yang patuh standar Laravel (aturan, Pint, test kesiapan).')
+    ready3.add_argument('spec', type=Path)
+    ready3.add_argument('--base-image', default=None, help='Default: critic-laravel:dev (products) atau critic-resource-<resource>:dev.')
+    ready3.add_argument('--image', default=None, help='Default: <base>-readiness-v3:dev.')
+    ready3.add_argument('--pint-image', default=PINT_IMAGE)
+    ready3.add_argument('--timeout', type=float, default=600)
+    ready3.add_argument('--test-timeout', type=float, default=120)
+    ready3.add_argument('--output', type=Path, default=Path('builds/readiness-v3'))
+    ready3.add_argument('--print-controller', action='store_true', help='Hanya cetak controller v3, tanpa Docker.')
     pint_build = sub.add_parser('pint-build', help='Bangun image Laravel Pint terkunci untuk aturan LV-G01.')
     pint_build.add_argument('--image', default=PINT_IMAGE)
     pint_build.add_argument('--timeout', type=float, default=600)
@@ -225,7 +234,7 @@ def _main(argv, console) -> int:
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                      help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+                      help='laravel-12-v2 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v1: ruleset lama (LV-E01 dobel); spec-v1: perilaku lama.')
     loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)
@@ -315,6 +324,17 @@ def _main(argv, console) -> int:
                 result.update(loop_summary(Path(result['run_directory'])))
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3, 'CANCELLED': 130}[result['status']]
+
+        if args.command == 'readiness-v3':
+            spec = load_spec(args.spec)
+            if args.print_controller:
+                print(render_controller(spec), end='')
+                return 0
+            console.stop()
+            _, result = verify_readiness(spec, args.output, base_image=args.base_image, image=args.image,
+                                         pint_image=args.pint_image, timeout=args.timeout, test_timeout=args.test_timeout)
+            emit(result)
+            return {'READY': 0, 'NOT_READY': 1}.get(result['status'], 3)
 
         if args.command == 'pint-build':
             console.stop()
@@ -503,7 +523,7 @@ def _main(argv, console) -> int:
                 runner = DockerRunner(image=args.image or 'critic-laravel:dev', output_root=args.output/'harness', timeout=args.test_timeout)
                 run = run_products
             style = (PintRunner(image=args.pint_image, output_root=args.output/'pint', timeout=args.test_timeout)
-                     if args.profile == LARAVEL_PROFILE else None)
+                     if args.profile in LARAVEL_PROFILES else None)
             folder = run(spec, args.output, client, runner, initial_run=args.initial_run,
                          max_revisions=args.max_revisions, profile=args.profile, style_runner=style)
             result = loop_summary(folder)
@@ -533,9 +553,9 @@ def _main(argv, console) -> int:
         if args.command == 'validate':
             emit({'valid': True, 'spec_id': spec['spec_id'], 'contract': 'v1-basic'})
         elif args.command == 'prompt':
-            print(build_prompt_laravel(spec) if args.profile == LARAVEL_PROFILE else build_prompt(spec))
+            print(build_prompt_laravel(spec) if args.profile in LARAVEL_PROFILES else build_prompt(spec))
         elif args.command == 'analyze':
-            analyzer = analyze_laravel if args.profile == LARAVEL_PROFILE else analyze
+            analyzer = ANALYZERS.get(args.profile, analyze)
             result = analyzer(args.code.read_text(encoding='utf-8-sig'), spec, php=args.php)
             emit(result)
             return 1 if result['findings'] else 0

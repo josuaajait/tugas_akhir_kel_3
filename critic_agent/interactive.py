@@ -17,7 +17,7 @@ from .resources import build_resource, resource_contract, ResourceDockerRunner, 
 from .sandbox import SandboxError
 from .spec import OPERATIONS, SpecError
 from .console import current_console, progress
-from .laravel_profile import PROFILES, LARAVEL_PROFILE
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE
 
 
@@ -271,7 +271,7 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
             raise SandboxError('Harness belum siap. Baca readiness.json pada folder sesi.')
         runner.image = readiness['image_id']
         style = None
-        if profile == LARAVEL_PROFILE:
+        if profile in LARAVEL_PROFILES:
             result['stage'] = 'prepare_pint'
             _save(session/'session.json', result)
             progress('Menyiapkan Laravel Pint...')

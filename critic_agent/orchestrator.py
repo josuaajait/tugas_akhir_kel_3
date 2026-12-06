@@ -18,9 +18,8 @@ from .static import analyze, StaticEnvironmentError
 from .resources import resource_contract
 from .provenance import model_request, run_provenance
 from .console import progress, notice
-from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILE, PROFILES, build_prompt_laravel,
+from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, ANALYZERS, PROFILES, build_prompt_laravel,
                               revision_prompt_laravel, combine_findings, build_feedback_laravel, profile_manifest)
-from .laravel_rules import analyze_laravel
 from .pint import pint_findings
 
 
@@ -89,11 +88,11 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
         raise ValueError('Batas revisi harus bilangan bulat 0–3.')
     if profile not in PROFILES:
         raise ValueError('Profil loop tidak dikenal.')
-    laravel = profile == LARAVEL_PROFILE
+    laravel = profile in LARAVEL_PROFILES
     if laravel and (style_runner is None or ab is not None):
         raise ValueError('Profil laravel membutuhkan runner Pint dan belum mendukung protokol A/B.')
     if static_analyzer is None:
-        static_analyzer = analyze_laravel if laravel else analyze
+        static_analyzer = ANALYZERS[profile] if laravel else analyze
     imported = _initial_archive(initial_run, spec, client, allow_format_failure=ab is not None) if initial_run else None
     run_id = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_loop_'+uuid4().hex
     folder = Path(output_root)/run_id
@@ -112,7 +111,7 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
     if ab is not None:
         manifest['ab'] = ab
     if laravel:
-        manifest.update(profile_manifest(), pint_image=style_runner.image)
+        manifest.update(profile_manifest(profile), pint_image=style_runner.image)
     _write_json(folder/'spec.json', spec)
     manifest['spec_sha256'] = hashlib.sha256((folder/'spec.json').read_bytes()).hexdigest()
     if imported:

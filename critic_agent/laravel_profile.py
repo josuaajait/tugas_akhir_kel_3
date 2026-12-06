@@ -1,20 +1,28 @@
-"""Loop profile laravel-12-v1: spec conformance AND Laravel standard rules.
+"""Loop profiles laravel-12-v1/v2: spec conformance AND Laravel standard rules.
 
 The initial prompt stays user-like and never mentions "Laravel standards"; Qwen only
 learns the rules through Critic feedback. Signatures follow the official
 `make:controller --api` stub. Profile spec-v1 (prompts.py/feedback.py) is unchanged.
+laravel-12-v2 differs from v1 only in its ruleset (LV-E01 de-duplication, see
+laravel_rules_v2.py); v1 stays selectable to reproduce earlier development runs.
 """
 import hashlib
 import json
 
 from .feedback import collect_findings
-from .laravel_rules import RULESET_ID, ruleset_sha256
+from . import laravel_rules, laravel_rules_v2
 from .pint import TABLE_PATH
 from .prompts import build_prompt
 
 SPEC_PROFILE = 'spec-v1'
-LARAVEL_PROFILE = RULESET_ID
-PROFILES = (SPEC_PROFILE, LARAVEL_PROFILE)
+LARAVEL_V1_PROFILE = laravel_rules.RULESET_ID
+LARAVEL_V2_PROFILE = laravel_rules_v2.RULESET_ID
+LARAVEL_PROFILE = LARAVEL_V2_PROFILE  # default
+LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE)
+PROFILES = (SPEC_PROFILE,)+LARAVEL_PROFILES
+_RULESETS = {LARAVEL_V1_PROFILE: laravel_rules, LARAVEL_V2_PROFILE: laravel_rules_v2}
+ANALYZERS = {LARAVEL_V1_PROFILE: laravel_rules.analyze_laravel,
+             LARAVEL_V2_PROFILE: laravel_rules_v2.analyze_laravel_v2}
 FEEDBACK_LIMIT = 5
 _OLD_SIGNATURES = 'index(), store(Request $request), show($id), update(Request $request, $id), destroy($id).'
 _NEW_SIGNATURES = ('index(), store(Request $request), show(string $id), update(Request $request, string $id), '
@@ -59,7 +67,8 @@ def build_feedback_laravel(findings: list, iteration: int, limit: int = FEEDBACK
             'total_findings': len(findings), 'findings': selected}
 
 
-def profile_manifest():
-    return {'profile': LARAVEL_PROFILE, 'ruleset': RULESET_ID, 'ruleset_sha256': ruleset_sha256(),
+def profile_manifest(profile=LARAVEL_PROFILE):
+    ruleset = _RULESETS[profile]
+    return {'profile': profile, 'ruleset': ruleset.RULESET_ID, 'ruleset_sha256': ruleset.ruleset_sha256(),
             'pint_table_sha256': hashlib.sha256(TABLE_PATH.read_bytes()).hexdigest(),
             'feedback_limit': FEEDBACK_LIMIT}
