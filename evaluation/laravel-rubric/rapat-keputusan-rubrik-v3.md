@@ -1,7 +1,7 @@
 # Paket Rapat: Keputusan K-1–K-9 dan P-10, lalu Pembekuan Rubrik
 
-**Status:** bahan rapat, kolom keputusan terisi. Disusun Claude (asisten AI), 7 Desember 2026. Kolom "Rekomendasi AI" bukan keputusan.
-**Asal isian keputusan:** keputusan tim disampaikan pengguna repo kepada Claude dalam sesi Claude Code pada 7 Desember 2026, dengan peserta yang disebut pengguna: Mikhael Josua Roganda dan Johannes Sitorus. Claude hanya menyalin keputusan itu. **Tanggal rapat sebenarnya belum dicatat** dan diisi sendiri oleh tim pada perintah pembekuan.
+**Status:** catatan keputusan tim 7 Desember 2026, dilengkapi pada T3.2 untuk pengesahan rubrik v4. Naskah awal disusun Claude (asisten AI); finalisasi dibantu AI. Kolom "Rekomendasi AI" dan contoh ilustratif bukan bukti hasil eksperimen.
+**Asal isian keputusan:** keputusan tim disampaikan pengguna repo kepada Claude dalam sesi Claude Code pada 7 Desember 2026, dengan peserta yang disebut pengguna: Mikhael Josua Roganda dan Johannes Sitorus. Claude hanya menyalin keputusan itu. **Tanggal rapat:** 7 Desember 2026, berdasarkan konfirmasi Johannes Sitorus pada T3.2.C. Johannes juga mengonfirmasi peran peserta dan persetujuan seluruh tim atas rubrik serta tiga keputusan tambahan T3.2. Tidak ada bukti tanda tangan atau penilaian manusia baru yang diklaim dari konfirmasi ini.
 **Dokumen internal.** Seperti notulen, paket ini memuat contoh kasus korpus. Jangan berikan kepada calon penilai.
 
 ## 0. Sebelum rapat (±10 menit)
@@ -41,7 +41,7 @@ Keputusan ini menjadi dasar K-2, K-3, dan K-4, jadi diputuskan pertama. Sebelum 
 
 Rekomendasi AI: **A**, dengan urutan prioritas S → V/I → E → R → G.
 
-- Keputusan tim: **A** · Alasan: lebih mudah mencari kesalahan; satu cacat diberi satu label. Urutan prioritas memakai usulan di atas (S → V/I → E → R → G); konfirmasi saat rubrik v4 disahkan.
+- Keputusan tim: **A** · Alasan: lebih mudah mencari kesalahan; satu cacat diberi satu label. Urutan prioritas memakai usulan di atas (S → V/I → E → R → G); dikonfirmasi melalui pengesahan rubrik v4 pada T3.2.C.
 
 ### K-2 — `return` yang benar setelah pemanggilan debugging
 
@@ -88,7 +88,7 @@ Pilihan ini memengaruhi penyebut. Dengan N/A, jumlah aturan yang dinilai berbeda
 
 Rekomendasi AI: **A** bila K-1 = A.
 
-- Keputusan tim: **A** · Alasan: konsisten dengan K-1 = A; method yang hilang dihitung di LV-S04.
+- Keputusan tim: **A** · Alasan: konsisten dengan K-1 = A; method yang hilang dihitung di LV-S04. Klarifikasi T3.2: LV-R01 hanya menilai action yang ada dan dapat dinilai; jika tidak ada, `UNDETERMINED`.
 
 ### K-4 — Validator dibuat tetapi tidak pernah dijalankan
 
@@ -116,7 +116,7 @@ Menurut K-1 (satu cacat, satu aturan), sebaiknya dipilih satu saja. T2 juga suda
 
 Rekomendasi AI: **B**, karena lebih konsisten dengan K-1A. Ini **berbeda** dari usulan di notulen (VIOLATED LV-V04), jadi tim perlu memilih secara sadar.
 
-- Keputusan tim: **B** · Alasan: akar masalahnya validasi tidak berjalan. LV-V01 dipecah: inti (input divalidasi sebelum disimpan) wajib, caranya saran (lihat K-5).
+- Keputusan tim: **B** · Alasan: akar masalahnya validasi tidak berjalan. LV-V01 dipecah: inti (input divalidasi sebelum disimpan) wajib, caranya saran (lihat K-5). Klarifikasi T3.2: LV-V04 `COMPLIANT`, bukan N/A, untuk cacat validasi tidak efektif yang sama; penanganan respons manual pada validasi efektif diatribusikan pada LV-V04 saja jika cacatnya sama. Cacat independen dinilai terpisah.
 
 ### K-5 — Aturan pilihan proyek tetap wajib untuk LOLOS?
 
@@ -177,11 +177,70 @@ Untuk setiap aturan, tulis satu contoh patuh alternatif dan satu contoh melangga
 
 | Aturan | Contoh patuh alternatif | Contoh melanggar |
 | --- | --- | --- |
-| LV-S02 | `____` | `____` |
-| LV-S03 | `____` | `____` |
-| LV-S06 | `____` | `____` |
+| LV-S02 | `namespace App\Http\Controllers;` | `namespace App\Http\Controllers\Api;` |
+| LV-S03 | `class SensorReadingController {}` | `class SensorReadingController {} class ReadingHelper {}` |
+| LV-S06 | Lima action API (`index`, `store`, `show`, `update`, `destroy`) tanpa `create`/`edit` | Lima action API yang sama ditambah `create()` dan `edit(string $id)` |
 
-- Keputusan tim: **A untuk LV-S02 dan LV-S03** (wajib, kontrak harness). **LV-S06 dilonggarkan** menjadi saran, karena Laravel tidak melarang method `create`/`edit`. Contoh pada tabel di atas masih harus ditulis tim (contoh baru, bukan dari korpus T3).
+Contoh baru berikut disusun dengan bantuan AI pada T3.2.B menggunakan nama ilustratif `SensorReadingController`, bukan salinan controller korpus. Potongan kode hanya mengilustrasikan aturan yang dituju; tidak dinyatakan memenuhi semua 22 aturan atau lulus functional testing.
+
+**LV-S02** — contoh patuh, lalu melanggar kontrak harness:
+
+```php
+namespace App\Http\Controllers;
+```
+
+```php
+namespace App\Http\Controllers\Api;
+```
+
+**LV-S03** — asumsi nama class dalam spesifikasi adalah `SensorReadingController`:
+
+```php
+class SensorReadingController
+{
+}
+```
+
+```php
+class SensorReadingController
+{
+}
+
+class ReadingHelper
+{
+}
+```
+
+**LV-S06** — contoh patuh:
+
+```php
+class SensorReadingController
+{
+    public function index() {}
+    public function store(Request $request) {}
+    public function show(string $id) {}
+    public function update(Request $request, string $id) {}
+    public function destroy(string $id) {}
+}
+```
+
+Contoh melanggar profil penelitian (aturan saran):
+
+```php
+class SensorReadingController
+{
+    public function index() {}
+    public function store(Request $request) {}
+    public function show(string $id) {}
+    public function update(Request $request, string $id) {}
+    public function destroy(string $id) {}
+
+    public function create() {}
+    public function edit(string $id) {}
+}
+```
+
+- Keputusan tim: **A untuk LV-S02 dan LV-S03** (wajib, kontrak harness). **LV-S06 dilonggarkan** menjadi saran, karena Laravel tidak melarang method `create`/`edit`. Contoh K-8 telah dilengkapi pada T3.2.B dengan bantuan AI sebagai ilustrasi, bukan hasil pelabelan. Pengesahan seluruh tim atas rubrik dan keputusan tambahan dikonfirmasi pada T3.2.C.
 
 ### K-9 — Cakupan sampel awal–akhir dan perlakuan label khusus
 
@@ -249,7 +308,7 @@ Rekomendasi AI: **(a)** untuk tim dengan waktu terbatas, asalkan batas klaimnya 
 
 ### K-6 — Pembekuan
 
-**Penjelasan.** Membekukan berarti rubrik tidak boleh diubah lagi selama pelabelan dan evaluasi. Jika rubrik diubah setelah label atau hasil Critic terlihat, perubahan itu bisa (sengaja atau tidak) membuat Critic tampak lebih akurat. Hash SHA-256 adalah "sidik jari" berkas. Kalau satu karakter saja berubah, hash-nya berubah. Dengan mencatat hash, tim bisa membuktikan kepada penguji bahwa rubrik yang dipakai penilai sama dengan rubrik yang disahkan rapat. Kalau kelak perlu perbaikan, buat versi baru (`v3.1`) dan laporkan keduanya, jangan menimpa versi lama.
+**Penjelasan.** Membekukan berarti rubrik tidak boleh diubah lagi selama pelabelan dan evaluasi. Jika rubrik diubah setelah label atau hasil Critic terlihat, perubahan itu bisa (sengaja atau tidak) membuat Critic tampak lebih akurat. Hash SHA-256 adalah "sidik jari" berkas. Kalau satu karakter saja berubah, hash-nya berubah. Dengan mencatat hash, tim bisa membuktikan kepada penguji bahwa rubrik yang dipakai penilai sama dengan rubrik yang disahkan rapat. Kalau kelak perlu perbaikan, buat versi baru (`v4.1`) dan laporkan keduanya, jangan menimpa versi lama.
 
 Lakukan setelah semua butir di atas punya keputusan.
 
@@ -262,19 +321,33 @@ Lakukan setelah semua butir di atas punya keputusan.
 
 - Keputusan tim: **ya**, dengan nama versi diganti menjadi **`rubrik-laravel-12-v4`** / profil `laravel-12-v4` karena K-5 mengubah definisi LOLOS. Perubahan sesudah pembekuan menjadi `v4.1` dan seterusnya. `rubrik-laravel-12-v3.md` tetap disimpan sebagai draf historis dan tidak dibekukan.
 
+### Keputusan tambahan T3.2 — 7 Desember 2026
+
+| Topik | Keputusan tim | Ketentuan |
+| --- | --- | --- |
+| LV-V05 — Nullable field | Setuju | Field yang boleh bernilai null menurut spesifikasi terikat harus memakai `nullable`. Optional tidak otomatis berarti nullable; jika tidak ada field yang boleh null, N/A. Definisi historis tetap diarsipkan. |
+| LV-R01 — Tidak ada action yang dapat dinilai | Setuju | `UNDETERMINED`, bukan otomatis `COMPLIANT`. Method yang hilang tetap diatribusikan pada LV-S04; action lain dinilai sesuai K-3. |
+| LV-V01 dan LV-V04 — Atribusi cacat validasi | Setuju | Validasi tidak efektif dihitung pada LV-V01 inti. Penanganan respons validasi manual yang efektif diatribusikan pada LV-V04 jika merupakan cacat yang sama, tidak dihitung ulang di LV-V01 cara. Cacat berbeda tetap dinilai terpisah. |
+
+Catatan keputusan tambahan: tidak ada. Sumber: persetujuan Johannes Sitorus pada T3.2.A dan konfirmasi persetujuan seluruh tim pada T3.2.C, tanggal rapat 7 Desember 2026. Contoh K-8 adalah ilustrasi yang disusun dengan bantuan AI.
+
+**Batas pengesahan:** rubrik manusia v4 disetujui menurut konfirmasi tersebut; pembekuan baru terbukti setelah manifest dibuat dan diverifikasi. P-11 mengenai target klasifikasi tingkat kode serta aturan agregasi evaluasi belum diputuskan; selesaikan sebelum pembekuan protokol evaluasi terkait dan eksekusi prediksi. Persetujuan rubrik tidak mengesahkan P-11, tidak membekukan korpus, tidak menyelesaikan review manusia, dan tidak mengubah evidence historis.
+
 ## 3. Pembekuan dan hash
 
 Skrip `freeze_rubric.py` menolak membekukan selama rubrik masih memuat penanda draf. Skrip ini mencatat SHA-256 rubrik dan catatan rapat, serta nama dan tanggal yang Anda masukkan sendiri:
 
 ```
-python evaluation/laravel-rubric/freeze_rubric.py --rubric evaluation/laravel-rubric/rubrik-laravel-12-v4.md --meeting-date 2026-12-DD --participant "Nama 1" --participant "Nama 2" --decision-record evaluation/laravel-rubric/rapat-keputusan-rubrik-v3.md
+python evaluation/laravel-rubric/freeze_rubric.py --rubric evaluation/laravel-rubric/rubrik-laravel-12-v4.md --meeting-date 2026-12-07 --participant "Mikhael Josua Roganda" --participant "Johannes Sitorus" --decision-record evaluation/laravel-rubric/rapat-keputusan-rubrik-v3.md
 ```
 
 Hasilnya `rubrik-laravel-12-v4.freeze.json`. Berkas ini tidak bisa ditimpa. Setiap perubahan rubrik sesudahnya berarti versi baru.
 
-## 4. Peserta (diisi saat rapat)
+## 4. Peserta (dikonfirmasi pada T3.2.C)
 
 | Nama | Peran | Akan menjadi penilai? | Sudah membaca notulen/rubrik lama? |
 | --- | --- | --- | --- |
-| Mikhael Josua Roganda | `____` | `____` | `____` |
-| Johannes Sitorus | `____` | `____` | `____` |
+| Mikhael Josua Roganda | Project Manager (PM) | Belum ditetapkan | Paparan diskusi aturan tercatat dari partisipasi yang dilaporkan; pembacaan dokumen tertentu belum dikonfirmasi. |
+| Johannes Sitorus | Anggota | Belum ditetapkan | Terlibat dalam pembahasan aturan dan T3; pembacaan seluruh dokumen tertentu belum dikonfirmasi. |
+
+Tanggal rapat: 7 Desember 2026. Peran dan persetujuan seluruh tim dikonfirmasi oleh Johannes Sitorus. Status penilai independen dan rincian paparan tidak diasumsikan dari peran peserta. Karena kedua peserta terlibat dalam pembahasan metodologi, calon penilai yang tidak terpapar kasus, label, atau prediksi lebih diutamakan. Catat penugasan dan paparan sebenarnya sebelum review; jangan mengklaim independensi atau blind review tanpa bukti.

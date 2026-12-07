@@ -1,0 +1,12 @@
+{
+  "rubric": "rubrik-laravel-12-v4.md",
+  "rubric_sha256": "df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1",
+  "decision_record": "rapat-keputusan-rubrik-v3.md",
+  "decision_record_sha256": "cd00fae7625a59ea24f835a8d15a1fe043dd3032c40cea3ba3b16677f9a03613",
+  "meeting_date": "2026-12-07",
+  "participants": [
+    "Mikhael Josua Roganda",
+    "Johannes Sitorus"
+  ],
+  "frozen_at_utc": "2026-12-07T16:01:45+00:00"
+}
