@@ -1,35 +1,35 @@
-# T3 — Laravel Development Corpus Progress
+# T3 — Progres Korpus Pengembangan Laravel
 
-## 1. Development Status
+## 1. Status Pengembangan
 
-- Task: T3 — Rule-level annotated controller corpus.
-- Profile: laravel-12-v1.
-- Baseline commit: 94a439e.
-- Working branch: johannes-t3-corpus.
-- Dataset type: Development.
-- Corpus status: DRAFT.
-- Ground truth status: PENDING HUMAN REVIEW.
-- Frozen: False.
+- Tugas: T3 — Korpus controller dengan anotasi pada tingkat aturan.
+- Profil: laravel-12-v1.
+- Commit acuan: 94a439e.
+- Branch kerja: johannes-t3-corpus.
+- Jenis dataset: Pengembangan (Development).
+- Status korpus: DRAFT.
+- Status ground truth: PENDING HUMAN REVIEW (menunggu penilaian manusia).
+- Dibekukan: False.
 - Held-out: False.
 
-## 2. Corpus Composition
+## 2. Komposisi Korpus
 
-| Origin | Cases |
+| Asal | Jumlah kasus |
 |---|---:|
-| Synthetic | 25 |
-| Edge cases | 8 |
+| Sintetis | 25 |
+| Kasus tepi (edge case) | 8 |
 | Qwen | 12 |
 | Total | 45 |
 
-The corpus contains 22 rule definitions and 990 case-rule pairs.
+Korpus berisi 22 definisi aturan dan 990 pasangan kasus-aturan.
 
-The Qwen subset preserves 14 original attempt occurrences, including two duplicate occurrences. Twelve unique controller-specification pairs are retained.
+Subset Qwen mempertahankan 14 kemunculan percobaan asli, termasuk dua kemunculan duplikat. Sebanyak dua belas pasangan controller-spesifikasi unik dipertahankan.
 
-Original controller bytes and specification checksums have been verified.
+Integritas byte asli controller dan checksum spesifikasi telah diverifikasi.
 
-## 3. AI-assisted Annotation
+## 3. Anotasi Berbantuan AI
 
-| Label | Count |
+| Label | Jumlah |
 |---|---:|
 | COMPLIANT | 779 |
 | VIOLATED | 63 |
@@ -37,25 +37,25 @@ Original controller bytes and specification checksums have been verified.
 | UNDETERMINED | 95 |
 | Total | 990 |
 
-These annotations are AI-generated proposals, not finalized human ground truth.
+Anotasi ini merupakan usulan yang dihasilkan AI, bukan ground truth manusia yang telah difinalisasi.
 
-Human-reviewed pairs recorded at this checkpoint: 0.
+Jumlah pasangan yang ditinjau manusia pada checkpoint ini: 0.
 
-The annotation process is not independent blind annotation because previous mutation designs and T1 result summaries were available during development.
+Proses anotasi ini bukan anotasi independen tersamar karena rancangan mutasi dan ringkasan hasil T1 sebelumnya telah tersedia selama pengembangan.
 
-## 4. Review Packet Verification
+## 4. Verifikasi Paket Penilaian
 
-- Original packet checksums: PASS (95/95).
-- ZIP integrity: PASS.
-- Private metadata exclusion: PASS.
-- Case mapping: PASS (45/45).
-- Controller integrity: PASS (45/45).
-- Specification integrity: PASS (45/45).
-- Label matrix: PASS (990/990).
+- Checksum paket asli: PASS (95/95).
+- Integritas ZIP: PASS.
+- Pengecualian metadata privat: PASS.
+- Pemetaan kasus: PASS (45/45).
+- Integritas controller: PASS (45/45).
+- Integritas spesifikasi: PASS (45/45).
+- Matriks label: PASS (990/990).
 
-The original review packet and private case mapping must be preserved.
+Paket penilaian asli dan pemetaan kasus privat harus dipertahankan.
 
-## 5. Annotation Tools
+## 5. Perangkat Anotasi
 
 - prepare_review_packet.py
 - verify_review_packet.py
@@ -63,78 +63,78 @@ The original review packet and private case mapping must be preserved.
 - import_reviewed_annotations.py
 - test_annotation_import.py
 
-The tools support review packet preparation, integrity verification, AI annotation validation, human review validation, and annotation import.
+Perangkat ini mendukung persiapan paket penilaian, verifikasi integritas, validasi anotasi AI, validasi penilaian manusia, serta impor anotasi.
 
-The current import workflow supports one reviewer for the complete corpus.
+Alur impor pada tahap ini mendukung satu penilai untuk seluruh korpus.
 
-## 6. Verification Results
+## 6. Hasil Verifikasi
 
-Annotation validation: PASS.
+Validasi anotasi: PASS.
 
-Import without human-reviewed files: BLOCKED as expected.
+Impor tanpa berkas hasil penilaian manusia: BLOCKED (diblokir sesuai harapan).
 
-### Import simulation tests
+### Pengujian Simulasi Impor
 
-| Test | Result |
+| Pengujian | Hasil |
 |---|---|
-| Missing review | PASS |
-| Incomplete review | PASS |
-| Invalid label | PASS |
-| Incorrect reviewer identity | PASS |
-| Duplicate label | PASS |
-| Use of Critic predictions | PASS |
-| Valid simulated review import | PASS |
-| Repeated import | PASS |
+| Penilaian tidak tersedia | PASS |
+| Penilaian tidak lengkap | PASS |
+| Label tidak valid | PASS |
+| Identitas penilai tidak sesuai | PASS |
+| Label duplikat | PASS |
+| Penggunaan prediksi Critic | PASS |
+| Impor simulasi penilaian yang valid | PASS |
+| Impor berulang | PASS |
 
-Total: 8 tests.
+Total: 8 pengujian.
 
-Passed: 8.
+Lulus: 8.
 
-Failed: 0.
+Gagal: 0.
 
-Skipped: 0.
+Dilewati: 0.
 
-Observed execution time: 2.355 seconds.
+Durasi eksekusi yang tercatat: 2.355 detik.
 
-Simulation-only identities, dates, attestations, and label changes are not actual human review evidence. Simulation outputs must not be included as research ground truth.
+Identitas, tanggal, pernyataan penilai, dan perubahan label yang hanya digunakan dalam simulasi bukan bukti penilaian manusia yang sebenarnya. Keluaran simulasi tidak boleh digunakan sebagai ground truth penelitian.
 
-## 7. Remaining Work
+## 7. Pekerjaan yang Tersisa
 
-- Complete actual human review of the proposed annotations.
-- Resolve ambiguous rule interpretations.
-- Resolve or explicitly approve exclusions for UNDETERMINED labels.
-- Record reviewer identity and actual review dates.
-- Import verified human-reviewed annotations.
-- Obtain final approval.
-- Freeze the corpus and generate final integrity checksums.
-- Perform empirical Critic evaluation after corpus preparation.
+- Menyelesaikan penilaian manusia terhadap anotasi yang diusulkan.
+- Menyelesaikan interpretasi aturan yang ambigu.
+- Menyelesaikan label UNDETERMINED atau menyetujui pengecualiannya secara eksplisit.
+- Mencatat identitas penilai dan tanggal penilaian yang sebenarnya.
+- Mengimpor anotasi hasil penilaian manusia yang telah diverifikasi.
+- Memperoleh persetujuan akhir.
+- Membekukan korpus dan menghasilkan checksum integritas akhir.
+- Melakukan evaluasi empiris Critic setelah persiapan korpus selesai.
 
-## 8. Limitations
+## 8. Keterbatasan
 
-LV-V05 is not applicable to the current MVP specification contract.
+LV-V05 tidak berlaku pada kontrak spesifikasi MVP saat itu.
 
-LV-V03 is conditional on the presence of unique fields.
+LV-V03 bersifat kondisional, bergantung pada keberadaan field unique.
 
-UNDETERMINED, NOT_APPLICABLE, NOT_EVALUATED, and ERROR must not automatically be counted as True Negative.
+UNDETERMINED, NOT_APPLICABLE, NOT_EVALUATED, dan ERROR tidak boleh secara otomatis dihitung sebagai True Negative.
 
-The current checkpoint does not establish Critic detection accuracy or completed human review.
+Checkpoint ini belum membuktikan akurasi deteksi Critic maupun penyelesaian penilaian manusia.
 
-Historical artifacts, source candidates, ruleset definitions, and previous T1–T2 evidence remain unchanged.
+Artefak historis, source code kandidat, definisi ruleset, serta bukti T1–T2 sebelumnya tetap tidak berubah.
 
-## 9. Checkpoint Conclusion
+## 9. Kesimpulan Checkpoint
 
-Corpus construction, AI-assisted draft annotation, and annotation import tooling have been completed.
+Penyusunan korpus, anotasi draf berbantuan AI, dan perangkat impor anotasi telah selesai.
 
-The corpus remains in draft status pending actual human review, final approval, and freezing.
-## 10. Second-pass AI Annotation Audit
+Korpus masih berstatus draf sambil menunggu penilaian manusia, persetujuan akhir, dan pembekuan.
+## 10. Audit Anotasi AI Tahap Kedua
 
-A second-pass AI annotation audit was conducted on all 45 controllers and 990 case-rule pairs.
+Audit anotasi AI tahap kedua dilakukan terhadap seluruh 45 controller dan 990 pasangan kasus-aturan.
 
-The audit retained 987 labels and revised three labels to UNDETERMINED because of unresolved rule interpretations.
+Audit mempertahankan 987 label dan mengubah tiga label menjadi UNDETERMINED karena interpretasi aturan belum terselesaikan.
 
-### Audited Label Distribution
+### Distribusi Label Hasil Audit
 
-| Label | Initial Draft | Audited |
+| Label | Draf awal | Hasil audit |
 |---|---:|---:|
 | COMPLIANT | 779 | 777 |
 | VIOLATED | 63 | 62 |
@@ -142,133 +142,133 @@ The audit retained 987 labels and revised three labels to UNDETERMINED because o
 | UNDETERMINED | 95 | 98 |
 | Total | 990 | 990 |
 
-Binary label coverage: 839/990 (84.75%).
+Cakupan label biner: 839/990 (84.75%).
 
-### Distribution by Origin
+### Distribusi Berdasarkan Asal
 
-| Origin | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
+| Asal | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
 |---|---:|---:|---:|---:|
-| Synthetic | 431 | 25 | 25 | 69 |
-| Edge case | 143 | 8 | 8 | 17 |
+| Sintetis | 431 | 25 | 25 | 69 |
+| Kasus tepi | 143 | 8 | 8 | 17 |
 | Qwen | 203 | 29 | 20 | 12 |
 
-## 11. AI Audit Import Tooling
+## 11. Perangkat Impor Audit AI
 
-Added:
+File yang ditambahkan:
 
 - import_ai_audited_annotations.py
 - test_ai_annotation_import.py
 
-The AI audit importer is separate from the human-reviewed annotation importer.
+Importer audit AI dipisahkan dari importer anotasi hasil penilaian manusia.
 
-The importer verifies source integrity, audit checksums, label completeness, change history, evidence coverage, and case mapping.
+Importer memverifikasi integritas sumber, checksum audit, kelengkapan label, riwayat perubahan, cakupan bukti, dan pemetaan kasus.
 
-The importer does not generate human attestations, finalize ground truth, or freeze the corpus.
+Importer tidak menghasilkan pernyataan penilaian manusia, memfinalisasi ground truth, atau membekukan korpus.
 
-An issue involving directory renaming across Windows drives was resolved by creating temporary staging directories under the output parent directory.
+Masalah penggantian nama direktori lintas drive Windows diselesaikan dengan membuat direktori staging sementara di dalam direktori induk keluaran.
 
-## 12. AI Audit Import Verification
+## 12. Verifikasi Impor Audit AI
 
-| Test | Result |
+| Pengujian | Hasil |
 |---|---|
-| Valid audit import | PASS |
-| Missing manifest | PASS |
-| Modified manifest | PASS |
-| Modified label file | PASS |
-| Invalid label | PASS |
-| Duplicate label | PASS |
-| Invalid human attribution | PASS |
-| Invalid change history | PASS |
-| Missing evidence | PASS |
-| Repeated import | PASS |
+| Impor audit yang valid | PASS |
+| Manifest tidak tersedia | PASS |
+| Manifest diubah | PASS |
+| File label diubah | PASS |
+| Label tidak valid | PASS |
+| Label duplikat | PASS |
+| Atribusi penilaian manusia tidak valid | PASS |
+| Riwayat perubahan tidak valid | PASS |
+| Bukti tidak tersedia | PASS |
+| Impor berulang | PASS |
 
-Total tests: 10.
+Total pengujian: 10.
 
-Passed: 10.
+Lulus: 10.
 
-Failed: 0.
+Gagal: 0.
 
-Errors: 0.
+Error: 0.
 
-Observed execution time: 4.457 seconds.
+Durasi eksekusi yang tercatat: 4.457 detik.
 
-The previous human annotation import tests also passed 8/8.
+Pengujian impor anotasi manusia sebelumnya juga lulus 8/8.
 
-Actual AI audit import: PASS.
+Impor audit AI aktual: PASS.
 
-Imported pairs: 990.
+Pasangan yang diimpor: 990.
 
-Output checksum verification: PASS (3/3).
+Verifikasi checksum keluaran: PASS (3/3).
 
-Original corpus modifications during import: 0.
+Perubahan pada korpus asli selama impor: 0.
 
-## 13. Methodological Status
+## 13. Status Metodologis
 
-- Annotation method: AI-only second-pass review.
-- Human-reviewed pairs: 0.
-- Independent blind annotation: False.
-- Methodology approval: PENDING.
-- Ground truth finalized: False.
-- Corpus frozen: False.
-- Held-out evaluation: False.
+- Metode anotasi: peninjauan tahap kedua oleh AI saja.
+- Pasangan yang ditinjau manusia: 0.
+- Anotasi independen tersamar: False.
+- Persetujuan metodologi: PENDING.
+- Ground truth difinalisasi: False.
+- Korpus dibekukan: False.
+- Evaluasi held-out: False.
 
-The audited annotations are intended as an exploratory development reference.
+Anotasi hasil audit ditujukan sebagai acuan eksploratif pengembangan.
 
-The original annotation protocol remains unchanged. Adoption of AI-only annotations as final ground truth requires explicit methodological approval and documented protocol revision.
+Protokol anotasi asli tetap tidak berubah. Penggunaan anotasi AI saja sebagai ground truth final memerlukan persetujuan metodologis secara eksplisit dan revisi protokol yang terdokumentasi.
 
-No new Critic predictions, PHP lint, Pint checks, or candidate execution were performed during the annotation audit.
+Tidak ada prediksi Critic baru, PHP lint, pemeriksaan Pint, atau eksekusi kandidat selama audit anotasi.
 
-Binary label coverage must not be interpreted as Critic detection accuracy.
+Cakupan label biner tidak boleh ditafsirkan sebagai akurasi deteksi Critic.
 
-The original review packet, private case mapping, AI draft, audit package, and imported results must be preserved separately.
+Paket penilaian asli, pemetaan kasus privat, draf AI, paket audit, dan hasil impor harus dipertahankan secara terpisah.
 
-## 14. Audit Checkpoint Conclusion
+## 14. Kesimpulan Checkpoint Audit
 
-The second-pass AI audit and its import tooling have been implemented and verified.
+Audit AI tahap kedua dan perangkat impornya telah diimplementasikan dan diverifikasi.
 
-The corpus remains unfrozen pending methodological approval and final annotation decisions.
+Korpus belum dibekukan sambil menunggu persetujuan metodologis dan keputusan anotasi akhir.
 
-## 15. Reference PHP Lint Verification
+## 15. Verifikasi Referensi PHP Lint
 
-Added:
+File yang ditambahkan:
 
 - tools/verify_reference_php_lint.py
 - tools/test_reference_php_lint.py
 
-All 45 controllers were checked using PHP lint in an isolated Docker environment.
+Seluruh 45 controller diperiksa menggunakan PHP lint di lingkungan Docker yang terisolasi.
 
-The initial per-controller container approach was replaced with a single-container batch mechanism to reduce Docker startup overhead.
+Pendekatan awal satu container per controller diganti dengan mekanisme batch dalam satu container untuk mengurangi overhead startup Docker.
 
-### Reference Environment
+### Lingkungan Referensi
 
 - PHP: 8.3.37
 - Docker: 29.9.2
 - Image: critic-pint:dev
-- Image ID: sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80
-- Command: php -n -l
-- Network: disabled
-- Candidate mount: read-only
-- Candidate execution: no
+- ID image: sha256:3f608763fb4d4eb12e7b13bdfe43ab5b8fa9d64512ed323347ea8f704c5fdd80
+- Perintah: php -n -l
+- Jaringan: dinonaktifkan
+- Mount kandidat: hanya-baca
+- Eksekusi kandidat: tidak
 
-### LV-S01 Results
+### Hasil LV-S01
 
-| Label | Before | After |
+| Label | Sebelum | Sesudah |
 |---|---:|---:|
 | COMPLIANT | 0 | 44 |
 | VIOLATED | 1 | 1 |
 | UNDETERMINED | 44 | 0 |
 | Total | 45 | 45 |
 
-SYN-023 was confirmed to contain invalid PHP syntax.
+SYN-023 dipastikan mengandung sintaks PHP yang tidak valid.
 
-- Controllers checked: 45/45
-- Changed labels: 44
-- Tool errors: 0
-- Original corpus modifications: 0
-- Automated tests: 10/10 PASS
-- Test duration: 0.041 seconds
+- Controller yang diperiksa: 45/45
+- Label yang berubah: 44
+- Error alat: 0
+- Perubahan pada korpus asli: 0
+- Pengujian otomatis: 10/10 PASS
+- Durasi pengujian: 0.041 detik
 
-Evidence:
+Bukti:
 
 work/laravel-t3-review/reference-verification/php-lint-evidence.json
 
@@ -276,57 +276,57 @@ SHA256:
 
 83ba4ff747eca031f674f74815127d8ad1bd84fc3a8f32a263ddefe575dc4c51
 
-## 16. Reference Laravel Pint Verification
+## 16. Verifikasi Referensi Laravel Pint
 
-Added:
+File yang ditambahkan:
 
 - tools/verify_reference_pint.py
 - tools/test_reference_pint.py
 
-Laravel Pint was executed using the same pinned image and configuration as the existing Laravel profile implementation.
+Laravel Pint dijalankan menggunakan image dan konfigurasi terkunci yang sama dengan implementasi profil Laravel yang telah tersedia.
 
-### Reference Configuration
+### Konfigurasi Referensi
 
-- Pint version: 1.32.3
+- Versi Pint: 1.32.3
 - Preset: laravel
-- Arguments: --test --no-config --preset=laravel --format=json -v --no-ansi
-- Execution mode: single-container batch
-- Candidate filenames: expected controller filenames
-- Candidate modification: no
-- Candidate execution: no
+- Argumen: --test --no-config --preset=laravel --format=json -v --no-ansi
+- Mode eksekusi: batch dalam satu container
+- Nama file kandidat: nama file controller yang diharapkan
+- Modifikasi kandidat: tidak
+- Eksekusi kandidat: tidak
 
-SYN-023 was excluded from style assessment because PHP lint confirmed invalid syntax.
+SYN-023 dikecualikan dari penilaian gaya kode karena PHP lint mengonfirmasi sintaks yang tidak valid.
 
-### LV-G01 Results
+### Hasil LV-G01
 
-| Label | Before | After |
+| Label | Sebelum | Sesudah |
 |---|---:|---:|
 | COMPLIANT | 0 | 25 |
 | VIOLATED | 13 | 19 |
 | UNDETERMINED | 32 | 1 |
 | Total | 45 | 45 |
 
-- Controllers checked: 44
-- Invalid syntax exclusions: 1
-- Changed labels: 31
-- Tool errors: 0
-- Automated tests: 12/12 PASS
-- Test duration: 0.502 seconds
+- Controller yang diperiksa: 44
+- Pengecualian karena sintaks tidak valid: 1
+- Label yang berubah: 31
+- Error alat: 0
+- Pengujian otomatis: 12/12 PASS
+- Durasi pengujian: 0.502 detik
 
-All 13 previously identified style violations were confirmed. Six additional violations were identified among previously undetermined labels.
+Seluruh 13 pelanggaran gaya kode yang sebelumnya teridentifikasi telah dikonfirmasi. Enam pelanggaran tambahan ditemukan pada label yang sebelumnya belum dapat ditentukan.
 
-### Pint Results by Origin
+### Hasil Pint Berdasarkan Asal
 
-| Origin | COMPLIANT | VIOLATED | UNDETERMINED |
+| Asal | COMPLIANT | VIOLATED | UNDETERMINED |
 |---|---:|---:|---:|
-| Synthetic | 20 | 4 | 1 |
-| Edge case | 5 | 3 | 0 |
+| Sintetis | 20 | 4 | 1 |
+| Kasus tepi | 5 | 3 | 0 |
 | Qwen | 0 | 12 | 0 |
 | Total | 25 | 19 | 1 |
 
-### Pint Fixer Occurrences
+### Jumlah Kemunculan Fixer Pint
 
-| Fixer | Occurrences |
+| Fixer | Kemunculan |
 |---|---:|
 | ordered_imports | 17 |
 | blank_line_before_statement | 9 |
@@ -338,9 +338,9 @@ All 13 previously identified style violations were confirmed. Six additional vio
 | concat_space | 1 |
 | Total | 46 |
 
-A controller may contain multiple Pint fixer findings. These findings are limited to the selected development corpus and must not be generalized to all Qwen-generated code.
+Satu controller dapat memiliki beberapa temuan fixer Pint. Temuan ini terbatas pada korpus pengembangan yang dipilih dan tidak boleh digeneralisasikan ke seluruh kode yang dihasilkan Qwen.
 
-Evidence:
+Bukti:
 
 work/laravel-t3-review/reference-verification/pint-evidence.json
 
@@ -348,11 +348,11 @@ SHA256:
 
 52cb15db0c8b0e922b17f99995ddb3b7ab2d8a8247b16c1c90c74470632ae1ea
 
-## 17. Unresolved Rule Interpretations
+## 17. Interpretasi Aturan yang Belum Terselesaikan
 
-Three remaining annotation ambiguities were examined using the original controller source, specification, and documented research rules.
+Tiga ambiguitas anotasi yang tersisa diperiksa menggunakan source code controller asli, spesifikasi, dan aturan penelitian yang terdokumentasi.
 
-| Case | Rule | Current Label | Proposed Label |
+| Kasus | Aturan | Label saat itu | Label usulan |
 |---|---|---|---|
 | SYN-020 | LV-R01 | UNDETERMINED | COMPLIANT |
 | SYN-024 | LV-R01 | UNDETERMINED | COMPLIANT |
@@ -360,57 +360,57 @@ Three remaining annotation ambiguities were examined using the original controll
 
 ### SYN-020
 
-The show method contains a correctly structured return statement after dd().
+Method show memiliki pernyataan return dengan struktur yang benar setelah dd().
 
-The proposed interpretation treats LV-R01 as a structural response rule, while LV-R02 addresses the prohibited debugging helper.
+Interpretasi yang diusulkan memperlakukan LV-R01 sebagai aturan struktur respons, sedangkan LV-R02 menangani penggunaan helper debugging yang dilarang.
 
 ### SYN-024
 
-The required index method is missing and is replaced by listing.
+Method index yang diperlukan tidak tersedia dan digantikan oleh listing.
 
-The proposed interpretation limits LV-R01 to response structure in existing action methods. Missing required methods remain violations of LV-S04 and LV-S07.
+Interpretasi yang diusulkan membatasi LV-R01 pada struktur respons method action yang tersedia. Pada tahap historis ini, method wajib yang tidak tersedia tetap dicatat sebagai pelanggaran LV-S04 dan LV-S07.
 
 ### EDGE-005
 
-Validator::make constructs a validator, but getData() is used without executing validation.
+Validator::make membuat validator, tetapi getData() digunakan tanpa menjalankan validasi.
 
-The proposed interpretation requires LV-V04 to positively delegate validation failures to the framework rather than merely avoid manual failure handling.
+Interpretasi yang diusulkan mengharuskan LV-V04 secara aktif menyerahkan penanganan kegagalan validasi kepada framework, bukan sekadar menghindari penanganan kegagalan manual.
 
-All three interpretations remain pending approval and have not been applied.
+Pada checkpoint ini, ketiga interpretasi masih menunggu persetujuan dan belum diterapkan.
 
-Twenty additional labels associated with SYN-023 remain UNDETERMINED because of invalid PHP syntax.
+Dua puluh label tambahan terkait SYN-023 tetap UNDETERMINED karena sintaks PHP tidak valid.
 
-No research rule definitions were modified.
+Tidak ada definisi aturan penelitian yang diubah.
 
-## 18. Reference Annotation Reconciliation
+## 18. Rekonsiliasi Anotasi Referensi
 
-Added:
+File yang ditambahkan:
 
 - tools/reconcile_reference_annotations.py
 - tools/test_reference_reconciliation.py
 
-The reconciliation combines the AI-audited annotations with the PHP lint and Laravel Pint reference evidence.
+Rekonsiliasi menggabungkan anotasi hasil audit AI dengan bukti referensi PHP lint dan Laravel Pint.
 
-The original annotations, review packet, private case mapping, protocol, and corpus are preserved.
+Anotasi asli, paket penilaian, pemetaan kasus privat, protokol, dan korpus tetap dipertahankan.
 
-### Reconciliation Summary
+### Ringkasan Rekonsiliasi
 
-- Controllers: 45
-- Rules: 22
-- Annotation pairs: 990
-- Reference evidence records: 90
-- Successfully verified reference pairs: 89
-- Reference exclusions: 1
-- PHP lint label changes: 44
-- Pint label changes: 31
-- Total changed labels: 75
-- Unchanged labels: 915
-- Pending interpretations: 3
-- Applied interpretations: 0
+- Controller: 45
+- Aturan: 22
+- Pasangan anotasi: 990
+- Catatan bukti referensi: 90
+- Pasangan referensi yang berhasil diverifikasi: 89
+- Pengecualian referensi: 1
+- Perubahan label PHP lint: 44
+- Perubahan label Pint: 31
+- Total label yang berubah: 75
+- Label yang tidak berubah: 915
+- Interpretasi yang masih tertunda: 3
+- Interpretasi yang diterapkan: 0
 
-### Reconciled Distribution
+### Distribusi Hasil Rekonsiliasi
 
-| Label | AI Audit | Reconciled |
+| Label | Audit AI | Hasil rekonsiliasi |
 |---|---:|---:|
 | COMPLIANT | 777 | 846 |
 | VIOLATED | 62 | 68 |
@@ -418,28 +418,28 @@ The original annotations, review packet, private case mapping, protocol, and cor
 | UNDETERMINED | 98 | 23 |
 | Total | 990 | 990 |
 
-### Distribution by Origin
+### Distribusi Berdasarkan Asal
 
-| Origin | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
+| Asal | COMPLIANT | VIOLATED | NOT_APPLICABLE | UNDETERMINED |
 |---|---:|---:|---:|---:|
-| Synthetic | 475 | 28 | 25 | 22 |
-| Edge case | 156 | 11 | 8 | 1 |
+| Sintetis | 475 | 28 | 25 | 22 |
+| Kasus tepi | 156 | 11 | 8 | 1 |
 | Qwen | 215 | 29 | 20 | 0 |
 | Total | 846 | 68 | 53 | 23 |
 
-### Annotation Coverage
+### Cakupan Anotasi
 
-- Binary labels: 914
-- Total annotation pairs: 990
-- Applicable annotation pairs: 937
-- Overall binary coverage: 92.32%
-- Applicable binary coverage: 97.55%
+- Label biner: 914
+- Total pasangan anotasi: 990
+- Pasangan anotasi yang berlaku: 937
+- Cakupan biner keseluruhan: 92.32%
+- Cakupan biner pada pasangan yang berlaku: 97.55%
 
-Coverage represents the availability of binary reference labels, not Critic Agent detection accuracy.
+Cakupan menunjukkan ketersediaan label referensi biner, bukan akurasi deteksi Critic Agent.
 
-### Reconciliation Outputs
+### Keluaran Rekonsiliasi
 
-Directory:
+Direktori:
 
 work/laravel-t3-review/reference-verification/reconciled-ai-reference/
 
@@ -451,117 +451,117 @@ work/laravel-t3-review/reference-verification/reconciled-ai-reference/
 | unresolved-labels.json | 8a351421211c9fd02eb7e19598ae31a1be79c68017ed1e651da689b5abfa2730 |
 | reconciliation-manifest.json | 60d29bba6e377e97da861077a113a147bb30b7aa53312136f58e1f39f4fc155d |
 
-All five payload checksums were verified successfully.
+Kelima checksum keluaran berhasil diverifikasi.
 
-The original audit annotations are retained within each reconciled annotation record.
+Anotasi audit asli dipertahankan di dalam setiap catatan anotasi hasil rekonsiliasi.
 
-## 19. Reconciliation Testing
+## 19. Pengujian Rekonsiliasi
 
-| Test | Result |
+| Pengujian | Hasil |
 |---|---|
-| Actual output checksums | PASS |
-| Complete annotation matrix | PASS |
-| Reconciliation reproducibility | PASS |
-| Label change history | PASS |
-| Label distribution | PASS |
-| Pending interpretation protection | PASS |
-| Unresolved label integrity | PASS |
-| Invalid annotation matrix rejection | PASS |
-| Invalid reference metadata rejection | PASS |
-| Invalid reference results rejection | PASS |
-| Reference checksum mismatch rejection | PASS |
-| Methodology and overwrite protection | PASS |
+| Checksum keluaran aktual | PASS |
+| Kelengkapan matriks anotasi | PASS |
+| Reproduksibilitas rekonsiliasi | PASS |
+| Riwayat perubahan label | PASS |
+| Distribusi label | PASS |
+| Perlindungan interpretasi yang tertunda | PASS |
+| Integritas label yang belum ditentukan | PASS |
+| Penolakan matriks anotasi tidak valid | PASS |
+| Penolakan metadata referensi tidak valid | PASS |
+| Penolakan hasil referensi tidak valid | PASS |
+| Penolakan ketidaksesuaian checksum referensi | PASS |
+| Perlindungan metodologi dan penimpaan keluaran | PASS |
 
-- Tests executed: 12
-- Tests passed: 12
-- Test duration: 0.584 seconds
+- Pengujian dijalankan: 12
+- Pengujian lulus: 12
+- Durasi pengujian: 0.584 detik
 
-Negative tests used in-memory copies and mocking without modifying the original research evidence.
+Pengujian negatif menggunakan salinan dalam memori dan mocking tanpa mengubah bukti penelitian asli.
 
-### Accumulated T3 Tooling Tests
+### Akumulasi Pengujian Perangkat T3
 
-| Test Suite | Passed | Total |
+| Rangkaian pengujian | Lulus | Total |
 |---|---:|---:|
-| Human annotation importer | 8 | 8 |
-| AI annotation importer | 10 | 10 |
-| PHP lint verifier | 10 | 10 |
-| Laravel Pint verifier | 12 | 12 |
-| Reference reconciliation | 12 | 12 |
+| Importer anotasi manusia | 8 | 8 |
+| Importer anotasi AI | 10 | 10 |
+| Verifikator PHP lint | 10 | 10 |
+| Verifikator Laravel Pint | 12 | 12 |
+| Rekonsiliasi referensi | 12 | 12 |
 | Total | 52 | 52 |
 
-These results represent separate T3 tooling test executions, including evidence regression tests. They do not represent a full repository regression run.
+Hasil ini berasal dari eksekusi pengujian perangkat T3 secara terpisah, termasuk pengujian regresi bukti. Hasil tersebut bukan pengujian regresi seluruh repository.
 
-Evidence regression tests require the original local research artifacts and pinned checksums.
+Pengujian regresi bukti membutuhkan artefak penelitian lokal asli dan checksum yang telah ditetapkan.
 
-## 20. Methodological Status and Limitations
+## 20. Status Metodologis dan Keterbatasan
 
-Current status: RECONCILED_EXPLORATORY_ONLY
+Status pada checkpoint ini: RECONCILED_EXPLORATORY_ONLY
 
-- Human-reviewed pairs: 0
-- Human review attested: false
-- Independent blind annotation: false
-- Independent accuracy evidence: false
-- Methodology approval: PENDING
-- Rule interpretation approval: PENDING
-- Ground truth finalized: false
-- Corpus frozen: false
-- Held-out corpus: false
-- Critic predictions used for reconciliation: false
+- Pasangan yang ditinjau manusia: 0
+- Pernyataan penilaian manusia: false
+- Anotasi independen tersamar: false
+- Bukti akurasi independen: false
+- Persetujuan metodologi: PENDING
+- Persetujuan interpretasi aturan: PENDING
+- Ground truth difinalisasi: false
+- Korpus dibekukan: false
+- Korpus held-out: false
+- Prediksi Critic digunakan dalam rekonsiliasi: false
 
-Prior exposure to mutation designs and T1 development results prevents an independent blind annotation claim.
+Paparan sebelumnya terhadap rancangan mutasi dan hasil pengembangan T1 menghalangi klaim anotasi independen tersamar.
 
-PHP lint and Pint are reference-tool checks. Agreement with Critic components using the same tools must be reported as tool agreement rather than independent detection accuracy.
+PHP lint dan Pint merupakan pemeriksaan alat referensi. Kesepakatan dengan komponen Critic yang menggunakan alat yang sama harus dilaporkan sebagai kesesuaian hasil alat, bukan akurasi deteksi independen.
 
-The three proposed rule interpretations require documented approval before application.
+Ketiga interpretasi aturan yang diusulkan memerlukan persetujuan terdokumentasi sebelum diterapkan.
 
-The existing protocol requires actual human review for final ground truth. An AI-only alternative requires an explicitly approved methodological revision.
+Protokol yang berlaku membutuhkan penilaian manusia aktual untuk ground truth final. Alternatif AI saja memerlukan revisi metodologi yang disetujui secara eksplisit.
 
-The corpus remains unfrozen and is restricted to exploratory development use.
+Korpus belum dibekukan dan penggunaannya terbatas pada pengembangan eksploratif.
 
-No new Critic Agent predictions or dynamic candidate execution were performed during reference reconciliation.
+Tidak ada prediksi Critic Agent baru maupun eksekusi dinamis kandidat selama rekonsiliasi referensi.
 
-The local research artifacts remain outside Git and require separate backup. Committing the tooling and documenting checksums does not back up the evidence files.
+Artefak penelitian lokal tetap berada di luar Git dan memerlukan backup terpisah. Commit perangkat dan pencatatan checksum tidak mencadangkan file bukti tersebut.
 
-## T3.3 — Approved Rubric Interpretation Reconciliation
+## T3.3 — Rekonsiliasi Interpretasi Rubrik yang Disetujui
 
 ### Status
 
 COMPLETED_EXPLORATORY_ONLY
 
-### Objective
+### Tujuan
 
-Apply three approved rule interpretations from the frozen Laravel v4 human evaluation rubric to the existing reconciled development annotations without modifying historical corpus files, annotations, or reference evidence.
+Menerapkan tiga interpretasi aturan yang telah disetujui dari rubrik penilaian manusia Laravel v4 yang dibekukan terhadap anotasi pengembangan hasil rekonsiliasi yang sudah ada, tanpa mengubah file korpus historis, anotasi, maupun bukti referensi.
 
-### Implementation
+### Implementasi
 
-New tooling:
+Perangkat baru:
 
 - `tools/apply_approved_interpretations.py`
 - `tools/test_approved_interpretations.py`
 
-The implementation validates frozen rubric fingerprints, verifies historical evidence checksums, checks annotation matrix completeness, applies approved interpretations, preserves source annotations, records label changes, and prevents output overwrite.
+Implementasi memvalidasi fingerprint rubrik yang dibekukan, memverifikasi checksum bukti historis, memeriksa kelengkapan matriks anotasi, menerapkan interpretasi yang disetujui, mempertahankan anotasi sumber, mencatat perubahan label, serta mencegah penimpaan keluaran.
 
-### Approved Rubric
+### Rubrik yang Disetujui
 
-- Profile: `laravel-12-v4`
-- Meeting date: 2026-12-07
-- Freeze commit: `ec64f0c`
-- Rubric SHA-256: `df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1`
-- Decision record SHA-256: `cd00fae7625a59ea24f835a8d15a1fe043dd3032c40cea3ba3b16677f9a03613`
+- Profil: `laravel-12-v4`
+- Tanggal rapat: 2026-12-07
+- Commit pembekuan: `ec64f0c`
+- SHA-256 rubrik: `df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1`
+- SHA-256 catatan keputusan: `cd00fae7625a59ea24f835a8d15a1fe043dd3032c40cea3ba3b16677f9a03613`
 
-### Applied Decisions
+### Keputusan yang Diterapkan
 
-| Case ID | Rule ID | Previous label | Updated label | Decision |
+| ID kasus | ID aturan | Label sebelumnya | Label terbaru | Keputusan |
 | --- | --- | --- | --- | --- |
 | SYN-020 | LV-R01 | UNDETERMINED | COMPLIANT | DEC-T2-005 / K-2 |
 | SYN-024 | LV-R01 | UNDETERMINED | COMPLIANT | DEC-T2-006 / K-3 |
 | EDGE-005 | LV-V04 | UNDETERMINED | COMPLIANT | DEC-T2-009 / K-4 / T3.2 |
 
-The ineffective validation defect in EDGE-005 remains attributed to LV-V01. The same defect is not counted again under LV-V04.
+Cacat validasi yang tidak efektif pada EDGE-005 tetap diatribusikan kepada LV-V01. Cacat yang sama tidak dihitung ulang pada LV-V04.
 
-### Annotation Results
+### Hasil Anotasi
 
-| Label | Previous | Updated |
+| Label | Sebelumnya | Terbaru |
 | --- | ---: | ---: |
 | COMPLIANT | 846 | 849 |
 | VIOLATED | 68 | 68 |
@@ -569,71 +569,171 @@ The ineffective validation defect in EDGE-005 remains attributed to LV-V01. The 
 | UNDETERMINED | 23 | 20 |
 | Total | 990 | 990 |
 
-- Controllers: 45
-- Rules: 22
-- Applied interpretations: 3/3
-- Changed labels: 3
-- Unchanged labels: 987
-- Binary labels: 917/990 (92.63%)
-- Applicable binary coverage: 917/937 (97.87%)
-- Remaining undetermined labels: 20
-- All remaining undetermined labels belong to SYN-023, which contains invalid PHP syntax.
+- Controller: 45
+- Aturan: 22
+- Interpretasi yang diterapkan: 3/3
+- Label yang berubah: 3
+- Label yang tidak berubah: 987
+- Label biner: 917/990 (92.63%)
+- Cakupan biner pada pasangan yang berlaku: 917/937 (97.87%)
+- Label yang masih belum dapat ditentukan: 20
+- Seluruh label yang masih belum dapat ditentukan berasal dari SYN-023, yang mengandung sintaks PHP tidak valid.
 
-### Testing Results
+### Hasil Pengujian
 
-| Test module | Passed | Failed |
+| Modul pengujian | Lulus | Gagal |
 | --- | ---: | ---: |
-| AI annotation importer | 10 | 0 |
-| Human annotation importer | 8 | 0 |
-| Approved interpretations | 13 | 0 |
-| PHP lint verifier | 10 | 0 |
-| Laravel Pint verifier | 12 | 0 |
-| Reference reconciliation | 12 | 0 |
+| Importer anotasi AI | 10 | 0 |
+| Importer anotasi manusia | 8 | 0 |
+| Interpretasi yang disetujui | 13 | 0 |
+| Verifikator PHP lint | 10 | 0 |
+| Verifikator Laravel Pint | 12 | 0 |
+| Rekonsiliasi referensi | 12 | 0 |
 | Total | 65 | 0 |
 
-- New test suite: 13/13 PASS, 3.066 seconds.
-- Complete T3 regression suite: 65/65 PASS, 5.423 seconds.
-- Historical evidence integrity: PASS.
-- Output checksum verification: 4/4 PASS.
-- Overwrite protection: PASS.
-- Input preservation: PASS.
-- False human-review attribution rejection: PASS.
+- Rangkaian pengujian baru: 13/13 PASS, 3.066 detik.
+- Rangkaian regresi T3 lengkap: 65/65 PASS, 5.423 detik.
+- Integritas bukti historis: PASS.
+- Verifikasi checksum keluaran: 4/4 PASS.
+- Perlindungan terhadap penimpaan: PASS.
+- Preservasi masukan: PASS.
+- Penolakan atribusi penilaian manusia yang tidak sah: PASS.
 
-### Output Artifacts
+### Artefak Keluaran
 
-Output directory:
+Direktori keluaran:
 
 `work/laravel-t3-review/reference-verification/approved-interpretations-v4/`
 
-| Artifact | SHA-256 |
+| Artefak | SHA-256 |
 | --- | --- |
 | updated-labels.json | `c0557baa051585447793e2181191f9bfdacd31619abcf9f71380193af97aaccd` |
 | applied-decisions.json | `2ffde7799573b36f8ce848cc925cf2df952dcf1c43fb47019a286bc882798c99` |
 | unresolved-labels.json | `7810b559627433aedf0d2fb9cb673ef15608955b93921406531494ff2d69be90` |
 | interpretation-manifest.json | `cbec8e0466cf0effe7ebda86e88b230cbeddf0754c83140e6ecf0283ab00da07` |
 
-All four artifact fingerprints were independently verified against the generated `SHA256SUMS.json` using PowerShell Get-FileHash.
+Keempat fingerprint artefak diverifikasi secara terpisah terhadap `SHA256SUMS.json` yang dihasilkan, menggunakan PowerShell Get-FileHash.
 
-### Methodological Limitations
+### Keterbatasan Metodologis
 
-- The approved interpretation stage only applies three specific rule decisions.
-- The remaining labels have not undergone a comprehensive reassessment against the frozen v4 rubric.
-- Human-reviewed annotation pairs: 0/990.
-- Independent blind annotation: NO.
-- Independent detection accuracy evidence: NO.
-- Critic predictions used for annotation: NO.
-- Final ground truth established: NO.
-- Corpus frozen: NO.
-- Held-out corpus: NO.
-- Full v4 detector implementation: pending.
-- Final evaluation aggregation policy (P-11): pending.
-- Six historical fingerprint-related failures outside the T3 tooling suite remain unresolved.
-- Output artifacts stored outside Git require separate backup.
+- Tahap interpretasi yang disetujui hanya menerapkan tiga keputusan aturan tertentu.
+- Label lainnya belum dinilai ulang secara menyeluruh berdasarkan rubrik v4 yang dibekukan.
+- Pasangan anotasi yang ditinjau manusia: 0/990.
+- Anotasi independen tersamar: TIDAK.
+- Bukti akurasi deteksi independen: TIDAK.
+- Prediksi Critic digunakan untuk anotasi: TIDAK.
+- Ground truth final ditetapkan: TIDAK.
+- Korpus dibekukan: TIDAK.
+- Korpus held-out: TIDAK.
+- Implementasi detektor v4 lengkap: tertunda.
+- Kebijakan agregasi evaluasi akhir (P-11): tertunda.
+- Enam kegagalan historis terkait fingerprint di luar rangkaian pengujian T3 belum terselesaikan.
+- Artefak keluaran di luar Git memerlukan backup terpisah.
 
-Binary label coverage describes annotation availability, not Critic Agent detection accuracy. The results must be treated as formative development evidence.
+Cakupan label biner menunjukkan ketersediaan anotasi, bukan akurasi deteksi Critic Agent. Hasil ini harus diperlakukan sebagai bukti pengembangan formatif.
 
-### Next Stage
+### Tahap Berikutnya
 
-T3.4 — Independent human review.
+T3.4 — Penilaian manusia independen.
 
-Prepare a review process bound to the frozen Laravel v4 rubric, preserve reviewer independence, record prior exposure, collect separate annotations, and reconcile disagreements before finalizing ground truth. Historical AI annotations and approved interpretation outputs must not be disclosed to independent reviewers before their initial annotations are locked.
+Menyiapkan proses penilaian yang terikat pada rubrik Laravel v4 yang dibekukan, menjaga independensi penilai, mencatat paparan sebelumnya, mengumpulkan anotasi secara terpisah, serta merekonsiliasi perbedaan sebelum memfinalisasi ground truth. Anotasi AI historis dan keluaran interpretasi yang disetujui tidak boleh diperlihatkan kepada penilai independen sebelum anotasi awal mereka dikunci.
+## T3.4 — Perangkat Penilaian Manusia Independen
+
+### Status
+
+TOOLING_IMPLEMENTED — HUMAN_REVIEW_PENDING
+
+### Komponen yang Diimplementasikan
+
+- `tools/prepare_independent_review_v4.py`
+- `tools/verify_independent_review_v4.py`
+- `tools/test_independent_review_v4.py`
+- `tools/independent_review_results_v4.py`
+- `tools/test_independent_review_results_v4.py`
+- `tools/reconcile_independent_reviews_v4.py`
+- `tools/test_review_reconciliation_v4.py`
+
+### Kemampuan Perangkat
+
+- Pengikatan pada rubrik Laravel v4 yang dibekukan.
+- Pengacakan identitas kasus penilaian.
+- Matriks anotasi kosong berisi 990 pasangan kasus-aturan.
+- Penguncian penilaian awal secara terpisah untuk dua penilai.
+- Validasi riwayat paparan dan pernyataan penilai.
+- Perhitungan Cohen's Kappa nominal dan persentase kesepakatan.
+- Pengukuran kesepakatan komponen aturan campuran.
+- Pelaporan terpisah untuk aturan yang menggunakan bukti alat bersama.
+- Ekstraksi konsensus sementara.
+- Persiapan formulir penyelesaian perbedaan oleh manusia.
+- Perlindungan integritas sumber dan pencegahan penimpaan.
+
+### Verifikasi Paket
+
+- Controller: 45.
+- Aturan: 22.
+- Pasangan per penilai: 990.
+- Penilai yang dibutuhkan: 2.
+- Keputusan awal yang diperlukan: 1,980.
+- Integritas paket dan ZIP: PASS.
+- Integritas controller: 45/45 PASS.
+- Integritas spesifikasi: 45/45 PASS.
+- Integritas bukti alat: 90/90 PASS.
+- Matriks anotasi kosong: 990/990 PASS.
+- Jumlah file dalam paket yang akan dibagikan: 140.
+
+### Keterbatasan Penyamaran Sumber
+
+Pemindaian kebocoran informasi otomatis menemukan satu potensi pengenal sumber pada REV-029, ProductController.php, baris 33.
+
+String `EDGE-001` terdapat sebagai nilai literal SKU dalam controller asli. Nilai tersebut dapat mengungkap asal kasus, tetapi tidak secara eksplisit menyatakan anotasi yang diharapkan.
+
+Byte asli controller dipertahankan. Otorisasi distribusi masih menunggu audit manual dan konfirmasi kelayakan penilai.
+
+### Pengujian
+
+- Pengujian perangkat T3 sebelumnya: 65/65 PASS.
+- Pengujian paket independen: 9/9 PASS.
+- Pengujian hasil penilaian: 10/10 PASS.
+- Rangkaian regresi sebelum integrasi rekonsiliasi yang telah dikonfirmasi: 84/84 PASS.
+
+Hasil pengujian integrasi rekonsiliasi dicatat setelah eksekusi aktual berikut. Fixture pengujian sintetis bukan anotasi manusia.
+- Pengujian integrasi rekonsiliasi: 8/8 PASS.
+- Durasi pengujian rekonsiliasi: 0.446 detik.
+- Rangkaian regresi T3 lengkap: 92/92 PASS.
+- Durasi eksekusi regresi lengkap: 11.130 detik.
+- Pengujian gagal: 0.
+- Integrasi penguncian penilaian awal: PASS.
+- Integrasi perhitungan kesepakatan: PASS.
+- Integrasi persiapan rekonsiliasi: PASS.
+- Perlindungan terhadap perubahan tidak sah dan penimpaan: PASS.
+
+Pengujian integrasi menggunakan empat pasangan anotasi sintetis
+dengan konteks otorisasi yang disimulasikan melalui mocking.
+
+Cohen's Kappa pada fixture: 0.5.
+Kesepakatan label pada fixture: 75%.
+Kesepakatan penuh label dan komponen aturan pada fixture: 50%.
+
+Nilai-nilai tersebut merupakan hasil verifikasi perangkat lunak,
+bukan hasil penelitian penilaian manusia yang sebenarnya.
+
+### Prasyarat yang Masih Tersisa
+
+- Audit manual potensi kebocoran informasi sumber.
+- Konfirmasi identitas, kelayakan, dan ketersediaan penilai.
+- Otorisasi distribusi yang terikat pada paket yang tepat.
+- Anotasi independen oleh kedua penilai.
+- Penguncian penilaian awal dan perhitungan kesepakatan berdasarkan label aktual yang dikembalikan.
+- Penyelesaian perbedaan oleh manusia dan validasi keputusan akhir.
+- Persetujuan ground truth dan pembekuan korpus.
+
+### Status Metodologis
+
+- Pasangan yang ditinjau manusia: 0/990.
+- Distribusi diotorisasi: TIDAK.
+- Cohen's Kappa aktual: BELUM TERSEDIA.
+- Ground truth final: TIDAK.
+- Korpus dibekukan: TIDAK.
+- Korpus held-out: TIDAK.
+
+Perangkat yang diimplementasikan merupakan infrastruktur persiapan. Implementasi ini tidak membuktikan akurasi deteksi independen maupun penyelesaian penilaian manusia.
