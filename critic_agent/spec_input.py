@@ -12,18 +12,19 @@ from json.decoder import scanstring
 import re
 
 from .typed_resources import validate_resource_spec
-from .typed_spec import ENUM_VALUE, MARKERS, OPERATIONS, TYPES, SpecError, field_bounds
+from .typed_spec import (ENUM_VALUE, FORMATS, MARKERS, MAX_LENGTH, OPERATIONS, TEXTUAL, TYPES, SpecError,
+                         field_bounds, field_format, value_problem)
 
 SCHEMA_NAME = 'spesifikasi.schema.json'
-TABLE_KEYS = ('$schema', 'table', 'model_name', 'controller_name', 'fields')
-FIELD_KEYS = ('name', 'type', 'nullable', 'unique', 'values', 'rules')
+TABLE_KEYS = ('$schema', 'table', 'model_name', 'controller_name', 'primary_key', 'fields')
+FIELD_KEYS = ('name', 'type', 'nullable', 'unique', 'format', 'default', 'values', 'rules')
 RULE_KEYS = ('min', 'max')
 TYPE_CHOICES = ', '.join(f'"{kind}"' for kind in TYPES)
 RESERVED_FIELDS = ('id', 'created_at', 'updated_at')
 # Keys from the discussion proposal that the current harness cannot test yet.
-PLANNED = {'primary_key', 'timestamps', 'soft_deletes', 'indexes', 'relations', 'controller',
-           'label', 'length', 'precision', 'scale', 'unsigned', 'default',
-           'index', 'comment', 'fillable', 'hidden', 'cast', 'format', 'references', 'on_delete',
+PLANNED = {'timestamps', 'soft_deletes', 'indexes', 'relations', 'controller',
+           'label', 'length', 'precision', 'scale', 'unsigned',
+           'index', 'comment', 'fillable', 'hidden', 'cast', 'references', 'on_delete',
            'on_update'}
 NAME = re.compile(r'[a-z][a-z0-9_]{0,63}')
 CLASS = re.compile(r'[A-Z][A-Za-z0-9]{0,63}')
@@ -262,6 +263,10 @@ def to_contract(data, lines=None, text=None):
         else:
             controller = value
 
+    primary = data.get('primary_key')
+    if primary is not None and not (isinstance(primary, str) and NAME.fullmatch(primary)):
+        problem(('primary_key',), 'harus nama salah satu kolom, contoh "nim", atau null (id otomatis).')
+        primary = None
     raw_fields = data.get('fields')
     if not isinstance(raw_fields, list) or not raw_fields:
         problem(('fields',), 'harus berisi minimal satu kolom { ... }.')
@@ -304,6 +309,33 @@ def to_contract(data, lines=None, text=None):
                 problem(base+(key,), 'harus true atau false (tanpa tanda kutip).')
         if kind == 'boolean' and unique is True:
             problem(base+('unique',), 'boolean hanya punya dua nilai, jadi tidak bisa unique. Isi false.')
+        if kind == 'password':
+            for key, value in (('unique', unique), ('nullable', nullable)):
+                if value is True:
+                    problem(base+(key,), 'tidak dipakai untuk password. Isi false.')
+        preset = raw.get('format')
+        if preset is not None and preset not in FORMATS:
+            problem(base+('format',), 'pilih salah satu: '+', '.join(f'"{f}"' for f in FORMATS)+', atau null.')
+            preset = None
+        elif preset is not None and kind and kind not in ('string', 'text'):
+            problem(base+('format',), 'hanya untuk type "string" atau "text". Isi null.')
+            preset = None
+        default = raw.get('default')
+        if default is not None and kind == 'password':
+            problem(base+('default',), 'password tidak boleh punya default. Isi null.')
+            default = None
+        elif default is not None and unique is True:
+            problem(base+('default',), 'kolom unique tidak boleh punya default (nilainya akan kembar). Isi null.')
+            default = None
+        is_key = name is not None and name == primary
+        if is_key:
+            if kind and kind not in ('string', 'integer'):
+                problem(base+('type',), 'primary key harus "string" atau "integer".')
+            if nullable is True or default is not None:
+                problem(base+('nullable',), 'primary key wajib diisi: nullable false dan default null.')
+            if preset == 'url':
+                problem(base+('format',), 'primary key tidak boleh berformat url.')
+            unique = True  # a primary key is always unique
         values = raw.get('values')
         if kind == 'enum':
             if not isinstance(values, list) or not values:
@@ -342,8 +374,10 @@ def to_contract(data, lines=None, text=None):
                     bounds[label] = ('%.2f' % value).rstrip('0').rstrip('.')
             elif type(value) is not int:
                 problem(where, 'harus angka bulat atau null.')
-            elif kind == 'string' and not 0 <= value <= 256:
-                problem(where, 'untuk string, panjang harus 0–256.')
+            elif kind in TEXTUAL and not 0 <= value <= MAX_LENGTH[kind]:
+                problem(where, f'untuk {kind}, panjang harus 0–{MAX_LENGTH[kind]}.')
+            elif preset == 'url':
+                problem(where, 'format url tidak memakai min/max. Isi null.')
             elif kind == 'integer' and abs(value) > 1_000_000:
                 problem(where, 'untuk integer, nilai harus -1000000 s.d. 1000000.')
             else:
@@ -351,21 +385,33 @@ def to_contract(data, lines=None, text=None):
         if len(bounds) == 2 and (bounds['min'] > bounds['max'] if kind == 'date'
                                  else float(bounds['min']) > float(bounds['max'])):
             problem(base+('rules',), f'min ({bounds["min"]}) lebih besar dari max ({bounds["max"]}).')
-        if kind == 'string' and bounds.get('max') == 0:
+        if kind in TEXTUAL and bounds.get('max') == 0:
             problem(base+('rules', 'max'), 'max 0 berarti teks harus kosong, padahal kolom wajib diisi.')
         if name and kind:
             labels = {'min': 'after_or_equal', 'max': 'before_or_equal'} if kind == 'date' else {}
-            field_rules = ['nullable' if nullable is True else 'required']
+            # A default only applies when the field may be left out, so it makes the field nullable.
+            field_rules = ['nullable' if nullable is True or default is not None else 'required']
             field_rules += [MARKERS[kind]] if kind in MARKERS else [f'in:{",".join(values or [])}']
+            field_rules += [FORMATS[preset]] if preset else []
             field_rules += [f'{labels.get(k, k)}:{bounds[k]}' for k in RULE_KEYS if k in bounds]
             if unique is True and table:
                 field_rules.append(f'unique:{table},{name}')
-            fields.append((base, {'name': name, 'type': kind, 'rules': field_rules}))
+            field = {'name': name, 'type': kind, 'rules': field_rules}
+            if default is not None:
+                reason = value_problem(field, default)
+                if reason:
+                    problem(base+('default',), reason)
+                field['default'] = default
+            fields.append((base, field))
+    if primary is not None and primary not in names:
+        problem(('primary_key',), f'"{primary}" bukan nama kolom di fields.')
     if problems:
         raise SpecProblems(problems, text, lines)
     spec = {'spec_id': table, 'spec_version': '1.0', 'resource': table, 'model': model,
             'controller': controller, 'fields': [field for _, field in fields],
             'operations': copy.deepcopy(OPERATIONS)}
+    if primary is not None:
+        spec['primary_key'] = primary
     try:
         validate_resource_spec(spec)
     except SpecError as exc:
@@ -409,17 +455,27 @@ def format_problems(error, context=1):
 
 
 def summary(spec):
+    key = spec.get('primary_key')
     lines = [f"Tabel {spec['resource']} → model {spec['model']} → controller {spec['controller']}",
+             f"Primary key: {key} (diisi user, bukan auto increment)" if key else 'Primary key: id (auto increment)',
              f"Kolom ({len(spec['fields'])}):"]
     for field in spec['fields']:
         bounds = field_bounds(field)
         details = [field['type'], 'boleh kosong' if 'nullable' in field['rules'] else 'wajib']
+        if field['name'] == key:
+            details.append('primary key')
         if 'in' in bounds:
             details.append('pilihan: '+', '.join(bounds.pop('in')))
-        unit = ' huruf' if field['type'] == 'string' else ''
+        if field_format(field):
+            details.append('format '+field_format(field))
+        unit = ' karakter' if field['type'] in TEXTUAL else ''
         details += [f'{label} {value}{unit}' for label, value in bounds.items()]
         if any(rule.startswith('unique:') for rule in field['rules']):
             details.append('unik')
+        if 'default' in field:
+            details.append(f"default {json.dumps(field['default'])}")
+        if field['type'] == 'password':
+            details.append('disimpan ter-hash, tidak ditampilkan')
         lines.append(f"  - {field['name']}: "+', '.join(details))
     lines.append('Operasi: index, store, show, update, destroy (otomatis).')
     return '\n'.join(lines)
@@ -433,9 +489,10 @@ _HEADER = '''\
 //  Program memeriksa otomatis setiap kali file disimpan.
 //
 //  * Teks setelah // adalah panduan dan contoh; diabaikan program.
-//  * id, created_at, updated_at dibuat otomatis — jangan ditulis.
+//  * id (auto increment), created_at, updated_at dibuat otomatis — jangan ditulis.
+//    Pakai "primary_key" bila kunci data diisi user sendiri, misalnya NIM.
 //  * Kolom wajib dikirim saat menambah (POST) dan mengubah (PUT),
-//    kecuali kolom dengan "nullable": true (boleh null/kosong).
+//    kecuali kolom dengan "nullable": true atau yang punya "default".
 // =====================================================================
 {
   "$schema": "./%s",   // untuk autocomplete di VS Code; biarkan saja
@@ -443,6 +500,9 @@ _HEADER = '''\
   "table": "",               // WAJIB. Nama tabel, jamak, huruf kecil & _. Contoh: "books", "inventory_items"
   "model_name": null,        // opsional; null = otomatis (books -> Book). Contoh: "Person"
   "controller_name": null,   // opsional; null = otomatis (Book -> BookController)
+  "primary_key": null,       // opsional; null = id auto increment. Isi nama kolom, contoh "nim",
+                             // bila kunci diisi user (huruf/angka, bukan auto increment).
+                             // Kolomnya harus string/integer, otomatis wajib & unique.
 
   "fields": ['''
 
@@ -450,22 +510,31 @@ _FIELD = '''    // ----- Kolom %d dari %d -----
     {
       "name": "",        // WAJIB. Huruf kecil & _. Contoh: "title", "page_count"
       "type": "",        // WAJIB. Pilih salah satu:
-                         //   "string"  = teks (judul, nama, kode)
+                         //   "string"  = teks pendek (judul, nama, kode), maks. 256
+                         //   "text"    = teks panjang (deskripsi, alamat), maks. 65535
                          //   "integer" = bilangan bulat (stok, tahun)
                          //   "decimal" = angka desimal, maks. 2 digit koma (harga, nilai)
                          //   "boolean" = true/false (aktif, lunas)
                          //   "date"    = tanggal "YYYY-MM-DD" (tanggal lahir)
                          //   "email"   = alamat email
                          //   "enum"    = salah satu pilihan di "values"
+                         //   "password"= kata sandi; disimpan ter-hash & tidak ditampilkan
       "nullable": false, // true = boleh dikosongkan (null)
-      "unique": false,   // true = tidak boleh ada dua data dengan nilai sama (tidak untuk boolean)
+      "unique": false,   // true = tidak boleh ada dua data dengan nilai sama (tidak untuk boolean/password)
+      "format": null,    // khusus string/text: "digits" (angka saja, mis. NIM 2023001),
+                         //   "alpha" (huruf), "alpha_num" (huruf+angka), "alpha_dash" (+ _ -),
+                         //   "uppercase", "lowercase", "url"
+      "default": null,   // nilai bila kolom tidak dikirim saat POST, contoh "aktif" / 0 / true
+                         //   (kolom ber-default otomatis boleh kosong; tidak untuk unique/password)
       "values": null,    // khusus enum: daftar pilihan, contoh ["aktif", "cuti", "lulus"]
       "rules": { "min": null, "max": null }   // batas; null = tanpa batas
                          // string : panjang teks 0–256,   contoh { "min": 3, "max": 150 }
+                         // text   : panjang teks 0–65535, contoh { "min": 10, "max": 2000 }
+                         // password: panjang 0–256,       contoh { "min": 8, "max": 64 }
                          // integer: nilai angka,          contoh { "min": 0, "max": 5000 }
                          // decimal: nilai angka,          contoh { "min": 0, "max": 99999.99 }
                          // date   : rentang tanggal,      contoh { "min": "2000-01-01", "max": "2030-12-31" }
-                         // boolean, email, enum: tanpa min/max (biarkan null)
+                         // boolean, email, enum, format url: tanpa min/max (biarkan null)
     }'''
 
 
@@ -509,6 +578,9 @@ SCHEMA = {
                        'description': 'Opsional. Isi hanya jika nama model otomatis salah, contoh "Person".'},
         'controller_name': {'type': ['string', 'null'], 'pattern': '^[A-Z][A-Za-z0-9]*Controller$',
                             'description': 'Opsional. Harus berakhiran Controller.'},
+        'primary_key': {'type': ['string', 'null'], 'pattern': NAME.pattern+'$',
+                        'description': 'Opsional. null = id auto increment; isi nama kolom (mis. "nim") '
+                                       'bila kunci diisi user. Kolom itu harus string/integer.'},
         'fields': {
             'type': 'array', 'minItems': 1,
             'description': 'Daftar kolom. id, created_at, updated_at dibuat otomatis.',
@@ -518,17 +590,24 @@ SCHEMA = {
                     'name': dict(_schema_name(), description='Nama kolom: huruf kecil & _.',
                                  **{'not': {'enum': list(RESERVED_FIELDS)}}),
                     'type': {'enum': list(TYPES), 'description': 'Tipe data kolom.',
-                             'enumDescriptions': ['Teks (judul, nama, kode). Batas = panjang 0–256.',
+                             'enumDescriptions': ['Teks pendek (judul, nama, kode). Batas = panjang 0–256.',
+                                                  'Teks panjang (deskripsi). Batas = panjang 0–65535.',
                                                   'Bilangan bulat (stok, tahun). Batas = nilai.',
                                                   'Angka desimal, maks. 2 digit koma (harga). Batas = nilai.',
                                                   'true/false. Tanpa batas, tidak bisa unique.',
                                                   'Tanggal YYYY-MM-DD. Batas = tanggal.',
                                                   'Alamat email. Tanpa batas.',
-                                                  'Salah satu pilihan di values. Tanpa batas.']},
+                                                  'Salah satu pilihan di values. Tanpa batas.',
+                                                  'Kata sandi: disimpan ter-hash, tidak tampil di respons. Batas = panjang.']},
                     'nullable': {'type': 'boolean', 'default': False,
                                  'description': 'true = boleh dikosongkan (null).'},
                     'unique': {'type': 'boolean', 'default': False,
                                'description': 'true = tidak boleh ada dua data dengan nilai sama.'},
+                    'format': {'enum': list(FORMATS)+[None],
+                               'description': 'Khusus string/text: digits, alpha, alpha_num, alpha_dash, '
+                                              'uppercase, lowercase, url.'},
+                    'default': {'type': ['string', 'number', 'boolean', 'null'],
+                                'description': 'Nilai bila kolom tidak dikirim saat POST. Kolom jadi boleh kosong.'},
                     'values': {'type': ['array', 'null'], 'minItems': 1, 'uniqueItems': True,
                                'items': {'type': 'string', 'pattern': '^'+ENUM_VALUE+'$'},
                                'description': 'Khusus enum: daftar pilihan, contoh ["aktif", "cuti"].'},

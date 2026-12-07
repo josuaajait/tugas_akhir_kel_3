@@ -242,6 +242,17 @@ def prepare_base(folder, *, timeout, write=_write):
     return image
 
 
+def prepare_mysql(folder, base, *, timeout, write=_write):
+    # Rebuilt on top of whichever base this session uses; Docker's layer cache makes repeats fast.
+    image = 'critic-interactive-mysql-'+uuid4().hex+':dev'
+    write('Menyiapkan lapisan database MySQL (server MariaDB). Build pertama memerlukan jaringan.')
+    result = _docker(['docker', 'build', '--tag', image, '--build-arg', 'BASE_IMAGE='+base,
+                      str(ROOT/'harness'/'mysql')], folder, 'mysql-build', timeout)
+    if result.returncode:
+        raise SandboxError('Build image MySQL gagal. Baca mysql-build.stderr.log pada folder sesi.')
+    return image
+
+
 def prepare_pint(folder, *, timeout, write=_write):
     inspection = _docker(['docker', 'image', 'inspect', '--format', '{{.Id}}', PINT_IMAGE],
                          folder, 'pint-inspect', timeout)
@@ -299,7 +310,7 @@ def ensure_prerequisites(model, *, read, write):
 def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0.2, seed=42,
                       timeout=300, test_timeout=120, build_timeout=600, max_revisions=3,
                       read=None, write=_write, profile=LARAVEL_PROFILE, spec_file=None, open_file=None,
-                      wait=None, precheck=False):
+                      wait=None, precheck=False, database='sqlite'):
     # Validate CLI options before asking questions or creating any files.
     client = OllamaClient(model=model, temperature=temperature, seed=seed, timeout=timeout)
     if any(not math.isfinite(value) or value <= 0 for value in (test_timeout, build_timeout)):
@@ -308,6 +319,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         raise ValueError('Maksimal revisi harus 0–3.')
     if profile not in PROFILES:
         raise ValueError('Profil loop tidak dikenal.')
+    if database not in ('sqlite', 'mysql'):
+        raise ValueError('Database harus sqlite atau mysql.')
     read = read or _read
     session = None
     result = {'status': 'CANCELLED', 'stage': 'input'}
@@ -332,7 +345,7 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
                   'configuration': {'model': model, 'options': client.options,
                                     'model_timeout_seconds': timeout, 'test_timeout_seconds': test_timeout,
                                     'build_timeout_seconds': build_timeout, 'max_revisions': max_revisions,
-                                    'profile': profile},
+                                    'profile': profile, 'database': database},
                   'created_at': datetime.now(timezone.utc).isoformat()}
         _save(session/'session.json', result)
         write(f'Spesifikasi dan riwayat sesi disimpan di {session}')
@@ -349,6 +362,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         _save(session/'session.json', result)
         progress('Menyiapkan image dasar Laravel...')
         base = prepare_base(session, timeout=build_timeout, write=write)
+        if database == 'mysql':
+            base = prepare_mysql(session, base, timeout=build_timeout, write=write)
         image = 'critic-interactive-'+uuid4().hex+':dev'
         result.update(stage='build_resource', image=image, base_image=base)
         _save(session/'session.json', result)

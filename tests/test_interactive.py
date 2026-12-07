@@ -157,9 +157,9 @@ class SpecInputTests(unittest.TestCase):
 
     def test_planned_keys_are_rejected_not_silently_ignored(self):
         message = self.error({'table': 'books', 'soft_deletes': True,
-                              'fields': [{'name': 'title', 'type': 'string', 'default': 'x'}]})
+                              'fields': [{'name': 'title', 'type': 'string', 'hidden': True}]})
         self.assertIn('soft_deletes: belum didukung', message)
-        self.assertIn('fields[1].default: belum didukung', message)
+        self.assertIn('fields[1].hidden: belum didukung', message)
         self.assertIn('key tidak dikenal', self.error({'table': 'books', 'feilds': []}))
 
     def test_all_types_convert_to_laravel_rules(self):
@@ -177,6 +177,37 @@ class SpecInputTests(unittest.TestCase):
             ['required', 'date_format:Y-m-d', 'after_or_equal:2000-01-01', 'before_or_equal:2015-12-31'],
             ['required', 'email', 'unique:students,mail'],
             ['required', 'in:aktif,cuti,lulus']])
+
+    def test_primary_key_format_default_password_and_text(self):
+        from critic_agent.prompts import build_prompt
+        from critic_agent.spec_input import summary
+        spec = self.contract({'table': 'mahasiswa', 'primary_key': 'nim', 'fields': [
+            {'name': 'nim', 'type': 'string', 'format': 'alpha_num', 'rules': {'min': 5, 'max': 12}},
+            {'name': 'bio', 'type': 'text', 'rules': {'max': 2000}},
+            {'name': 'sandi', 'type': 'password', 'rules': {'min': 8}},
+            {'name': 'status', 'type': 'enum', 'values': ['aktif', 'cuti'], 'default': 'aktif'}]})
+        self.assertEqual(spec['primary_key'], 'nim')
+        self.assertEqual([f['rules'] for f in spec['fields']], [
+            ['required', 'string', 'alpha_num:ascii', 'min:5', 'max:12', 'unique:mahasiswa,nim'],
+            ['required', 'string', 'max:2000'],
+            ['required', 'string', 'min:8'],
+            ['nullable', 'in:aktif,cuti']])
+        self.assertEqual(spec['fields'][3]['default'], 'aktif')
+        self.assertIn('Primary key: nim', summary(spec))
+        prompt = build_prompt(spec)
+        for text in ('primary key is the field "nim"', 'Hash::make', 'may be omitted on POST'):
+            self.assertIn(text, prompt)
+        message = self.error({'table': 'mahasiswa', 'primary_key': 'kode', 'fields': [
+            {'name': 'nim', 'type': 'decimal', 'format': 'digits', 'default': 1.234},
+            {'name': 'sandi', 'type': 'password', 'unique': True, 'default': 'x'},
+            {'name': 'kode_x', 'type': 'string', 'format': 'digits', 'default': '12a'},
+            {'name': 'web', 'type': 'string', 'format': 'url', 'rules': {'max': 50}}]})
+        for expected in ('fields[1].format: hanya untuk', 'fields[1].default: harus angka', 'fields[2].unique: tidak dipakai',
+                         'fields[2].default: password', 'fields[3].default: tidak sesuai format "digits"',
+                         'fields[4].rules.max: format url', 'primary_key: "kode" bukan nama kolom'):
+            self.assertIn(expected, message)
+        self.assertIn('primary key harus', self.error({'table': 'mahasiswa', 'primary_key': 'aktif', 'fields': [
+            {'name': 'aktif', 'type': 'boolean'}]}))
 
     def test_new_type_mistakes_are_reported(self):
         message = self.error({'table': 'students', 'fields': [
@@ -237,7 +268,7 @@ class SpecInputTests(unittest.TestCase):
         result = subprocess.run([sys.executable, '-m', 'critic_agent', 'spec', '--contoh'],
                                 capture_output=True, text=True, encoding='utf-8')
         self.assertEqual(load_user_text(result.stdout)['model'], 'Book')
-        self.assertEqual(SCHEMA['properties']['fields']['items']['properties']['type']['enum'], ['string', 'integer', 'decimal', 'boolean', 'date', 'email', 'enum'])
+        self.assertEqual(SCHEMA['properties']['fields']['items']['properties']['type']['enum'], ['string', 'text', 'integer', 'decimal', 'boolean', 'date', 'email', 'enum', 'password'])
 
 
 class InteractiveTests(unittest.TestCase):
@@ -641,6 +672,34 @@ class BasePreparationTests(unittest.TestCase):
                 self.assertEqual((Path(tmp)/'base-build.stdout.log').read_bytes(), b'partial')
                 record = json.loads((Path(tmp)/'base-build.json').read_text())
                 self.assertTrue('error' in record or record['exit_code'] == 1)
+
+    def test_mysql_layer_builds_on_session_base_with_owned_tag(self):
+        from critic_agent.interactive import prepare_mysql
+        from critic_agent.sandbox import SandboxError
+        for status in (0, 1):
+            with self.subTest(status=status), temporary_directory() as tmp:
+                commands = []
+
+                def execute(command, **kwargs):
+                    commands.append(command)
+                    return subprocess.CompletedProcess(command, status, b'output', b'detail')
+
+                with patch('critic_agent.interactive.bounded_run', side_effect=execute):
+                    if status:
+                        with self.assertRaises(SandboxError):
+                            prepare_mysql(Path(tmp), 'base:dev', timeout=600, write=lambda text: None)
+                        continue
+                    image = prepare_mysql(Path(tmp), 'base:dev', timeout=600, write=lambda text: None)
+                self.assertTrue(image.startswith('critic-interactive-mysql-'))
+                self.assertEqual(commands[0][:6], ['docker', 'build', '--tag', image, '--build-arg', 'BASE_IMAGE=base:dev'])
+                self.assertEqual(Path(commands[0][-1]).name, 'mysql')
+
+    def test_mysql_dockerfile_keeps_base_entrypoint_and_marks_database(self):
+        # build_resource rejects bases whose entrypoint differs; the MySQL layer must inherit it.
+        dockerfile = (Path(__file__).resolve().parents[1]/'harness'/'mysql'/'Dockerfile').read_text(encoding='utf-8')
+        self.assertNotIn('ENTRYPOINT', dockerfile)
+        self.assertIn('LABEL org.critic.database="mysql"', dockerfile)
+        self.assertIn('USER 10001:10001', dockerfile.splitlines()[-1])
 
 
 if __name__ == '__main__':

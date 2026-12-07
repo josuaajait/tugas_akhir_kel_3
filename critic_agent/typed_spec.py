@@ -2,7 +2,8 @@
 
 spec.py stays byte-identical because it is part of the final package hash. Specs that spec.py
 accepts are validated by spec.py alone (same result, same messages); only specs that use the
-extended types or nullable fields are checked here.
+extended features are checked here: types decimal/boolean/date/email/enum/text/password,
+nullable fields, a string format, a field "default" and a spec-level "primary_key".
 """
 from datetime import date
 import json
@@ -12,14 +13,24 @@ import re
 from . import spec as legacy
 from .spec import OPERATIONS, SpecError
 
-TYPES = ('string', 'integer', 'decimal', 'boolean', 'date', 'email', 'enum')
+TYPES = ('string', 'text', 'integer', 'decimal', 'boolean', 'date', 'email', 'enum', 'password')
 # Laravel rule that states each type; enum is stated by its in:... rule instead.
-MARKERS = {'string': 'string', 'integer': 'integer', 'decimal': 'numeric', 'boolean': 'boolean',
-           'date': 'date_format:Y-m-d', 'email': 'email'}
+MARKERS = {'string': 'string', 'text': 'string', 'password': 'string', 'integer': 'integer',
+           'decimal': 'numeric', 'boolean': 'boolean', 'date': 'date_format:Y-m-d', 'email': 'email'}
+TEXTUAL = ('string', 'text', 'password')
+MAX_LENGTH = {'string': 256, 'text': 65535, 'password': 256}
+# Format presets for string/text and the Laravel rule each one becomes.
+FORMATS = {'digits': 'regex:/^[0-9]+$/', 'alpha': 'alpha:ascii', 'alpha_num': 'alpha_num:ascii',
+           'alpha_dash': 'alpha_dash:ascii', 'uppercase': 'regex:/^[^a-z]+$/', 'lowercase': 'regex:/^[^A-Z]+$/',
+           'url': 'url'}  # Laravel's own uppercase/lowercase rules throw a 500 on array input
+FORMAT_PATTERNS = {'digits': r'[0-9]+', 'alpha': r'[A-Za-z]+', 'alpha_num': r'[A-Za-z0-9]+',
+                   'alpha_dash': r'[A-Za-z0-9_-]+', 'uppercase': r'[^a-z]+', 'lowercase': r'[^A-Z]+',
+                   'url': r'https?://[^\s/$.?#][^\s]*'}
 ENUM_VALUE = r'[A-Za-z0-9_-]{1,64}'
-_BOUNDS = {'string': (r'(min|max):(-?\d+)', int), 'integer': (r'(min|max):(-?\d+)', int),
-           'decimal': (r'(min|max):(-?\d+(?:\.\d{1,2})?)', float),
-           'date': (r'(after_or_equal|before_or_equal):(\d{4}-\d{2}-\d{2})', str)}
+EMAIL = r'[^@\s]+@[^@\s]+\.[^@\s]+'
+_BOUNDS = {kind: (r'(min|max):(-?\d+)', int) for kind in TEXTUAL+('integer',)}
+_BOUNDS.update({'decimal': (r'(min|max):(-?\d+(?:\.\d{1,2})?)', float),
+                'date': (r'(after_or_equal|before_or_equal):(\d{4}-\d{2}-\d{2})', str)})
 
 
 def _rule_value(kind, rule):
@@ -38,16 +49,56 @@ def field_bounds(field):
     return dict(item for item in (_rule_value(field['type'], rule) for rule in field['rules']) if item)
 
 
+def field_format(field):
+    """Format preset name of a validated field, or None."""
+    return next((name for name, rule in FORMATS.items() if rule in field['rules']), None)
+
+
+def value_problem(field, value):
+    """Why value is not a valid stored value for the field (used for defaults), or None."""
+    kind, bounds, preset = field['type'], field_bounds(field), field_format(field)
+    if kind in TEXTUAL:
+        if not isinstance(value, str) or not value:
+            return 'harus teks yang tidak kosong.'
+        if not bounds.get('min', 0) <= len(value) <= bounds.get('max', MAX_LENGTH[kind]):
+            return 'panjangnya di luar batas min/max.'
+        if preset and not re.fullmatch(FORMAT_PATTERNS[preset], value):
+            return f'tidak sesuai format "{preset}".'
+        return None
+    if kind == 'boolean':
+        return None if type(value) is bool else 'harus true atau false.'
+    if kind == 'email':
+        return None if isinstance(value, str) and re.fullmatch(EMAIL, value) else 'harus alamat email.'
+    if kind == 'enum':
+        return None if value in bounds['in'] else 'harus salah satu dari values.'
+    if kind == 'date':
+        try:
+            date.fromisoformat(value)
+        except (TypeError, ValueError):
+            return 'harus tanggal "YYYY-MM-DD".'
+    elif kind == 'integer' and type(value) is not int:
+        return 'harus angka bulat.'
+    elif kind == 'decimal' and (type(value) not in (int, float) or round(value, 2) != value):
+        return 'harus angka dengan maksimal 2 angka di belakang koma.'
+    if ('min' in bounds and value < bounds['min']) or ('max' in bounds and value > bounds['max']):
+        return 'di luar batas min/max.'
+    return None
+
+
 def _require(condition, message):
     if not condition:
         raise SpecError(message)
 
 
-def _extended(data):
-    fields = data.get('fields') if isinstance(data, dict) else None
-    return isinstance(fields, list) and any(
-        isinstance(f, dict) and (f.get('type') not in ('string', 'integer')
-                                 or 'nullable' in (f.get('rules') if isinstance(f.get('rules'), list) else []))
+def extended(data):
+    if not isinstance(data, dict):
+        return False
+    fields = data.get('fields')
+    markers = {'nullable', *FORMATS.values()}
+    return 'primary_key' in data or isinstance(fields, list) and any(
+        isinstance(f, dict) and (f.get('type') not in ('string', 'integer') or 'default' in f
+                                 or isinstance(f.get('rules'), list)
+                                 and any(isinstance(r, str) and r in markers for r in f['rules']))
         for f in fields)
 
 
@@ -55,14 +106,16 @@ def validate_spec(data):
     try:
         return legacy.validate_spec(data)
     except SpecError:
-        if not _extended(data):
+        if not extended(data):
             raise
+    _require(isinstance(data.get('fields'), list), 'fields: diperlukan minimal 1 field.')
     for field in data['fields']:
-        _require(isinstance(field, dict) and set(field) == {'name', 'type', 'rules'},
-                 'Setiap field hanya memiliki name, type, rules.')
-    # Everything except the field rules is checked by spec.py on a string-only copy.
-    legacy.validate_spec(dict(data, fields=[{'name': f['name'], 'type': 'string', 'rules': ['required', 'string']}
-                                            for f in data['fields']]))
+        _require(isinstance(field, dict) and {'name', 'type', 'rules'} <= set(field) <= {'name', 'type', 'rules', 'default'},
+                 'Setiap field hanya memiliki name, type, rules dan opsional default.')
+    # Everything except the extended parts is checked by spec.py on a string-only copy.
+    legacy.validate_spec({**{k: v for k, v in data.items() if k != 'primary_key'},
+                          'fields': [{'name': f['name'], 'type': 'string', 'rules': ['required', 'string']}
+                                     for f in data['fields']]})
     for field in data['fields']:
         name, kind, rules = field['name'], field['type'], field['rules']
         _require(kind in TYPES, f'{name}: tipe didukung: {", ".join(TYPES)}.')
@@ -71,7 +124,7 @@ def validate_spec(data):
         marker = MARKERS.get(kind)
         _require(len({'required', 'nullable'} & set(rules)) == 1 and (marker is None or marker in rules),
                  f'{name}: wajib memuat tepat satu dari required/nullable'+(f' dan {marker}.' if marker else '.'))
-        bounds = {}
+        bounds, formats, unique = {}, [], False
         for rule in rules:
             if rule in ('required', 'nullable', marker):
                 continue
@@ -89,13 +142,32 @@ def validate_spec(data):
                         raise SpecError(f'{name}: tanggal {value} tidak valid.') from None
                 else:
                     _require(abs(value) <= 1000000, f'{name}: batas invalid/duplikat.')
-                    _require(kind != 'string' or value >= 0, f'{name}: panjang string harus nonnegatif.')
+                    _require(kind not in TEXTUAL or value >= 0, f'{name}: panjang string harus nonnegatif.')
                 bounds[label] = value
+            elif rule in FORMATS.values():
+                _require(kind in ('string', 'text'), f'{name}: format hanya untuk string dan text.')
+                formats.append(rule)
             else:
-                _require(kind != 'boolean' and rule == f"unique:{data['resource']},{name}",
+                _require(kind not in ('boolean', 'password') and rule == f"unique:{data['resource']},{name}",
                          f'{name}: aturan tidak didukung: {rule}')
+                unique = True
+        _require(len(formats) <= 1, f'{name}: maksimal satu format.')
+        _require(not (formats == [FORMATS['url']] and bounds), f'{name}: format url tidak memakai min/max.')
+        _require(kind != 'password' or 'required' in rules, f'{name}: password harus wajib diisi.')
         _require(kind != 'enum' or 'in' in bounds, f'{name}: enum wajib memuat in:nilai1,nilai2.')
         _require(not {'min', 'max'} <= bounds.keys() or bounds['min'] <= bounds['max'], f'{name}: min melebihi max.')
+        if 'default' in field:
+            _require('nullable' in rules and not unique and kind != 'password',
+                     f'{name}: default hanya untuk kolom nullable, bukan unique/password.')
+            problem = value_problem(field, field['default'])
+            _require(problem is None, f'{name}: default {problem}')
+    if 'primary_key' in data:
+        key = data['primary_key']
+        field = next((f for f in data['fields'] if f['name'] == key), None)
+        _require(field is not None, 'primary_key harus nama salah satu field.')
+        _require(field['type'] in ('string', 'integer') and 'required' in field['rules'] and 'default' not in field
+                 and f"unique:{data['resource']},{key}" in field['rules'] and FORMATS['url'] not in field['rules'],
+                 f'{key}: primary key harus string/integer yang wajib, unique, tanpa default dan bukan url.')
     return data
 
 
@@ -106,4 +178,5 @@ def load_spec(path: Path) -> dict:
         raise SpecError(f'Tidak dapat membaca spesifikasi: {exc}') from exc
 
 
-__all__ = ['OPERATIONS', 'SpecError', 'TYPES', 'MARKERS', 'ENUM_VALUE', 'field_bounds', 'validate_spec', 'load_spec']
+__all__ = ['OPERATIONS', 'SpecError', 'TYPES', 'MARKERS', 'ENUM_VALUE', 'FORMATS', 'field_bounds',
+           'field_format', 'value_problem', 'validate_spec', 'load_spec']

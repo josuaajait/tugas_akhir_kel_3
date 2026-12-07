@@ -112,6 +112,8 @@ def _main(argv, console) -> int:
     start.add_argument('--test-timeout', type=float, default=120)
     start.add_argument('--build-timeout', type=float, default=600)
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
+    start.add_argument('--db', choices=('sqlite', 'mysql'), default='sqlite',
+                       help='Database test: sqlite (default, jalur yang di-hash) atau mysql (server MariaDB di dalam container).')
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
                        help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     spec_help = sub.add_parser('spec', help='Tampilkan template kosong atau contoh terisi untuk start.')
@@ -266,6 +268,9 @@ def _main(argv, console) -> int:
         child.add_argument('--image', default='critic-laravel:dev')
         child.add_argument('--timeout', type=float, default=600 if name == 'harness-build' else 120)
         child.add_argument('--output', type=Path, default=Path('runs/harness'))
+        if name == 'harness-build':
+            child.add_argument('--db', choices=('sqlite', 'mysql'), default='sqlite',
+                               help='mysql: bangun harness/mysql di atas critic-laravel:dev (default tag critic-laravel-mysql:dev).')
         if name == 'check-products':
             child.add_argument('spec', type=Path)
             child.add_argument('code', type=Path)
@@ -335,7 +340,7 @@ def _main(argv, console) -> int:
                                        profile=args.profile, spec_file=args.spec_file,
                                        open_file=None if args.no_editor or not sys.stdin.isatty() else open_in_editor,
                                        wait=watch_file if sys.stdin.isatty() else None,
-                                       precheck=sys.stdin.isatty())
+                                       precheck=sys.stdin.isatty(), database=args.db)
             if result.get('run_directory') and result['status'] != 'CANCELLED':
                 result.update(loop_summary(Path(result['run_directory'])))
             emit(result)
@@ -548,11 +553,15 @@ def _main(argv, console) -> int:
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3}[result['status']]
         if args.command in ('harness-build', 'harness-check', 'check-products'):
+            if args.command == 'harness-build' and args.db == 'mysql' and args.image == 'critic-laravel:dev':
+                args.image = 'critic-laravel-mysql:dev'  # never overwrite the SQLite base tag
             runner = DockerRunner(image=args.image, output_root=args.output, timeout=args.timeout)
             if args.command == 'harness-build':
                 if not shutil.which('docker'):
                     raise SandboxError('Docker belum ditemukan; image belum bisa dibangun.')
                 context = Path(__file__).resolve().parents[1]/'harness'
+                if args.db == 'mysql':
+                    context = context/'mysql'
                 console.stop()
                 result = subprocess.run(['docker', 'build', '--tag', args.image, str(context)],
                                         timeout=args.timeout, shell=False, stdout=sys.stderr, stderr=sys.stderr)

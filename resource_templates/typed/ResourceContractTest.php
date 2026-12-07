@@ -17,8 +17,8 @@ class ResourceContractTest extends TestCase
         $second = $this->insert('other');
         $before = $this->rows();
         $response = $this->getJson($this->uri())->assertOk()->assertJsonCount(2, 'data');
-        $response->assertJsonFragment(['id' => $first] + $this->body('target'));
-        $response->assertJsonFragment(['id' => $second] + $this->body('other'));
+        $response->assertJsonFragment([self::key() => $first] + $this->visible($this->body('target')));
+        $response->assertJsonFragment([self::key() => $second] + $this->visible($this->body('other')));
         $this->assertSame($before, $this->rows());
     }
 
@@ -27,12 +27,27 @@ class ResourceContractTest extends TestCase
         $this->insert('other');
         $before = $this->rows();
         $response = $this->postJson($this->uri(), $this->body())->assertCreated();
-        $id = $response->json('data.id');
-        $this->assertIsInt($id);
+        $id = $this->createdId($response, $this->body());
         $this->assertRecord($response, $id, $this->body());
-        $this->assertDatabaseHas($this->table(), ['id' => $id] + $this->body());
+        $this->assertStored($id, $this->body());
         $this->assertDatabaseCount($this->table(), 2);
-        $this->assertSame($before[0], $this->rows()[0]);
+        $this->assertContains($before[0], $this->rows());
+    }
+
+    public function test_store_omitting_optional_fields_uses_defaults(): void
+    {
+        $this->insert('other');
+        $body = $this->body();
+        $expected = [];
+        foreach (self::contract()['spec']['fields'] as $field) {
+            if (in_array('required', $field['rules'], true)) continue;
+            unset($body[$field['name']]);
+            $expected[$field['name']] = self::contract()['defaults'][$field['name']] ?? null;
+        }
+        $response = $this->postJson($this->uri(), $body)->assertCreated();
+        $id = $this->createdId($response, $body);
+        $this->assertRecord($response, $id, $body + $expected);
+        $this->assertStored($id, $body + $expected);
     }
 
     public function test_show_returns_requested_record_without_mutation(): void
@@ -47,13 +62,13 @@ class ResourceContractTest extends TestCase
     public function test_update_changes_only_target(): void
     {
         $id = $this->insert('target');
-        $this->insert('other');
-        $before = $this->rows();
+        $otherId = $this->insert('other');
+        $other = $this->row($otherId);
         $body = $this->body('updated');
-        $this->assertRecord($this->putJson($this->uri($id), $body)->assertOk(), $id, $body);
-        $this->assertDatabaseHas($this->table(), ['id' => $id] + $body);
+        $this->assertRecord($this->putJson($this->uri($id), $body)->assertOk(), $this->idAfter($id, $body), $body);
+        $this->assertStored($this->idAfter($id, $body), $body);
         $this->assertDatabaseCount($this->table(), 2);
-        $this->assertSame($before[1], $this->rows()[1]);
+        $this->assertSame($other, $this->row($otherId));
     }
 
     public function test_destroy_removes_only_target_and_returns_empty_204(): void
@@ -62,7 +77,7 @@ class ResourceContractTest extends TestCase
         $this->insert('other');
         $before = $this->rows();
         $this->deleteJson($this->uri($id))->assertNoContent();
-        $this->assertSame([$before[1]], $this->rows());
+        $this->assertSame(array_values(array_filter($before, fn ($row) => $row[self::key()] != $id)), $this->rows());
     }
 
     public static function missingFields(): array
@@ -70,7 +85,7 @@ class ResourceContractTest extends TestCase
         $cases = [];
         foreach (['store', 'update'] as $operation) {
             foreach (self::contract()['spec']['fields'] as $field) {
-                if (in_array('nullable', $field['rules'], true)) continue;
+                if (!in_array('required', $field['rules'], true)) continue;
                 $cases[$operation.'_'.$field['name']] = [$operation, $field['name']];
             }
         }
@@ -101,7 +116,7 @@ class ResourceContractTest extends TestCase
     {
         $this->insert('other');
         $before = $this->rows();
-        $url = $this->uri(999999);
+        $url = $this->uri($this->missingId());
         $response = match ($operation) {
             'show' => $this->getJson($url),
             'update' => $this->putJson($url, $this->body('missing')),

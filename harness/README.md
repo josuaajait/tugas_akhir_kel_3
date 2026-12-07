@@ -51,3 +51,17 @@ Runtime staging/report sekarang berada di `runtime.php`. Bangun ulang image sete
 ## Batas integritas laporan
 
 Controller dan PHPUnit berjalan dalam proses/konteks yang dapat dipengaruhi kandidat. XML, log, dan stdout bukan bukti tahan manipulasi. Pembatasan container melindungi akses host yang dibagikan; tidak membuktikan kandidat tidak mengganggu proses test. Tidak ada klaim keamanan/verifikasi adversarial. Implementasi `check-products` belum boleh dipakai sebagai dasar kesimpulan penelitian sebelum kesiapan image benar-benar lulus.
+
+## Mode MySQL (opsional, terpisah)
+
+Image SQLite `critic-laravel:dev` dan semua hash-nya tidak berubah. Mode MySQL adalah lapisan tambahan di `harness/mysql/`. Lapisan ini memasang server **MariaDB 10.11** (protokol MySQL, driver Laravel `mysql`) dari Debian bookworm dan mengganti `config/database.php` di dalam image saja. Server berjalan di dalam container kandidat lewat unix socket di tmpfs `/work/mysql`. Batasan sandbox tetap sama (`--network=none`, `--read-only`, user 10001).
+
+```powershell
+python -m critic_agent harness-build --db mysql
+python -m critic_agent harness-check --image critic-laravel-mysql:dev
+python -m critic_agent resource-build examples/books.json --base-image critic-laravel-mysql:dev --image critic-resource-books-mysql:dev
+python -m critic_agent resource-check examples/books.json --image critic-resource-books-mysql:dev
+python -m critic_agent start --db mysql
+```
+
+Verifikasi 7 Desember 2026: readiness di MySQL products 21/21, books 27/27, inventory_items 46/46. Kontrak resource (`contract_sha256`) sama untuk kedua database, jadi identitas database dicatat lewat image ID, label `org.critic.database=mysql`, dan `configuration.database` pada `session.json`. Hasil MySQL tidak digabung dengan hasil SQLite.
