@@ -152,5 +152,8 @@ class FinalAblationTests(unittest.TestCase):
                 self.assertEqual(sum(arg=='--mount' for arg in command),1)
 
     def test_packet_fingerprint_preserved(self):
+        # Historical value stays recorded; current guard changed with the 7 Dec 2026 spec.py update.
+        recorded=json.loads((ROOT/'evaluation/final-v1/manifest.json').read_bytes())['package_sha256']
+        self.assertEqual(recorded,'f2b648aeb042f4edcbb46b1b0160c87f93c326d084009cbc6de2f0f121e4a9b7')
         self.assertEqual(package_manifest('categories')['package_sha256'],
-                         'f2b648aeb042f4edcbb46b1b0160c87f93c326d084009cbc6de2f0f121e4a9b7')
+                         '161800f41fcf6601b0e7935fcb2cc01c87506ec420fb0907a6f38262df913a78')

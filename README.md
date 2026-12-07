@@ -88,7 +88,14 @@ python -m critic_agent doctor
 python -m critic_agent start
 ```
 
-Wizard menanyakan nama resource/tabel, model, controller, serta nama/tipe/batas/unique tiap field (`string` atau `integer`). Sistem menampilkan JSON untuk dikonfirmasi, menyiapkan harness Docker, lalu menjalankan Qwen dengan self-debugging maksimal tiga revisi. Tekan `n` atau Ctrl+C untuk membatalkan (exit code `130`).
+Di terminal interaktif, program lebih dulu memeriksa Docker, Ollama, PHP, dan model; bila ada yang belum siap, ditampilkan cara memperbaikinya (Enter = cek ulang, `lanjut` = tetap isi spesifikasi, `batal` = keluar), dan prasyarat diperiksa lagi sebelum run. Program lalu menanyakan jumlah kolom, lalu membuat `spesifikasi.jsonc` dengan blok kolom sebanyak itu. Setiap baris punya contoh dan panduan dalam komentar `//`. File dibuka di editor (`$VISUAL`/`$EDITOR`, VS Code bila terpasang, selain itu Notepad). User mengisi `table` dan `fields` (`name`, `type` `string`/`integer`, opsional `unique` dan `rules.min`/`rules.max`) lalu menyimpan dengan Ctrl+S. Di terminal interaktif, setiap penyimpanan langsung diperiksa. Setiap masalah ditampilkan dengan nomor baris dan potongan kode file; bila masalahnya sama persis dengan pemeriksaan sebelumnya, cukup satu baris ringkas. Bila input dialihkan (pipe), user menekan Enter setelah menyimpan. Kesalahan kecil (koma berlebih, huruf besar pada tipe, spasi) ditoleransi; key yang belum didukung harness ditolak. `spesifikasi.schema.json` di folder yang sama memberi autocomplete dan garis merah di VS Code. Nama model dan controller dibuat otomatis (`books` → `Book` → `BookController`, override dengan `model_name`). Setelah valid, ringkasan harus dikonfirmasi, lalu sistem menyiapkan harness Docker dan menjalankan Qwen dengan self-debugging maksimal tiga revisi. Ketik `batal`, `n`, atau Ctrl+C untuk membatalkan (exit code `130`). Input asli disimpan sebagai `spec-input.jsonc` di samping `spec.json` pada folder sesi. Setelah setiap percobaan Qwen, terminal menampilkan controller yang dihasilkan dengan nomor baris; temuan Critic (aturan Laravel, test internal yang gagal, baris yang akan diubah Pint) dicetak tepat di bawah baris terkait, temuan tingkat controller di bagian akhir.
+
+```powershell
+python -m critic_agent spec --contoh
+python -m critic_agent spec --kolom 3
+python -m critic_agent start --spec-file spesifikasi.jsonc
+python -m critic_agent start --no-editor
+```
 
 ### Contoh lain
 

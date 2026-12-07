@@ -1,5 +1,5 @@
 import json
-from .spec import validate_spec
+from .typed_spec import validate_spec
 
 
 def build_prompt(spec: dict) -> str:

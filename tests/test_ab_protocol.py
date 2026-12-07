@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from critic_agent.ab_protocol import check_protocol, execute_protocol_pair, review_issues, FrozenClient
 from critic_agent.ab_archive import ROOT,engine_manifest,sha,relative
+from unit_rebind import rebound_plan,unit_evidence
 
 PLAN=ROOT/'docs/evidence/final-ab-plan-2026-11-23.draft.json'
 
@@ -25,15 +26,14 @@ class ABProtocolTests(unittest.TestCase):
         self.assertEqual(client.last_transport_attempts,[])
 
     def test_complete_configuration_can_pass_gate_but_review_remains_a_separate_check(self):
-        plan=json.loads(PLAN.read_text())
+        plan=rebound_plan()
         plan.update(status='FROZEN',ready_for_final=True,frozen_at='2001-01-01T00:00:00+00:00',
             engine_source_sha256=engine_manifest()[0],configuration={'model':'qwen2.5:7b-instruct','model_digest':'a'*64,
             'endpoint':'http://127.0.0.1:11434','options':{'temperature':0.2,'num_ctx':8192,'num_predict':4096},
             'max_revisions':3,'model_timeout_seconds':300,'test_timeout_seconds':120})
-        evidence='docs/evidence/final-v1-validation-2026-11-23.json'
-        plan['validation_evidence']={'path':evidence,'sha256':sha(ROOT/evidence)}
         with tempfile.TemporaryDirectory(dir=ROOT/'work') as tmp:
             folder=Path(tmp);decision=folder/'unit_decisions.json'
+            plan['validation_evidence']=unit_evidence(folder);evidence=plan['validation_evidence']['path']
             data={'status':'approved','human_author':'Fixture Author','reviewer':'Fixture Reviewer',
                   'reviewed_at':'2000-01-01T00:00:00+00:00','fr20':'execute','component_review':'reviewed',
                   'k2':{'precision_min_percent':80,'recall_min_percent':75,'fpr_max_percent':20}}
@@ -70,13 +70,24 @@ class ABProtocolTests(unittest.TestCase):
         with self.assertRaises(ModelError) as error:FrozenClient(Client(),'a'*64).generate('fixture')
         self.assertEqual(error.exception.response,response)
 
-    def test_draft_is_integrity_verified_but_blocked_without_model_construction(self):
+    def test_historical_draft_is_detected_as_bound_to_the_old_package(self):
+        # spec.py changed on 7 December 2026 (20-field cap removed); the 2026-11-23 draft is stale.
         checked=check_protocol(PLAN)
+        self.assertEqual(checked['integrity'],'FAILED')
+        self.assertFalse(checked['ready_for_final'])
+
+    def test_draft_is_integrity_verified_but_blocked_without_model_construction(self):
+        with tempfile.TemporaryDirectory(dir=ROOT/'work') as tmp:
+            path=Path(tmp)/'UNIT-ONLY-plan.json';path.write_text(json.dumps(rebound_plan()))
+            checked=check_protocol(path)
+            self._verified_but_blocked(checked,path)
+
+    def _verified_but_blocked(self,checked,path):
         self.assertEqual(checked['integrity'],'VERIFIED')
         self.assertEqual(checked['status'],'BLOCKED');self.assertFalse(checked['ready_for_final'])
         self.assertEqual(checked['planned_pairs'],20)
         with patch('critic_agent.ab_protocol.OllamaClient') as client:
-            result=execute_protocol_pair(PLAN,'P01',ROOT/'work/ab-final/forbidden')
+            result=execute_protocol_pair(path,'P01',ROOT/'work/ab-final/forbidden')
             self.assertEqual(result['status'],'BLOCKED');client.assert_not_called()
 
     def test_tampered_binding_duplicate_slot_or_wrong_order_fail_integrity(self):
@@ -91,7 +102,7 @@ class ABProtocolTests(unittest.TestCase):
                 self.assertEqual(result['integrity'],'FAILED',change)
 
     def test_changing_draft_status_does_not_bypass_config_or_human_review(self):
-        plan=json.loads(PLAN.read_text());plan.update(status='FROZEN',ready_for_final=True)
+        plan=rebound_plan();plan.update(status='FROZEN',ready_for_final=True)
         with tempfile.TemporaryDirectory(dir=ROOT/'work') as tmp:
             path=Path(tmp)/'plan.json';path.write_text(json.dumps(plan))
             checked=check_protocol(path)
