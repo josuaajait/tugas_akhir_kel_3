@@ -497,7 +497,9 @@ Test acuan dapat mengungkap kode yang LOLOS pemeriksaan internal tetapi belum se
 | A — Spesifik | Spesifikasi/kontrak, kode atau respons sebelumnya, dan maksimal sekitar 5 temuan berbukti dari Critic. |
 | B — Generik | Spesifikasi/kontrak dan kode atau respons sebelumnya yang sama jenisnya; hanya pesan tetap: “Keluaran ini belum lolos pemeriksaan. Periksa dan perbaiki agar sesuai spesifikasi. Kembalikan satu berkas controller PHP.” Tanpa lokasi, alasan, jumlah temuan, status HTTP aktual, atau hasil test. |
 
-Pada setiap cabang, jalankan Critic internal yang sama untuk menentukan lulus/gagal dan berhenti. Kondisi B menyembunyikan isi temuannya dari Qwen; keputusan belum lolos tetap merupakan sinyal generik. Karena itu, perbandingan menguji **nilai tambahan rincian umpan balik**, bukan Critic versus tanpa pemeriksaan sama sekali.
+Pada setiap cabang, jalankan Critic internal yang sama untuk menentukan lulus/gagal dan berhenti. Kondisi B menyembunyikan isi temuannya dari Qwen; keputusan belum lolos tetap merupakan sinyal generik. Karena itu, perbandingan menguji **nilai tambahan informasi umpan balik**, bukan Critic versus tanpa pemeriksaan sama sekali.
+
+**Catatan profil Laravel (v1.4).** Rancangan di atas berasal dari definisi `spec-v1`, saat semua yang diperiksa tercantum di spesifikasi. Pada profil `laravel-12-v*`, B generik tidak mengetahui aturan LV/Pint yang tidak tertulis di spesifikasi, sehingga selisih A–B mencakup manfaat **mengetahui persyaratan** sekaligus manfaat **diagnosis**. Klaim "efek rincian diagnosis" hanya sah bila A dan B sama-sama menerima rubrik umum (pilihan (b) pada 12.9). Dengan B seperti tabel di atas, yang diuji adalah manfaat seluruh paket informasi A (pilihan (a)). Pilihan dibekukan sebagai P-10 sebelum eksekusi.
 
 Konfigurasi model, spesifikasi, prompt pembungkus, seed awal, jadwal seed revisi per pasangan, batas keluaran, timeout, suite internal/acuan, serta maksimum 3 revisi sama. Perbedaan utama hanya konten feedback; panjang token aktual dicatat dan tidak diklaim identik. Tiap panggilan membawa konteks cabangnya sendiri tanpa riwayat lintas kondisi. Urutan A/B diseimbangkan atau diacak dengan seed yang dicatat sebelum eksekusi. Kode awal yang sudah LOLOS tetap dicatat pada kedua kondisi dengan 0 revisi; analisis kasus yang membutuhkan revisi dilaporkan terpisah.
 
@@ -630,6 +632,10 @@ Kesimpulan awal–akhir hanya menggambarkan perubahan setelah loop. Perbandingan
 3. Dua penilai berbeda yang bukan pembuat aturan/kasus. Paparan sebelumnya dicatat.
 4. Label, alasan, perbedaan, dan penyelesaiannya disimpan.
 5. Prediksi Critic dijalankan setelah label dikunci.
+
+**Perubahan kepatuhan awal–akhir (T4).** Pilih `pair_id` sampel sebelum hasil dibuka. Untuk setiap pasangan terpilih, nilai satu kode awal bersama, satu akhir A, dan satu akhir B dengan rubrik yang sama dan posisi disamarkan. Laporkan per aturan jumlah *melanggar→patuh*, *patuh→melanggar*, dan *tetap*, disertai hasil test acuan dan Pint. Perlakuan `UNDETERMINED`, N/A, dan pemeriksaan yang dilewati ditetapkan sebelum penilaian (rubrik K-9). Jangan membandingkan label manusia pada kode akhir dengan skor Critic pada kode awal. Jika hanya kode akhir yang dinilai, klaim turun menjadi "tingkat kepatuhan akhir pada sampel".
+
+**Kapasitas review.** Dua penilai atas seluruh korpus T3 (45 × 22) berarti 1.980 keputusan awal sebelum rekonsiliasi. Sampel terjadwal yang mencakup kasus patuh, melanggar, dan keluaran Qwen baru, dengan penyebut yang dilaporkan jujur, diperbolehkan. Simpan kedua keputusan awal, perselisihan, dan jumlah kasus yang benar-benar selesai.
 
 Satu contoh patuh dan satu melanggar per aturan memberi bukti cakupan awal, **bukan** estimasi akurasi yang stabil. LV-V05 N/A pada kontrak saat ini, karena semua field wajib `required`.
 

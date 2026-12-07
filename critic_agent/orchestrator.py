@@ -69,7 +69,8 @@ def run_products(spec, output_root, client, runner, *, initial_run=None,
 
 
 def run_resource(spec, output_root, client, runner, *, initial_run=None,
-                 max_revisions=3, static_analyzer=None, ab=None, profile=SPEC_PROFILE, style_runner=None):
+                 max_revisions=3, static_analyzer=None, ab=None, profile=SPEC_PROFILE, style_runner=None,
+                 report=None):
     contract = resource_contract(spec)
     if (getattr(runner, 'spec', None) != spec
             or getattr(runner, 'contract_sha256', None) != contract['contract_sha256']
@@ -79,11 +80,13 @@ def run_resource(spec, output_root, client, runner, *, initial_run=None,
                      max_revisions=max_revisions, static_analyzer=static_analyzer,
                      expected_tests=contract['internal_tests'], stage='resource_revision_loop',
                      contract_sha256=contract['contract_sha256'], ab=ab,
-                     profile=profile, style_runner=style_runner)
+                     profile=profile, style_runner=style_runner, report=report)
 
 
 def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, static_analyzer,
-              expected_tests, stage, contract_sha256=None, ab=None, profile=SPEC_PROFILE, style_runner=None):
+              expected_tests, stage, contract_sha256=None, ab=None, profile=SPEC_PROFILE, style_runner=None,
+              report=None):
+    """report(label, entry, code) is an optional display hook called after each archived attempt."""
     if type(max_revisions) is not int or not 0 <= max_revisions <= 3:
         raise ValueError('Batas revisi harus bilangan bulat 0–3.')
     if profile not in PROFILES:
@@ -134,6 +137,7 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
         attempt_folder = folder/'attempts'/str(iteration)
         attempt_folder.mkdir()
         entry = {'iteration': iteration, 'dynamic_status': 'skipped', 'findings': []}
+        code = None
         try:
             if iteration == 0 and imported:
                 progress(f'{label}: membaca kandidat dari arsip awal...')
@@ -267,6 +271,8 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
             _write_json(folder/'history.json', history)
             with (folder/'run.log').open('a', encoding='utf-8') as log:
                 log.write(f"Attempt {iteration}: {entry['dynamic_status']}, status={history['status']}\n")
+        if report is not None:
+            report(label, entry, code)
         if history['status'] == 'ERROR':
             notice(f"{label}: {entry.get('error', 'pemeriksaan tidak dapat dinilai')}", 'ERROR')
         elif entry.get('dynamic'):

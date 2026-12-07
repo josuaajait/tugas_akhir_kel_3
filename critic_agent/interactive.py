@@ -1,21 +1,29 @@
 """Interactive specification entry and preparation for the existing resource loop."""
-import copy
 from datetime import datetime, timezone
 import hashlib
 import json
 import math
+import os
+import re
 from pathlib import Path
+import shlex
+import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from uuid import uuid4
 
 from .doctor import doctor
 from .ollama import OllamaClient
 from .orchestrator import run_resource
 from .process import bounded_run, OutputLimitError
-from .resources import build_resource, resource_contract, ResourceDockerRunner, validate_resource_spec
+from .resources import build_resource, ResourceDockerRunner
 from .sandbox import SandboxError
-from .spec import OPERATIONS, SpecError
+from .spec import SpecError
+from .spec_input import (GUIDE, SCHEMA, SCHEMA_NAME, SpecProblems,
+                         build_template, format_problems, load_user_text, summary)
+from .code_report import render_attempt
 from .console import current_console, progress
 from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE
@@ -56,84 +64,141 @@ def _yes_no(value):
     raise ValueError('Jawab y/ya atau n/tidak.')
 
 
-def collect_spec(*, read=None, write=_write):
-    read = read or _read
-    spec = {'spec_id': 'interactive', 'spec_version': '1.0', 'resource': 'items',
-            'model': 'Item', 'controller': 'ItemController',
-            'fields': [{'name': 'value', 'type': 'string', 'rules': ['required', 'string']}],
-            'operations': copy.deepcopy(OPERATIONS)}
+TERMINAL_EDITORS = {'nano', 'vi', 'vim', 'nvim', 'emacs', 'micro', 'pico', 'joe', 'ne', 'helix', 'hx'}
 
-    def identifier(key):
-        def convert(value):
-            candidate = dict(spec, **{key: value})
-            validate_resource_spec(candidate)
-            return value
-        return convert
 
-    write('Spesifikasi CRUD baru. Semua field wajib diisi pada POST dan PUT.')
-    write('Operasi index/store/show/update/destroy memakai status HTTP kontrak v1.')
-    spec['resource'] = _ask('Nama resource/tabel (contoh books): ', identifier('resource'), read, write)
-    spec['model'] = _ask('Nama model (contoh Book): ', identifier('model'), read, write)
-    spec['controller'] = _ask('Nama controller (contoh BookController): ', identifier('controller'), read, write)
-    spec['spec_id'] = spec['resource']
+def open_in_editor(path):
+    """Best effort: open the spec file without blocking, so saves can be checked live."""
+    editor = os.environ.get('VISUAL') or os.environ.get('EDITOR')
+    try:
+        if editor:
+            command = shlex.split(editor, posix=os.name != 'nt')+[str(path)]
+            if Path(command[0]).stem.lower() in TERMINAL_EDITORS:
+                # A terminal editor owns the terminal; the file is checked after it closes.
+                subprocess.run(command, check=False)
+            else:
+                subprocess.Popen(command)
+            return True
+        code = shutil.which('code')
+        if code:
+            subprocess.Popen([code, str(path)])
+        elif os.name == 'nt':
+            subprocess.Popen(['notepad.exe', str(path)])
+        elif sys.platform == 'darwin':
+            subprocess.Popen(['open', '-t', str(path)])
+        else:
+            subprocess.Popen(['xdg-open', str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
+    except OSError:
+        return False
 
-    def count(value):
+
+def _signature(path):
+    try:
+        info = Path(path).stat()
+    except OSError:
+        return None
+    return info.st_mtime_ns, info.st_size
+
+
+def watch_file(path, signature, *, interval=0.4, sleep=time.sleep):
+    """Block until the file is saved again (its size/mtime change and then settle)."""
+    while True:
+        sleep(interval)
+        current = _signature(path)
+        if current is not None and current != signature:
+            sleep(interval)
+            if _signature(path) == current:
+                return current
+
+
+def _columns(value):
+    if value.lower() in ('batal', 'cancel', 'q'):
+        raise EOFError('dibatalkan pengguna')
+    try:
         number = int(value)
-        if not 1 <= number <= 20:
-            raise ValueError('Jumlah field harus 1–20.')
-        return number
+    except ValueError:
+        raise ValueError('Masukkan angka, contoh 3.') from None
+    if number < 1:
+        raise ValueError('Minimal 1 kolom.')
+    return number
 
-    total = _ask('Jumlah field (1–20, ID/timestamp otomatis): ', count, read, write)
-    fields = []
-    for index in range(total):
-        write(f'Field {index+1} dari {total}')
 
-        def field_name(value):
-            candidate = dict(spec, fields=fields+[
-                {'name': value, 'type': 'string', 'rules': ['required', 'string']}])
-            validate_resource_spec(candidate)
-            return value
+def collect_spec(*, read=None, write=_write, spec_file=None, open_file=None, wait=None):
+    """Return (internal contract, exact user text).
 
-        name = _ask('Nama field: ', field_name, read, write)
-
-        def field_type(value):
-            if value not in ('string', 'integer'):
-                raise ValueError('Tipe yang didukung adalah string atau integer.')
-            return value
-
-        kind = _ask('Tipe (string/integer): ', field_type, read, write)
-
-        def bound(value):
-            if not value:
-                return None
-            number = int(value)
-            if abs(number) > 1_000_000 or (kind == 'string' and not 0 <= number <= 256):
-                raise ValueError('Batas string 0–256 karakter, integer -1000000 sampai 1000000.')
-            return number
-
-        while True:
-            unit = 'panjang' if kind == 'string' else 'nilai'
-            minimum = _ask(f'Minimum {unit} (Enter tanpa batas): ', bound, read, write)
-            maximum = _ask(f'Maksimum {unit} (Enter tanpa batas): ', bound, read, write)
-            unique = _ask('Harus unik? (y/n): ', _yes_no, read, write)
-            rules = ['required', kind]
-            if minimum is not None:
-                rules.append(f'min:{minimum}')
-            if maximum is not None:
-                rules.append(f'max:{maximum}')
-            if unique:
-                rules.append(f"unique:{spec['resource']},{name}")
-            field = {'name': name, 'type': kind, 'rules': rules}
-            try:
-                validate_resource_spec(dict(spec, fields=fields+[field]))
-            except SpecError as exc:
-                write(f'{exc} Masukkan ulang batas dan aturan unique field ini.')
-                continue
-            fields.append(field)
-            break
-    spec['fields'] = fields
-    resource_contract(spec)
-    return spec
+    wait(path, signature) blocks until the file is saved (live mode). Without it the user
+    presses Enter after saving (used for piped input and tests).
+    """
+    read = read or _read
+    template = None
+    if spec_file is None:
+        columns = _ask('Berapa kolom yang dibutuhkan? ', _columns, read, write)
+        folder = Path(tempfile.mkdtemp(prefix='critic-spec-'))
+        spec_file = folder/'spesifikasi.jsonc'
+        template = build_template(columns)
+        spec_file.write_text(template, encoding='utf-8')
+        (folder/SCHEMA_NAME).write_text(json.dumps(SCHEMA, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        write(GUIDE)
+        write(f'File yang diisi : {spec_file}')
+        write(f'Keluar dulu? Lanjutkan nanti: python -m critic_agent start --spec-file "{spec_file}"')
+        if open_file is not None and not open_file(spec_file):
+            write('Editor tidak dapat dibuka otomatis. Buka file di atas secara manual.')
+        check_now = False
+    else:
+        spec_file = Path(spec_file)
+        write(f'Membaca spesifikasi dari {spec_file}')
+        check_now = True
+    signature, previous, announce, last_rendered = _signature(spec_file), None, True, None
+    while True:
+        if not check_now:
+            if wait is not None:
+                if announce:
+                    write('Menunggu file disimpan (Ctrl+S)… tekan Ctrl+C untuk batal.')
+                    announce = False
+                signature = wait(spec_file, signature)
+            else:
+                answer = read('Tekan Enter setelah file DISIMPAN (ketik "batal" untuk keluar): ').strip().lower()
+                if answer in ('batal', 'cancel', 'q'):
+                    raise EOFError('dibatalkan pengguna')
+        check_now = False
+        try:
+            text = spec_file.read_text(encoding='utf-8-sig')
+        except (OSError, UnicodeError) as exc:
+            write(f'File tidak dapat dibaca: {exc}')
+            continue
+        if text == previous or text == template:
+            if wait is None:
+                write('File belum berubah — perubahan belum tersimpan. Tekan Ctrl+S di editor dan pastikan '
+                      f'yang diedit adalah file ini:\n  {spec_file}')
+            continue
+        previous = text
+        stamp = datetime.now().strftime('%H:%M:%S')
+        try:
+            spec = load_user_text(text)
+        except SpecProblems as exc:
+            rendered = format_problems(exc)
+            # Compare only the problem lines ("baris N: pesan"), not the code excerpts.
+            key = re.findall(r'✗ (.*)', rendered)
+            if key == last_rendered:
+                # Same problems at the same lines: one short line instead of the whole block again.
+                lines = sorted({int(n) for n in re.findall(r'baris (\d+):', rendered)})
+                where = f" (baris {', '.join(map(str, lines))})" if lines else ''
+                write(f'[{stamp}] Disimpan — masih {len(exc.problems)} masalah yang sama{where}.')
+            else:
+                write(f'[{stamp}] Disimpan — {len(exc.problems)} masalah:\n'+rendered)
+                announce = True
+            last_rendered = key
+            continue
+        except SpecError as exc:
+            write(f'[{stamp}] Disimpan — belum valid:\n  ✗ {exc}')
+            announce = True
+            continue
+        write(f'[{stamp}] Disimpan — valid ✓\n'+summary(spec))
+        if _ask('Ringkasan sudah sesuai? (y = lanjut, n = edit file lagi): ', _yes_no, read, write):
+            return spec, text
+        write(f'Silakan edit lagi lalu simpan: {spec_file}')
+        announce = True
 
 
 def _save(path, data):
@@ -190,9 +255,51 @@ def prepare_pint(folder, *, timeout, write=_write):
     return image
 
 
+HINTS = {
+    'docker': 'Buka Docker Desktop dan tunggu sampai statusnya "Engine running", lalu cek dengan: docker version',
+    'ollama': 'Jalankan aplikasi Ollama (atau perintah: ollama serve).',
+    'qwen': 'Unduh modelnya dengan: ollama pull {model}',
+    'php': 'Pasang PHP dan pastikan perintah php ada di PATH.',
+    'python': 'Gunakan Python 3.11 atau lebih baru.',
+}
+
+
+def check_prerequisites(model):
+    """doctor() checks the development Qwen name; start must check the selected model."""
+    prerequisites = doctor()
+    checks = prerequisites['checks']
+    if checks.get('ollama', {}).get('ok'):
+        checks['qwen'] = {'ok': model in checks['ollama']['detail'], 'detail': f'Model yang dipilih {model}'}
+    prerequisites['ready'] = all(check.get('ok') for check in checks.values())
+    return prerequisites
+
+
+def ensure_prerequisites(model, *, read, write):
+    """Before the user writes a spec: report missing tools with a fix and allow a re-check."""
+    while True:
+        progress('Memeriksa Docker, Ollama, PHP, dan model sebelum mengisi spesifikasi...')
+        prerequisites = check_prerequisites(model)
+        if prerequisites['ready']:
+            write('Prasyarat siap: Docker, Ollama, PHP, dan model tersedia.')
+            return prerequisites
+        lines = ['Prasyarat belum siap — perbaiki dulu agar spesifikasi bisa langsung dijalankan:']
+        for name, check in prerequisites['checks'].items():
+            if not check.get('ok'):
+                if name == 'qwen' and not prerequisites['checks'].get('ollama', {}).get('ok'):
+                    continue  # the model cannot be checked while Ollama itself is down
+                lines.append(f'  ✗ {name}: '+HINTS.get(name, str(check.get('detail', 'tidak siap'))).format(model=model))
+        write('\n'.join(lines))
+        answer = read('Enter = cek ulang, "lanjut" = tetap isi spesifikasi dulu, "batal" = keluar: ').strip().lower()
+        if answer in ('batal', 'cancel', 'q'):
+            raise EOFError('dibatalkan pengguna')
+        if answer == 'lanjut':
+            write('Spesifikasi tetap bisa diisi; prasyarat diperiksa lagi sebelum dijalankan.')
+            return prerequisites
+
 def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0.2, seed=42,
                       timeout=300, test_timeout=120, build_timeout=600, max_revisions=3,
-                      read=None, write=_write, profile=LARAVEL_PROFILE):
+                      read=None, write=_write, profile=LARAVEL_PROFILE, spec_file=None, open_file=None,
+                      wait=None, precheck=False):
     # Validate CLI options before asking questions or creating any files.
     client = OllamaClient(model=model, temperature=temperature, seed=seed, timeout=timeout)
     if any(not math.isfinite(value) or value <= 0 for value in (test_timeout, build_timeout)):
@@ -205,9 +312,10 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
     session = None
     result = {'status': 'CANCELLED', 'stage': 'input'}
     try:
-        spec = collect_spec(read=read, write=write)
-        write('Ringkasan spesifikasi')
-        write(json.dumps(spec, ensure_ascii=False, indent=2))
+        if precheck:
+            ensure_prerequisites(model, read=read, write=write)
+        spec, source = collect_spec(read=read, write=write, spec_file=spec_file,
+                                    open_file=open_file, wait=wait)
         write(f'Model {model}, suhu {temperature}, seed {seed}, maksimal {max_revisions} revisi.')
         if not _ask('Simpan dan jalankan self-debugging? (y/n): ', _yes_no, read, write):
             return result
@@ -215,9 +323,12 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
             datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_interactive_'+uuid4().hex)
         session.mkdir(parents=True, exist_ok=False)
         _save(session/'spec.json', spec)
+        # Keep the user's exact input (with comments) next to the converted contract.
+        (session/'spec-input.jsonc').write_text(source, encoding='utf-8')
         result = {'status': 'RUNNING', 'stage': 'prerequisites',
                   'session_directory': str(session), 'spec_file': str(session/'spec.json'),
                   'spec_sha256': hashlib.sha256((session/'spec.json').read_bytes()).hexdigest(),
+                  'spec_input_sha256': hashlib.sha256((session/'spec-input.jsonc').read_bytes()).hexdigest(),
                   'configuration': {'model': model, 'options': client.options,
                                     'model_timeout_seconds': timeout, 'test_timeout_seconds': test_timeout,
                                     'build_timeout_seconds': build_timeout, 'max_revisions': max_revisions,
@@ -227,16 +338,12 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         write(f'Spesifikasi dan riwayat sesi disimpan di {session}')
         write('Memeriksa Python, PHP, Docker, dan model Ollama.')
         progress('Memeriksa prasyarat Python, PHP, Docker, dan Ollama...')
-        prerequisites = doctor()
-        # doctor checks the development Qwen name; start must check the selected model.
-        checks = prerequisites['checks']
-        if checks.get('ollama', {}).get('ok'):
-            checks['qwen'] = {'ok': model in checks['ollama']['detail'], 'detail': f'Model yang dipilih {model}'}
-        prerequisites['ready'] = all(check.get('ok') for check in checks.values())
+        # Checked again here: the environment may change while the user fills in the spec.
+        prerequisites = check_prerequisites(model)
         _save(session/'prerequisites.json', prerequisites)
         if not prerequisites['ready']:
             failed = [f"{name}: {check.get('detail', 'tidak siap')}"
-                      for name, check in checks.items() if not check.get('ok')]
+                      for name, check in prerequisites['checks'].items() if not check.get('ok')]
             raise SandboxError('Prasyarat belum siap. '+' | '.join(failed))
         result['stage'] = 'prepare_base'
         _save(session/'session.json', result)
@@ -281,8 +388,16 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         result.update(stage='loop', image_id=runner.image)
         _save(session/'session.json', result)
         write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')
+
+        def report(label, entry, code):
+            # Display only; a rendering problem must never change or abort the archived run.
+            try:
+                write(render_attempt(label, entry, code))
+            except Exception as exc:  # noqa: BLE001
+                write(f'{label}: tampilan kode tidak dapat dibuat ({exc}). Lihat arsip attempts/.')
+
         run = run_resource(spec, session/'runs', client, runner, max_revisions=max_revisions,
-                           profile=profile, style_runner=style)
+                           profile=profile, style_runner=style, report=report)
         history = json.loads((run/'history.json').read_text(encoding='utf-8'))
         result.update(status=history['status'], stage='completed', stop_reason=history['stop_reason'],
                       revision_count=history['revision_count'], run_directory=str(run.resolve()))

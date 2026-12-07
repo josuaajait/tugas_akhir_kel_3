@@ -26,7 +26,8 @@ from .freeze_draft import check_draft, prepare_project_draft
 from .component_corpus import prepare_development_corpus, load_corpus
 from .component_evaluation import run_components, collect_component_evidence
 from .component_report import component_report
-from .interactive import start_interactive
+from .interactive import open_in_editor, start_interactive, watch_file
+from .spec_input import EXAMPLE, build_template
 from .ab import run_ab
 from .console import Console, current_console
 from .final_validation import validate_final
@@ -98,7 +99,10 @@ def _main(argv, console) -> int:
     final.add_argument('--base-image', default='critic-laravel:dev')
     final.add_argument('--timeout', type=float, default=120)
     final.add_argument('--build-timeout', type=float, default=600)
-    start = sub.add_parser('start', help='Tanya spesifikasi CRUD, siapkan Docker, lalu jalankan self-debugging.')
+    start = sub.add_parser('start', help='Isi spesifikasi CRUD di file JSON berpanduan, siapkan Docker, lalu jalankan self-debugging.')
+    start.add_argument('--spec-file', type=Path, default=None,
+                       help='Pakai file spesifikasi (JSON/JSONC) yang sudah ada, bukan template baru.')
+    start.add_argument('--no-editor', action='store_true', help='Jangan membuka editor otomatis.')
     start.add_argument('--output', type=Path, default=Path('runs'))
     start.add_argument('--model', default='qwen2.5:7b-instruct')
     start.add_argument('--temperature', type=float, default=0.2)
@@ -109,6 +113,11 @@ def _main(argv, console) -> int:
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
                        help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
+    spec_help = sub.add_parser('spec', help='Tampilkan template kosong atau contoh terisi untuk start.')
+    spec_choice = spec_help.add_mutually_exclusive_group()
+    spec_choice.add_argument('--contoh', action='store_true', help='Contoh yang sudah terisi (hanya dibaca).')
+    spec_choice.add_argument('--template', action='store_true', help='Template kosong berpanduan (default).')
+    spec_help.add_argument('--kolom', type=int, default=1, help='Jumlah blok kolom pada template.')
     ready3 = sub.add_parser('readiness-v3', help='Bangun dan periksa controller kesiapan v3 yang patuh standar Laravel (aturan, Pint, test kesiapan).')
     ready3.add_argument('spec', type=Path)
     ready3.add_argument('--base-image', default=None, help='Default: critic-laravel:dev (products) atau critic-resource-<resource>:dev.')
@@ -284,6 +293,9 @@ def _main(argv, console) -> int:
                                   help='Matikan warna ANSI; juga menghormati NO_COLOR.')
     args = parser.parse_args(argv)
     console.configure(getattr(args, 'output_format', 'auto'), getattr(args, 'no_color', False))
+    if args.command == 'spec':
+        print(EXAMPLE if args.contoh else build_template(args.kolom), end='')
+        return 0
     if args.command != 'prompt':
         console.header(args.command)
     if args.command not in ('start', 'prompt', 'validate', 'pilot-plan', 'pilot-metadata',
@@ -319,7 +331,10 @@ def _main(argv, console) -> int:
             result = start_interactive(args.output, model=args.model, temperature=args.temperature,
                                        seed=args.seed, timeout=args.timeout, test_timeout=args.test_timeout,
                                        build_timeout=args.build_timeout, max_revisions=args.max_revisions,
-                                       profile=args.profile)
+                                       profile=args.profile, spec_file=args.spec_file,
+                                       open_file=None if args.no_editor or not sys.stdin.isatty() else open_in_editor,
+                                       wait=watch_file if sys.stdin.isatty() else None,
+                                       precheck=sys.stdin.isatty())
             if result.get('run_directory') and result['status'] != 'CANCELLED':
                 result.update(loop_summary(Path(result['run_directory'])))
             emit(result)

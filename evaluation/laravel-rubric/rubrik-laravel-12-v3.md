@@ -2,7 +2,7 @@
 
 **Status:** DRAF untuk rapat tim. Belum disahkan. Disusun Claude (asisten AI) atas permintaan pemilik repo pada 6 Desember 2026.
 **Dasar:** daftar aturan di `docs/draf-aturan-standar-laravel.md`, review sumber T2 (`evaluation/laravel-development-t2/`), dan audit 6 Desember 2026 (temuan V-01).
-**Berlaku untuk:** pelabelan korpus T3 dan review independen sampel kode akhir.
+**Berlaku untuk:** pelabelan korpus T3 dan review independen sampel kode **awal dan akhir** dari `pair_id` yang sama (lihat PRD v1.4 §12.9). Jika hanya kode akhir yang dinilai, hasilnya hanya mendeskripsikan tingkat kepatuhan akhir, bukan perubahan.
 
 ## 1. Tujuan
 
@@ -34,12 +34,12 @@ Satu controller dinilai terhadap **semua** aturan, bukan hanya aturan yang menja
 | ID | Dasar | Pilihan proyek | PATUH | MELANGGAR | N/A |
 | --- | --- | --- | --- | --- | --- |
 | LV-S01 | P | Tidak | File valid PHP (`php -l` lolos). | Ada kesalahan sintaks. | — |
-| LV-S02 | E | Tidak | Tepat satu `namespace App\Http\Controllers;`. | Namespace lain, tidak ada namespace, atau lebih dari satu. | — |
-| LV-S03 | E | Tidak | Tepat satu class konkret dengan nama sesuai spesifikasi. | Nama berbeda, abstract, atau lebih dari satu class. | — |
+| LV-S02 | C | **Ya (kontrak harness)**: PSR-4 menentukan pemetaan namespace–folder; namespace persis ini adalah kontrak integrasi penelitian. | Tepat satu `namespace App\Http\Controllers;`. | Namespace lain, tidak ada namespace, atau lebih dari satu. | — |
+| LV-S03 | C | **Ya (kontrak spesifikasi)**: PSR-4 tidak secara umum mewajibkan tepat satu class per berkas. | Tepat satu class konkret dengan nama sesuai spesifikasi. | Nama berbeda, abstract, atau lebih dari satu class. | — |
 | LV-S04 | C | **Ya**: Laravel mengizinkan resource parsial (`only`/`except`). | Ada `index`, `store`, `show`, `update`, `destroy`. | Salah satu tidak ada atau berganti nama. | — |
 | LV-S05 | C | Tidak | Kelima aksi `public` dan tidak `static`. | Aksi `protected`/`private`/`static`. | — |
-| LV-S06 | E | Tidak | Tidak ada `create`/`edit`. | Ada `create` atau `edit`. | — |
-| LV-S07 | C | **Ya**: Laravel juga mendukung route model binding dan tipe parameter lain. | Signature sama dengan stub `make:controller --api` (`show(string $id)`, `update(Request $request, string $id)`, `destroy(string $id)`, tanpa return type, `Request` = `Illuminate\Http\Request`). | Tipe/parameter berbeda, misalnya `show($id)`, `int $id`, atau `Product $product`. | — |
+| LV-S06 | C | **Ya**: API resource route tidak memerlukan `create`/`edit`; larangan keberadaannya adalah ketentuan penelitian. | Tidak ada `create`/`edit`. | Ada `create` atau `edit`. | — |
+| LV-S07 | C | **Ya**: Laravel juga mendukung route model binding dan tipe parameter lain. | Signature sama dengan stub `make:controller --api` (`show(string $id)`, `update(Request $request, string $id)`, `destroy(string $id)`, `Request` = `Illuminate\Http\Request`). **Return type: menunggu keputusan K-7.** | Tipe/parameter berbeda, misalnya `show($id)`, `int $id`, atau `Product $product`. | — |
 
 ### Validasi dan input
 
@@ -48,7 +48,7 @@ Satu controller dinilai terhadap **semua** aturan, bukan hanya aturan yang menja
 | LV-V01 | C | **Ya**: Form Request di luar cakupan karena hanya controller yang dinilai. | `store`/`update` memvalidasi lewat `$request->validate([...])` atau `Validator::make(...)->validate()`/`validated()` **sebelum** menyimpan. | Tidak ada validasi, validasi setelah simpan, atau cek manual `isset`/`empty`/`$request->has`. | — |
 | LV-V02 | C | Tidak (turunan spesifikasi) | Aturan validasi berupa array literal/variabel lokal yang berisi **setiap** field spesifikasi. | Ada field spesifikasi tanpa aturan, atau aturan tidak bisa dibaca sebagai array. | — |
 | LV-V03 | E | Tidak | Unique di `update` memakai `Rule::unique(tabel, kolom)->ignore($model)` dengan `$model` hasil `findOrFail`. | `ignore($id)`, `ignore` dengan input request, atau string `unique:` tanpa `ignore`. | Spesifikasi tanpa field unique. |
-| LV-V04 | C | **Ya**: dokumentasi juga mencontohkan `if ($validator->fails())` pada validator manual. | Kegagalan validasi **benar-benar** diserahkan ke Laravel (422 otomatis). | `catch (ValidationException)`, cek `fails()`/`passes()`, membuat respons 422 sendiri. **Menunggu keputusan tim (EDGE-005):** validator dibuat tetapi tidak pernah dijalankan. | — |
+| LV-V04 | C | **Ya**: dokumentasi juga mencontohkan `if ($validator->fails())` pada validator manual. | Kegagalan validasi **benar-benar** diserahkan ke Laravel (422 otomatis). | `catch (ValidationException)`, cek `fails()`/`passes()`, membuat respons 422 sendiri. Validator yang dibuat tetapi tidak pernah dijalankan: **menunggu keputusan K-4.** | — |
 | LV-V05 | E | Tidak | Field opsional memakai `nullable`. | Field opsional tanpa `nullable`. | **Selalu N/A pada kontrak saat ini**, karena `spec.py` mewajibkan `required` untuk semua field. |
 | LV-I01 | E | Tidak | Data yang disimpan hanya berasal dari hasil `validate()`/`validated()`/`safe()`. | `create($request->all())`, assignment atribut dari input mentah, dan sejenisnya. | — |
 | LV-I02 | C | **Ya**: Laravel menyediakan banyak cara membaca input. | Setelah validasi, input mentah tidak dibaca lagi (kecuali argumen data `Validator::make`). | `$request->input()`, `all()`, `only()`, properti dinamis, `request()`, `$_POST`, dan sejenisnya. | — |
@@ -65,7 +65,7 @@ Satu controller dinilai terhadap **semua** aturan, bukan hanya aturan yang menja
 
 | ID | Dasar | Pilihan proyek | PATUH | MELANGGAR | N/A |
 | --- | --- | --- | --- | --- | --- |
-| LV-R01 | C | **Ya**: Laravel juga otomatis mengubah array/model/JsonResource menjadi JSON. | Setiap aksi punya `return`, dan **setiap** `return` adalah `response()->json(...)` atau `response()->noContent(...)`. | Tidak ada `return`; `return` lain (`response($x)`, `response()->status(...)`, array, model); `echo`/`print`/`json_encode`/`header()`. **Menunggu keputusan tim (SYN-020, SYN-024)**, lihat bagian 4. | — |
+| LV-R01 | C | **Ya**: Laravel juga otomatis mengubah array/model/JsonResource menjadi JSON. | Setiap aksi punya `return`, dan **setiap** `return` adalah `response()->json(...)` atau `response()->noContent(...)`. | Tidak ada `return`; `return` lain (`response($x)`, `response()->status(...)`, array, model); `echo`/`print`/`json_encode`/`header()`. Interaksi dengan aturan lain: **menunggu keputusan K-1–K-3**, lihat bagian 4. | — |
 | LV-R02 | C | Tidak | Tidak ada `exit`/`die`/`dd`/`dump`/`var_dump`/`print_r`/`var_export`. | Salah satunya ada. | — |
 | LV-R03 | E | Tidak | Tidak memanggil `env()`. | Memanggil `env()`. | — |
 
@@ -80,14 +80,19 @@ Satu controller dinilai terhadap **semua** aturan, bukan hanya aturan yang menja
 
 ## 4. Keputusan yang harus diambil tim sebelum pelabelan
 
-| No | Pertanyaan | Usulan (draf AI, belum disetujui) |
-| --- | --- | --- |
-| K-1 | **Satu kesalahan, satu aturan?** Apakah satu cacat hanya dihitung pada aturan yang paling tepat? | Ya. Contoh: method `index` yang hilang dihitung di LV-S04/S07 saja, bukan juga di LV-R01. |
-| K-2 | SYN-020: `return` yang benar setelah `dd()`. Patuh LV-R01? | COMPLIANT. `dd()` sudah dihitung di LV-R02. |
-| K-3 | SYN-024: `index` hilang, diganti `listing`. LV-R01 untuk method yang hilang? | COMPLIANT (mengikuti K-1). |
-| K-4 | EDGE-005: `Validator::make(...)` tanpa `validate()`. Melanggar LV-V04? | VIOLATED. Kegagalan validasi tidak pernah diserahkan ke Laravel. |
-| K-5 | Aturan berstatus "pilihan proyek" tetap wajib untuk LOLOS? | Ya (keputusan 4 Desember). Tetapi laporan Bab 5 memisahkan "melanggar ketentuan Laravel" dari "melanggar pilihan profil penelitian". |
-| K-6 | Rubrik ini dibekukan sebagai versi `rubrik-laravel-12-v3`, dan perubahan berikutnya menjadi versi baru? | Ya. Bekukan **sebelum** pelabelan dimulai. |
+Bagian ini sengaja **tidak** memuat contoh kasus korpus atau usulan jawaban. Usulan draf AI dan kasus pemicunya disimpan di `notulen-keputusan-rubrik-v3.md`, yang **tidak boleh** diberikan kepada penilai. Setelah rapat, hasil keputusan dimasukkan ke kriteria bagian 3 dan tabel ini diganti dengan status "diputuskan".
+
+| No | Pertanyaan |
+| --- | --- |
+| K-1 | Apakah satu cacat hanya dihitung pada aturan yang paling tepat? |
+| K-2 | `return` yang benar setelah pemanggilan debugging: bagaimana LV-R01 dinilai? |
+| K-3 | LV-R01 untuk method wajib yang hilang atau berganti nama? |
+| K-4 | Validator yang dibuat tetapi tidak pernah dijalankan: bagaimana LV-V04 dinilai? |
+| K-5 | Aturan berstatus pilihan proyek tetap wajib untuk LOLOS? |
+| K-6 | Pembekuan dan penomoran versi rubrik. |
+| K-7 | LV-S07: apakah return type termasuk kriteria? |
+| K-8 | Konfirmasi dasar LV-S02, LV-S03, LV-S06 (kontrak/pilihan proyek). |
+| K-9 | Cakupan sampel awal–akhir dan perlakuan `UNDETERMINED`/N/A dalam tabel perubahan. |
 
 ## 5. Prosedur penilaian independen (ringkas)
 

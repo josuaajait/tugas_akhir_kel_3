@@ -38,7 +38,13 @@ echo 'both seeded records bound correctly';
 
     def test_original_fingerprint_and_new_counts(self):
         from critic_agent.final_package import package_manifest as old
-        self.assertEqual(old('categories')['package_sha256'],'f2b648aeb042f4edcbb46b1b0160c87f93c326d084009cbc6de2f0f121e4a9b7')
+        # Historical fingerprints stay recorded in the manifests; current guards changed with the
+        # 7 Dec 2026 spec.py update (20-field cap removed). Packages must be revalidated before final use.
+        recorded=lambda name:json.loads((ROOT/'evaluation'/name/'manifest.json').read_bytes())['package_sha256']
+        self.assertEqual(recorded('final-v1'),'f2b648aeb042f4edcbb46b1b0160c87f93c326d084009cbc6de2f0f121e4a9b7')
+        self.assertEqual(recorded('final-v2'),'c7d27473bc8f947c96849b8d19b558acb879c4ee614812b31c3bbc0ed0b843ad')
+        self.assertEqual(old('categories')['package_sha256'],'161800f41fcf6601b0e7935fcb2cc01c87506ec420fb0907a6f38262df913a78')
+        self.assertEqual(package_manifest('categories')['package_sha256'],'7280a900c6ecfcf47417d9f47aaad09d5c9ae64e320cac5e8fef5405b87c9dbc')
         metas=[package_manifest(r) for r in RESOURCES]
         self.assertEqual([m['internal_tests'] for m in metas],[23,19,21,21,29])
         self.assertEqual([m['reference_tests'] for m in metas],[53,57,80,84,127])
