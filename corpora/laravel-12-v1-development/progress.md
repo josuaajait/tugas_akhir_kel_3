@@ -737,3 +737,91 @@ bukan hasil penelitian penilaian manusia yang sebenarnya.
 - Korpus held-out: TIDAK.
 
 Perangkat yang diimplementasikan merupakan infrastruktur persiapan. Implementasi ini tidak membuktikan akurasi deteksi independen maupun penyelesaian penilaian manusia.
+
+## T3.6 — Implementasi Evaluator Komponen Critic Agent
+
+### Status
+
+IMPLEMENTASI EVALUATOR EKSPLORATIF SELESAI — EVALUASI FINAL TERTUNDA
+
+### Tujuan
+
+Mengembangkan evaluator komponen yang dapat membandingkan hasil deteksi Critic Agent dengan label acuan pada tingkat aturan dan tingkat controller, tanpa memberikan label acuan kepada detektor.
+
+### File Implementasi
+
+- `tools/component_evaluator_v4.py`
+- `tools/test_component_evaluator_v4.py`
+- `tools/component_detector_adapter_v3.py`
+- `tools/test_component_code_evaluation.py`
+
+### Fitur yang Diimplementasikan
+
+- Normalisasi temuan detektor menjadi prediksi setiap aturan.
+- Pemisahan status COMPLIANT, VIOLATED, NOT_EVALUATED, dan ERROR.
+- Validasi kelengkapan matriks dan kesesuaian profil.
+- Penolakan pasangan anotasi duplikat.
+- Penghitungan confusion matrix.
+- Penghitungan precision, recall, FPR, F1-score, dan accuracy.
+- Penghitungan cakupan label acuan dan cakupan prediksi.
+- Pelaporan hasil berdasarkan aturan dan asal kasus.
+- Agregasi hasil pada tingkat controller.
+- Pemeriksaan kesesuaian pelanggaran acuan dengan pelanggaran yang terdeteksi.
+- Integrasi adapter dengan detektor Laravel v3 dan Laravel Pint.
+
+### Metode Evaluasi
+
+Pelanggaran aturan ditetapkan sebagai kelas positif. Confusion matrix eksploratif hanya mencakup pasangan yang mempunyai label acuan biner dan prediksi biner.
+
+Label NOT_APPLICABLE dan UNDETERMINED dikeluarkan dari confusion matrix dengan jumlah yang dicatat secara terpisah.
+
+Prediksi NOT_EVALUATED dan ERROR tidak dianggap sebagai True Negative. Seluruh pengecualian dan cakupan pemeriksaan dilaporkan.
+
+Metrik dengan penyebut nol dinyatakan sebagai N/A.
+
+Evaluasi tingkat controller menggunakan target eksploratif keberadaan minimal satu pelanggaran pada cakupan aturan yang ditentukan. Target tersebut belum menjadi kebijakan evaluasi final P-11.
+
+### Integrasi Detektor
+
+Adapter menggunakan profil `laravel-12-v3` tanpa mengubah implementasi ruleset historis.
+
+Status kepatuhan tidak ditetapkan hanya berdasarkan ketiadaan temuan. Adapter menggunakan pemetaan cakupan konservatif berdasarkan alur pemeriksaan detektor v3.
+
+Pemeriksaan bersyarat yang cakupan pelaksanaannya belum dapat dibuktikan tidak otomatis dianggap COMPLIANT.
+
+Laravel Pint dijalankan secara terpisah melalui lingkungan Docker. Controller kandidat tidak dieksekusi.
+
+### Hasil Pengujian
+
+| Kelompok pengujian | Lulus | Gagal |
+|---|---:|---:|
+| Tooling T3 sebelumnya | 92 | 0 |
+| Evaluator tingkat aturan | 14 | 0 |
+| Adapter dan evaluator tingkat kode | 12 | 0 |
+| Total | 118 | 0 |
+
+- Regression testing tooling T3: 118/118 PASS.
+- Smoke testing PHP dan detektor Laravel v3: PASS.
+- Smoke testing Laravel Pint: PASS.
+- Pengujian menggunakan fixture sintetis yang terpisah dari corpus penelitian.
+
+### Keterbatasan
+
+- Profil detektor Laravel v4 belum diimplementasikan.
+- Pemetaan cakupan detektor v3 masih konservatif dan belum menggantikan pencatatan status pemeriksaan eksplisit dari detektor.
+- Kebijakan evaluasi tingkat kode P-11 belum disahkan.
+- Pengujian perilaku dinamis belum termasuk dalam agregasi tingkat kode.
+- Penilaian manusia aktual belum dilakukan.
+- Ground truth final belum tersedia.
+- Corpus belum dibekukan.
+- Evaluasi sumatif belum dilakukan.
+- Hasil pengujian perangkat lunak bukan bukti akurasi deteksi penelitian.
+
+### Tahap Berikutnya
+
+Implementasi detektor Laravel v4, pencatatan status pemeriksaan eksplisit, pemisahan aturan wajib dan saran, serta integrasi hasil pemeriksaan dengan mekanisme evaluasi.
+
+- Pengujian evaluator tingkat aturan: 14/14 PASS (0,003 detik).
+- Pengujian adapter dan evaluator tingkat kode: 12/12 PASS (0,057 detik).
+- Regression testing tooling T3: 118/118 PASS (11,555 detik).
+- PHP 8.3.37 dan Laravel Pint: PASS pada smoke test.
