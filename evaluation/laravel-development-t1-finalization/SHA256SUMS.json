@@ -1,0 +1,52 @@
+{
+  "base_commit": "ada3478",
+  "date": "2026-12-07",
+  "file_count": 10,
+  "files": {
+    "README.md": {
+      "sha256": "a5bf8c97959ca79d8fd196fdaebf18ac290b246654651c32a88c3dc93eaccbde",
+      "size_bytes": 3983
+    },
+    "compatibility-report.md": {
+      "sha256": "a11ef90ae19905df0c8175266858e712992039fd115a688904e0e0852da68ba8",
+      "size_bytes": 14045
+    },
+    "environment-report.md": {
+      "sha256": "49fb23b08de2fe104445cfe720bffa8a3e6c5bb7187fc6724715ba88ab1640ef",
+      "size_bytes": 7316
+    },
+    "evidence/compatibility-evidence.zip": {
+      "sha256": "09a7b2620d7296dd36f3a4030b5c53958e0debc529b18535d2c7a0e5fb6a7ee3",
+      "size_bytes": 117387
+    },
+    "evidence/regression-evidence.zip": {
+      "sha256": "ea15821d4c2bc3542651fb0c52d6d00403616c496cd379012d43700dbaa1f4d2",
+      "size_bytes": 479675
+    },
+    "finalization-summary.md": {
+      "sha256": "80a31deeafb294346bcc0fca93072bff2e7dee23ae48036c61f1d73626fd9322",
+      "size_bytes": 8516
+    },
+    "fingerprint-investigation.md": {
+      "sha256": "dc41403e246fb87bee378b27f83dae1ea3cf159f1cd72222106f0cbe3cd3308f",
+      "size_bytes": 6416
+    },
+    "regression-report.md": {
+      "sha256": "0242909b8f492794b51ccb86f7fb70ef420072cb781755a91fcc419d9b950272",
+      "size_bytes": 12148
+    },
+    "tools/diagnose_t5_source_fingerprints.py": {
+      "sha256": "adf17b562d139ba927dae3faecd9011171da90724af5a091d76bb15990a88a31",
+      "size_bytes": 6040
+    },
+    "tools/investigate_run_provenance.py": {
+      "sha256": "cb83d004b0482938742c3cc7f04f8ece6080cbb2d6a2f7fcd6a83724844e739b",
+      "size_bytes": 15049
+    }
+  },
+  "hash_algorithm": "SHA-256",
+  "manifest_self_excluded": true,
+  "package": "laravel-development-t1-finalization",
+  "schema_version": "1.0",
+  "status": "COMPLETED_WITH_LIMITATIONS"
+}
