@@ -521,3 +521,119 @@ The corpus remains unfrozen and is restricted to exploratory development use.
 No new Critic Agent predictions or dynamic candidate execution were performed during reference reconciliation.
 
 The local research artifacts remain outside Git and require separate backup. Committing the tooling and documenting checksums does not back up the evidence files.
+
+## T3.3 — Approved Rubric Interpretation Reconciliation
+
+### Status
+
+COMPLETED_EXPLORATORY_ONLY
+
+### Objective
+
+Apply three approved rule interpretations from the frozen Laravel v4 human evaluation rubric to the existing reconciled development annotations without modifying historical corpus files, annotations, or reference evidence.
+
+### Implementation
+
+New tooling:
+
+- `tools/apply_approved_interpretations.py`
+- `tools/test_approved_interpretations.py`
+
+The implementation validates frozen rubric fingerprints, verifies historical evidence checksums, checks annotation matrix completeness, applies approved interpretations, preserves source annotations, records label changes, and prevents output overwrite.
+
+### Approved Rubric
+
+- Profile: `laravel-12-v4`
+- Meeting date: 2026-12-07
+- Freeze commit: `ec64f0c`
+- Rubric SHA-256: `df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1`
+- Decision record SHA-256: `cd00fae7625a59ea24f835a8d15a1fe043dd3032c40cea3ba3b16677f9a03613`
+
+### Applied Decisions
+
+| Case ID | Rule ID | Previous label | Updated label | Decision |
+| --- | --- | --- | --- | --- |
+| SYN-020 | LV-R01 | UNDETERMINED | COMPLIANT | DEC-T2-005 / K-2 |
+| SYN-024 | LV-R01 | UNDETERMINED | COMPLIANT | DEC-T2-006 / K-3 |
+| EDGE-005 | LV-V04 | UNDETERMINED | COMPLIANT | DEC-T2-009 / K-4 / T3.2 |
+
+The ineffective validation defect in EDGE-005 remains attributed to LV-V01. The same defect is not counted again under LV-V04.
+
+### Annotation Results
+
+| Label | Previous | Updated |
+| --- | ---: | ---: |
+| COMPLIANT | 846 | 849 |
+| VIOLATED | 68 | 68 |
+| NOT_APPLICABLE | 53 | 53 |
+| UNDETERMINED | 23 | 20 |
+| Total | 990 | 990 |
+
+- Controllers: 45
+- Rules: 22
+- Applied interpretations: 3/3
+- Changed labels: 3
+- Unchanged labels: 987
+- Binary labels: 917/990 (92.63%)
+- Applicable binary coverage: 917/937 (97.87%)
+- Remaining undetermined labels: 20
+- All remaining undetermined labels belong to SYN-023, which contains invalid PHP syntax.
+
+### Testing Results
+
+| Test module | Passed | Failed |
+| --- | ---: | ---: |
+| AI annotation importer | 10 | 0 |
+| Human annotation importer | 8 | 0 |
+| Approved interpretations | 13 | 0 |
+| PHP lint verifier | 10 | 0 |
+| Laravel Pint verifier | 12 | 0 |
+| Reference reconciliation | 12 | 0 |
+| Total | 65 | 0 |
+
+- New test suite: 13/13 PASS, 3.066 seconds.
+- Complete T3 regression suite: 65/65 PASS, 5.423 seconds.
+- Historical evidence integrity: PASS.
+- Output checksum verification: 4/4 PASS.
+- Overwrite protection: PASS.
+- Input preservation: PASS.
+- False human-review attribution rejection: PASS.
+
+### Output Artifacts
+
+Output directory:
+
+`work/laravel-t3-review/reference-verification/approved-interpretations-v4/`
+
+| Artifact | SHA-256 |
+| --- | --- |
+| updated-labels.json | `c0557baa051585447793e2181191f9bfdacd31619abcf9f71380193af97aaccd` |
+| applied-decisions.json | `2ffde7799573b36f8ce848cc925cf2df952dcf1c43fb47019a286bc882798c99` |
+| unresolved-labels.json | `7810b559627433aedf0d2fb9cb673ef15608955b93921406531494ff2d69be90` |
+| interpretation-manifest.json | `cbec8e0466cf0effe7ebda86e88b230cbeddf0754c83140e6ecf0283ab00da07` |
+
+All four artifact fingerprints were independently verified against the generated `SHA256SUMS.json` using PowerShell Get-FileHash.
+
+### Methodological Limitations
+
+- The approved interpretation stage only applies three specific rule decisions.
+- The remaining labels have not undergone a comprehensive reassessment against the frozen v4 rubric.
+- Human-reviewed annotation pairs: 0/990.
+- Independent blind annotation: NO.
+- Independent detection accuracy evidence: NO.
+- Critic predictions used for annotation: NO.
+- Final ground truth established: NO.
+- Corpus frozen: NO.
+- Held-out corpus: NO.
+- Full v4 detector implementation: pending.
+- Final evaluation aggregation policy (P-11): pending.
+- Six historical fingerprint-related failures outside the T3 tooling suite remain unresolved.
+- Output artifacts stored outside Git require separate backup.
+
+Binary label coverage describes annotation availability, not Critic Agent detection accuracy. The results must be treated as formative development evidence.
+
+### Next Stage
+
+T3.4 — Independent human review.
+
+Prepare a review process bound to the frozen Laravel v4 rubric, preserve reviewer independence, record prior exposure, collect separate annotations, and reconcile disagreements before finalizing ground truth. Historical AI annotations and approved interpretation outputs must not be disclosed to independent reviewers before their initial annotations are locked.
