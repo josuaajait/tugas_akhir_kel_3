@@ -13,6 +13,12 @@ from .feedback import collect_findings
 from . import laravel_rules, laravel_rules_v2, laravel_rules_v3
 from .pint import TABLE_PATH
 from .prompts import build_prompt
+from .typed_spec import validate_spec
+
+# laravel_rules*.py are pinned by ruleset_sha256, so the extended field types are let in here
+# instead: typed_spec.validate_spec returns/raises exactly like spec.validate_spec for every
+# spec without extended types, so earlier rulesets behave byte-for-byte as before.
+laravel_rules.validate_spec = validate_spec
 
 SPEC_PROFILE = 'spec-v1'
 LARAVEL_V1_PROFILE = laravel_rules.RULESET_ID

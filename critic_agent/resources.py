@@ -1,6 +1,6 @@
 """Bounded spec-driven development harnesses. Final evaluation stays separate."""
 import copy
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
@@ -10,12 +10,17 @@ from uuid import uuid4
 
 from .process import bounded_run
 from .sandbox import DockerRunner, SandboxError
-from .spec import field_bounds as _bounds, validate_spec, SpecError
+from .spec import validate_spec, SpecError
 
 ROOT = Path(__file__).resolve().parents[1]
 LABEL = 'org.critic.resource-contract-sha256'
 ROLES = ('new', 'target', 'other', 'updated', 'missing')
 RESERVED = set('abstract and array as bool break callable case catch class clone const continue declare default die do echo else elseif empty enddeclare endfor endforeach endif endswitch endwhile enum eval exit extends false final finally float fn for foreach function global goto if implements include include_once instanceof insteadof int interface isset iterable list match mixed namespace never new null object or parent print private protected public readonly require require_once return self static string switch throw trait true try unset use var void while xor yield'.split())
+
+
+def _bounds(field):
+    return {rule.split(':')[0]: int(rule.split(':')[1]) for rule in field['rules']
+            if rule.startswith(('min:', 'max:'))}
 
 
 def validate_resource_spec(spec):
@@ -24,67 +29,15 @@ def validate_resource_spec(spec):
         raise SpecError('Nama class berbenturan dengan scaffold atau keyword PHP.')
     if spec['resource'] == 'migrations' or spec['resource'].startswith('sqlite_'):
         raise SpecError('Nama tabel dicadangkan untuk migration/SQLite.')
-    if all('nullable' in field['rules'] for field in spec['fields']):
-        raise SpecError('Minimal satu kolom harus wajib diisi (nullable false).')
     for field in spec['fields']:
-        bounds, kind, name = _bounds(field), field['type'], field['name']
-        unique = any(rule.startswith('unique:') for rule in field['rules'])
-        if kind == 'string':
+        bounds = _bounds(field)
+        if field['type'] == 'string':
             if any(value > 256 for value in bounds.values()) or bounds.get('max', 256) < 1:
-                raise SpecError(f"{name}: harness mendukung panjang string valid 1–256; batas ini tidak didukung.")
-        elif unique and kind == 'enum' and len(bounds['in']) < len(ROLES):
-            raise SpecError(f"{name}: unique memerlukan domain minimal lima nilai untuk fixture.")
-        elif unique and 'min' in bounds and 'max' in bounds:
-            if kind == 'date':
-                span = (date.fromisoformat(bounds['max'])-date.fromisoformat(bounds['min'])).days+1
-            else:
-                span = bounds['max']-bounds['min']+1
-            if span < len(ROLES):
-                raise SpecError(f"{name}: unique memerlukan domain minimal lima nilai untuk fixture.")
+                raise SpecError(f"{field['name']}: harness mendukung panjang string valid 1–256; batas ini tidak didukung.")
+        elif any(rule.startswith('unique:') for rule in field['rules']):
+            if 'min' in bounds and 'max' in bounds and bounds['max']-bounds['min']+1 < len(ROLES):
+                raise SpecError(f"{field['name']}: unique memerlukan domain minimal lima nilai untuk fixture.")
     return spec
-
-
-def _fixture(field, index):
-    """Valid, role-distinct value; unique fields get five distinct values (checked above)."""
-    kind, bounds = field['type'], _bounds(field)
-    if kind == 'string':
-        length = max(1, bounds.get('min', 1), min(12, bounds.get('max', 256)))
-        return chr(97+index)+'x'*(length-1)
-    if kind == 'integer':
-        low = bounds.get('min', min(-10, bounds.get('max', 14)-4))
-        high = bounds.get('max', max(14, low+4))
-        start = max(low, min(10, high-4))
-        return low+(start-low+index) % (high-low+1)
-    if kind == 'decimal':
-        low = bounds.get('min', min(0.0, bounds.get('max', 100.0)-100))
-        high = bounds.get('max', low+100)
-        return min(high, max(low, round(low+(high-low)*(index+1)/(len(ROLES)+1), 2)))+0.0
-    if kind == 'boolean':
-        return index in (0, 2, 3)
-    if kind == 'date':
-        low = date.fromisoformat(bounds['min']) if 'min' in bounds else \
-            date.fromisoformat(bounds.get('max', '2024-02-01'))-timedelta(days=31)
-        span = (date.fromisoformat(bounds['max'])-low).days if 'max' in bounds else 365
-        return (low+timedelta(days=(min(10, max(0, span-4))+index) % (span+1))).isoformat()
-    if kind == 'email':
-        return chr(97+index)+'@example.com'
-    return bounds['in'][index % len(bounds['in'])]
-
-
-def _outside(field, label, value):
-    """Value just outside a min/max bound, or None when no such request value exists."""
-    kind, step = field['type'], -1 if label == 'min' else 1
-    if kind == 'string':
-        # '' becomes null: rejected by required, accepted by nullable.
-        length = value+step
-        return None if length < 0 or (length == 0 and 'nullable' in field['rules']) else 'z'*length
-    if kind == 'date':
-        return (date.fromisoformat(value)+timedelta(days=step)).isoformat()
-    return value+step
-
-
-INVALID = {'string': ['bad'], 'integer': 'not-an-integer', 'decimal': 'bukan-angka',
-           'boolean': 'bukan-boolean', 'date': 'bukan-tanggal', 'email': 'bukan-email'}
 
 
 def resource_contract(spec):
@@ -92,25 +45,34 @@ def resource_contract(spec):
     spec = copy.deepcopy(spec)
     fixtures = {role: {} for role in ROLES}
     for field in spec['fields']:
+        name, bounds = field['name'], _bounds(field)
         for index, role in enumerate(ROLES):
-            fixtures[role][field['name']] = _fixture(field, index)
+            if field['type'] == 'string':
+                length = max(1, bounds.get('min', 1), min(12, bounds.get('max', 256)))
+                value = chr(97+index)+'x'*(length-1)
+            else:
+                low = bounds.get('min', min(-10, bounds.get('max', 14)-4))
+                high = bounds.get('max', max(14, low+4))
+                start = max(low, min(10, high-4))
+                value = low+(start-low+index) % (high-low+1)
+            fixtures[role][name] = value
     invalid, valid = [], [{'name': 'base', 'payload': fixtures['new']}]
     for field in spec['fields']:
         name, bounds, string = field['name'], _bounds(field), field['type'] == 'string'
-        values = bounds.pop('in', [])
-        wrong = 'bukan_pilihan'
-        while wrong in values:
-            wrong += 'x'
-        variants = [('type', INVALID.get(field['type'], wrong))]
+        variants = [('type', ['bad'] if string else 'not-an-integer')]
         for label, value in bounds.items():
+            if string:
+                # required forbids an empty value even if min:0 was declared.
+                if label == 'min' and value == 0:
+                    continue
+                boundary = 'z'*value
+                outside = 'z'*(value-1 if label == 'min' else value+1)
+            else:
+                boundary = value
+                outside = value-1 if label == 'min' else value+1
             if not string or value > 0:
-                boundary = 'z'*value if string else value
                 valid.append({'name': name+'_'+label, 'payload': dict(fixtures['new'], **{name: boundary})})
-            outside = _outside(field, label, value)
-            if outside is not None:
-                variants.append((label, outside))
-        if 'nullable' in field['rules']:
-            valid.append({'name': name+'_null', 'payload': dict(fixtures['new'], **{name: None})})
+            variants.append((label, outside))
         if any(rule.startswith('unique:') for rule in field['rules']):
             variants.append(('unique', fixtures['other'][name]))
         invalid.extend({'name': name+'_'+label, 'field': name,
@@ -120,15 +82,10 @@ def resource_contract(spec):
     for path in paths:
         digest.update(path.relative_to(ROOT).as_posix().encode()+b'\0')
         digest.update(path.read_text(encoding='utf-8').replace('\r\n', '\n').encode()+b'\0')
-    required = sum('required' in field['rules'] for field in spec['fields'])
-    return {'spec': spec, 'fixtures': fixtures, 'internal_tests': 8+2*required,
+    return {'spec': spec, 'fixtures': fixtures, 'internal_tests': 8+2*len(spec['fields']),
             'readiness_tests': 2*len(invalid)+len(valid)+1,
             'readiness_invalid': invalid, 'readiness_valid': valid,
             'contract_sha256': digest.hexdigest(), 'stage': 'development'}
-
-
-CASTS = {'integer': 'integer', 'decimal': 'float', 'boolean': 'boolean'}
-COLUMNS = {'integer': 'integer', 'decimal': 'decimal', 'boolean': 'boolean', 'date': 'date'}
 
 
 def _php(value):
@@ -183,15 +140,12 @@ class {model} extends \\Illuminate\\Database\\Eloquent\\Model
 {{
     protected $table = {_php(table)};
     protected $fillable = {_php([field['name'] for field in fields])};
-    protected $casts = {_php({field['name']: CASTS[field['type']] for field in fields if field['type'] in CASTS})};
+    protected $casts = {_php({field['name']: 'integer' for field in fields if field['type'] == 'integer'})};
 }}
 '''
     columns = []
     for field in fields:
-        expression = f"$table->{COLUMNS.get(field['type'], 'text')}({_php(field['name'])}"+(
-            ', 15, 2)' if field['type'] == 'decimal' else ')')
-        if 'nullable' in field['rules']:
-            expression += '->nullable()'
+        expression = f"$table->{'text' if field['type'] == 'string' else 'integer'}({_php(field['name'])})"
         if any(rule.startswith('unique:') for rule in field['rules']):
             expression += '->unique()'
         columns.append(expression+';')

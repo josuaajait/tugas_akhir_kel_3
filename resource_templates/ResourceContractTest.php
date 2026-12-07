@@ -70,7 +70,6 @@ class ResourceContractTest extends TestCase
         $cases = [];
         foreach (['store', 'update'] as $operation) {
             foreach (self::contract()['spec']['fields'] as $field) {
-                if (in_array('nullable', $field['rules'], true)) continue;
                 $cases[$operation.'_'.$field['name']] = [$operation, $field['name']];
             }
         }

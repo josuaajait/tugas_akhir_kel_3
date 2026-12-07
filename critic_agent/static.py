@@ -2,7 +2,7 @@
 import json
 import re
 import subprocess
-from .spec import validate_spec
+from .typed_spec import validate_spec
 
 
 class StaticEnvironmentError(RuntimeError):

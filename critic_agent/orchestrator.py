@@ -13,9 +13,9 @@ from .generation import extract_php, ExtractionError
 from .ollama import ModelError
 from .prompts import build_prompt
 from .sandbox import SandboxError, validate_products_contract
-from .spec import load_spec
+from .typed_spec import load_spec
 from .static import analyze, StaticEnvironmentError
-from .resources import resource_contract
+from .typed_resources import resource_contract
 from .provenance import model_request, run_provenance
 from .console import progress, notice
 from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, ANALYZERS, PROFILES, build_prompt_laravel,

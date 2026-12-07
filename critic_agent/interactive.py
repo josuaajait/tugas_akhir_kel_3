@@ -18,7 +18,7 @@ from .doctor import doctor
 from .ollama import OllamaClient
 from .orchestrator import run_resource
 from .process import bounded_run, OutputLimitError
-from .resources import build_resource, ResourceDockerRunner
+from .typed_resources import build_resource, ResourceDockerRunner
 from .sandbox import SandboxError
 from .spec import SpecError
 from .spec_input import (GUIDE, SCHEMA, SCHEMA_NAME, SpecProblems,

@@ -6,7 +6,7 @@ import math
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .spec import load_spec
+from .typed_spec import load_spec
 
 
 def sha256_file(path: Path) -> str:

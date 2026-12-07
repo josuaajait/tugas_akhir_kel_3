@@ -10,12 +10,13 @@ from .doctor import doctor
 from .generation import generate
 from .ollama import OllamaClient
 from .prompts import build_prompt
-from .spec import load_spec, SpecError
+from .typed_spec import load_spec, SpecError
 from .static import analyze, StaticEnvironmentError
 from .sandbox import DockerRunner, SandboxError, validate_products_contract
 from .orchestrator import run_products, run_resource
 from .reference import PRODUCTS_REFERENCE_IMAGES, ReferenceDockerRunner, evaluate_products, reference_suite_hash
-from .resources import ResourceDockerRunner, _canonical_image_name, build_resource
+from .resources import _canonical_image_name
+from .typed_resources import ResourceDockerRunner, build_resource, is_legacy
 from .resource_reference import ResourceReferenceRunner, build_resource_reference, evaluate_resource
 
 from .pilot import create_pilot_manifest
@@ -342,6 +343,8 @@ def _main(argv, console) -> int:
 
         if args.command == 'readiness-v3':
             spec = load_spec(args.spec)
+            if not is_legacy(spec):
+                raise SpecError('readiness-v3 baru mendukung kolom string/integer wajib.')
             if args.print_controller:
                 print(render_controller(spec), end='')
                 return 0

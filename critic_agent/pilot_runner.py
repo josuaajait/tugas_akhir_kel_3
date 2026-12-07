@@ -3,10 +3,10 @@ import json
 import re
 from pathlib import Path
 
-from .spec import load_spec
+from .typed_spec import load_spec
 from .ollama import OllamaClient
 from .orchestrator import run_products, run_resource
-from .resources import ResourceDockerRunner, resource_contract
+from .typed_resources import ResourceDockerRunner, resource_contract
 from .sandbox import DockerRunner, validate_products_contract
 
 def validate_pilot_manifest(manifest_path):

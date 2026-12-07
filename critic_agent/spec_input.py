@@ -11,8 +11,8 @@ import json
 from json.decoder import scanstring
 import re
 
-from .resources import validate_resource_spec
-from .spec import ENUM_VALUE, MARKERS, OPERATIONS, TYPES, SpecError, field_bounds
+from .typed_resources import validate_resource_spec
+from .typed_spec import ENUM_VALUE, MARKERS, OPERATIONS, TYPES, SpecError, field_bounds
 
 SCHEMA_NAME = 'spesifikasi.schema.json'
 TABLE_KEYS = ('$schema', 'table', 'model_name', 'controller_name', 'fields')

@@ -84,8 +84,6 @@ UPDATE_RULES
 def control_catalog(resource):
     meta = package_manifest(resource)
     spec = meta['spec']
-    if any(field['type'] not in ('string', 'integer') for field in spec['fields']):
-        raise ValueError('Kontrol final baru mendukung field string dan integer.')
     base = _source(spec)
     rows = traceability(resource)
     cases = {r['case_id']: r for r in rows}
