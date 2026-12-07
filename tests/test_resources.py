@@ -58,6 +58,80 @@ class ResourceTemplateTests(unittest.TestCase):
             self.assertEqual(len(set(values)), 5)
             self.assertTrue(all(value >= 1000000 if rule.startswith('min') else value <= -1000000 for value in values))
 
+    def test_new_types_get_valid_fixtures_cases_casts_and_columns(self):
+        spec = copy.deepcopy(BOOKS)
+        spec['fields'] += [
+            {'name': 'price', 'type': 'decimal', 'rules': ['nullable', 'numeric', 'min:0', 'max:99.5', 'unique:books,price']},
+            {'name': 'active', 'type': 'boolean', 'rules': ['required', 'boolean']},
+            {'name': 'born', 'type': 'date', 'rules': ['required', 'date_format:Y-m-d', 'after_or_equal:2020-01-01',
+                                                       'before_or_equal:2020-01-05', 'unique:books,born']},
+            {'name': 'mail', 'type': 'email', 'rules': ['required', 'email', 'unique:books,mail']},
+            {'name': 'status', 'type': 'enum', 'rules': ['required', 'in:a,b,c,d,e', 'unique:books,status']}]
+        from critic_agent import typed_resources as typed
+        contract = typed.resource_contract(spec)
+        fixtures = contract['fixtures'].values()
+        for field in ('price', 'born', 'mail', 'status'):
+            self.assertEqual(len({body[field] for body in fixtures}), 5, field)
+        self.assertTrue(all(isinstance(b['price'], (int, float)) and 0 <= b['price'] <= 99.5 for b in fixtures))
+        self.assertTrue(all('2020-01-01' <= b['born'] <= '2020-01-05' and b['status'] in 'abcde' for b in fixtures))
+        self.assertEqual(contract['internal_tests'], 9+2*6)  # typed template adds the optional-fields test; price is nullable
+        invalid = {case['name']: case['payload'][case['field']] for case in contract['readiness_invalid']}
+        self.assertEqual((invalid['price_min'], invalid['price_max'], invalid['born_min'], invalid['born_max']),
+                         (-1, 100.5, '2019-12-31', '2020-01-06'))
+        self.assertEqual((invalid['active_type'], invalid['status_type']), ('bukan-boolean', 'bukan_pilihan'))
+        self.assertIn('price_null', [case['name'] for case in contract['readiness_valid']])
+        files = typed.render_resource(spec)
+        self.assertIn("'price' => 'float', 'active' => 'boolean'", files['app/Models/Book.php'])
+        migration = files['database/migrations/2026_11_04_000000_create_resource.php']
+        for column in ("$table->decimal('price', 15, 2)->nullable()->unique();", "$table->boolean('active');",
+                       "$table->date('born')->unique();", "$table->text('mail')->unique();"):
+            self.assertIn(column, migration)
+        for rules in (['required', 'boolean', 'unique:books,active'], ['required', 'in:a,b', 'unique:books,status']):
+            bad = copy.deepcopy(BOOKS)
+            bad['fields'].append({'name': rules[-1].split(',')[1], 'type': 'boolean' if 'boolean' in rules else 'enum',
+                                  'rules': rules})
+            with self.assertRaises(SpecError):
+                typed.validate_resource_spec(bad)
+        controller = files['app/Http/Controllers/BookController.php']
+        self.assertIn("'price' => ['nullable', 'numeric', 'min:0', 'max:99.5', 'unique:books,price']", controller)
+        self.assertIn("Rule::unique('books', 'born')->ignore($record)", controller)
+        self.assertIn("in_array('required'", files['tests/Feature/ResourceContractTest.php'])
+
+    def test_custom_key_password_default_and_format_harness(self):
+        from critic_agent import typed_resources as typed
+        spec = {**copy.deepcopy(BOOKS), 'resource': 'students', 'model': 'Student', 'controller': 'StudentController',
+                'primary_key': 'nim', 'fields': [
+                    {'name': 'nim', 'type': 'string', 'rules': ['required', 'string', 'regex:/^[0-9]+$/', 'min:7', 'max:7',
+                                                                'unique:students,nim']},
+                    {'name': 'kode', 'type': 'string', 'rules': ['required', 'string', 'regex:/^[^a-z]+$/', 'max:4']},
+                    {'name': 'sandi', 'type': 'password', 'rules': ['required', 'string', 'min:8']},
+                    {'name': 'aktif', 'type': 'boolean', 'rules': ['nullable', 'boolean'], 'default': True}]}
+        contract = typed.resource_contract(spec)
+        self.assertEqual((contract['key'], contract['hidden'], contract['defaults']), ('nim', ['sandi'], {'aktif': True}))
+        nims = [body['nim'] for body in contract['fixtures'].values()]
+        self.assertEqual(nims, ['1000000', '2000000', '3000000', '4000000', '5000000'])
+        invalid = {case['name']: case['payload'][case['field']] for case in contract['readiness_invalid']}
+        self.assertEqual((invalid['nim_format'], invalid['kode_format'], invalid['nim_max']), ('a000000', 'aXXX', '99999999'))
+        files = typed.render_resource(spec)
+        model = files['app/Models/Student.php']
+        for line in ("protected $primaryKey = 'nim';", 'public $incrementing = false;', "protected $keyType = 'string';",
+                     "protected $hidden = ['sandi'];", "protected $attributes = ['aktif' => true];"):
+            self.assertIn(line, model)
+        migration = files['database/migrations/2026_11_04_000000_create_resource.php']
+        self.assertNotIn('$table->id();', migration)
+        self.assertIn("$table->string('nim', 7)->primary();", migration)
+        self.assertIn("$table->boolean('aktif')->nullable()->default(true);", migration)
+        controller = files['app/Http/Controllers/StudentController.php']
+        self.assertEqual(controller.count("Hash::make($body[$field])"), 2)
+        self.assertIn("Rule::unique('students', 'nim')->ignore($record)", controller)
+        self.assertIn('function key()', files['tests/Support/ResourceFixtures.php'])
+
+    def test_legacy_specs_keep_resources_py_output(self):
+        from critic_agent import resources, typed_resources as typed
+        self.assertTrue(typed.is_legacy(BOOKS))
+        self.assertEqual(typed.resource_contract(BOOKS), resources.resource_contract(BOOKS))
+        self.assertEqual(typed.render_resource(BOOKS), resources.render_resource(BOOKS))
+
     def test_unsupported_fixture_domains_rejected(self):
         for rules, index in [(['required', 'string', 'max:0'], 0),
                              (['required', 'string', 'min:257'], 0),

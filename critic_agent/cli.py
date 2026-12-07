@@ -10,12 +10,13 @@ from .doctor import doctor
 from .generation import generate
 from .ollama import OllamaClient
 from .prompts import build_prompt
-from .spec import load_spec, SpecError
+from .typed_spec import load_spec, SpecError
 from .static import analyze, StaticEnvironmentError
 from .sandbox import DockerRunner, SandboxError, validate_products_contract
 from .orchestrator import run_products, run_resource
 from .reference import PRODUCTS_REFERENCE_IMAGES, ReferenceDockerRunner, evaluate_products, reference_suite_hash
-from .resources import ResourceDockerRunner, _canonical_image_name, build_resource
+from .resources import _canonical_image_name
+from .typed_resources import ResourceDockerRunner, build_resource, is_legacy
 from .resource_reference import ResourceReferenceRunner, build_resource_reference, evaluate_resource
 
 from .pilot import create_pilot_manifest
@@ -26,7 +27,8 @@ from .freeze_draft import check_draft, prepare_project_draft
 from .component_corpus import prepare_development_corpus, load_corpus
 from .component_evaluation import run_components, collect_component_evidence
 from .component_report import component_report
-from .interactive import start_interactive
+from .interactive import open_in_editor, start_interactive, watch_file
+from .spec_input import EXAMPLE, build_template
 from .ab import run_ab
 from .console import Console, current_console
 from .final_validation import validate_final
@@ -35,9 +37,9 @@ from .ab_protocol import check_protocol, execute_protocol_pair
 from .ab_final import run_synthetic_pair
 from .ab_report import ab_report
 from .eval_registry import VERSIONS,get_validation_api
-from .laravel_profile import PROFILES, LARAVEL_PROFILE, build_prompt_laravel
-from .laravel_rules import analyze_laravel
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES, ANALYZERS, build_prompt_laravel
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE, build_pint_image
+from .readiness_v3 import render_controller, verify_readiness
 
 
 def emit(value):
@@ -98,7 +100,10 @@ def _main(argv, console) -> int:
     final.add_argument('--base-image', default='critic-laravel:dev')
     final.add_argument('--timeout', type=float, default=120)
     final.add_argument('--build-timeout', type=float, default=600)
-    start = sub.add_parser('start', help='Tanya spesifikasi CRUD, siapkan Docker, lalu jalankan self-debugging.')
+    start = sub.add_parser('start', help='Isi spesifikasi CRUD di file JSON berpanduan, siapkan Docker, lalu jalankan self-debugging.')
+    start.add_argument('--spec-file', type=Path, default=None,
+                       help='Pakai file spesifikasi (JSON/JSONC) yang sudah ada, bukan template baru.')
+    start.add_argument('--no-editor', action='store_true', help='Jangan membuka editor otomatis.')
     start.add_argument('--output', type=Path, default=Path('runs'))
     start.add_argument('--model', default='qwen2.5:7b-instruct')
     start.add_argument('--temperature', type=float, default=0.2)
@@ -107,8 +112,24 @@ def _main(argv, console) -> int:
     start.add_argument('--test-timeout', type=float, default=120)
     start.add_argument('--build-timeout', type=float, default=600)
     start.add_argument('--max-revisions', type=int, choices=range(4), default=3)
+    start.add_argument('--db', choices=('sqlite', 'mysql'), default='sqlite',
+                       help='Database test: sqlite (default, jalur yang di-hash) atau mysql (server MariaDB di dalam container).')
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                       help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+                       help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
+    spec_help = sub.add_parser('spec', help='Tampilkan template kosong atau contoh terisi untuk start.')
+    spec_choice = spec_help.add_mutually_exclusive_group()
+    spec_choice.add_argument('--contoh', action='store_true', help='Contoh yang sudah terisi (hanya dibaca).')
+    spec_choice.add_argument('--template', action='store_true', help='Template kosong berpanduan (default).')
+    spec_help.add_argument('--kolom', type=int, default=1, help='Jumlah blok kolom pada template.')
+    ready3 = sub.add_parser('readiness-v3', help='Bangun dan periksa controller kesiapan v3 yang patuh standar Laravel (aturan, Pint, test kesiapan).')
+    ready3.add_argument('spec', type=Path)
+    ready3.add_argument('--base-image', default=None, help='Default: critic-laravel:dev (products) atau critic-resource-<resource>:dev.')
+    ready3.add_argument('--image', default=None, help='Default: <base>-readiness-v3:dev.')
+    ready3.add_argument('--pint-image', default=PINT_IMAGE)
+    ready3.add_argument('--timeout', type=float, default=600)
+    ready3.add_argument('--test-timeout', type=float, default=120)
+    ready3.add_argument('--output', type=Path, default=Path('builds/readiness-v3'))
+    ready3.add_argument('--print-controller', action='store_true', help='Hanya cetak controller v3, tanpa Docker.')
     pint_build = sub.add_parser('pint-build', help='Bangun image Laravel Pint terkunci untuk aturan LV-G01.')
     pint_build.add_argument('--image', default=PINT_IMAGE)
     pint_build.add_argument('--timeout', type=float, default=600)
@@ -225,7 +246,7 @@ def _main(argv, console) -> int:
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                      help='laravel-12-v1: LOLOS = sesuai spesifikasi dan standar Laravel; spec-v1: perilaku lama.')
+                      help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)
@@ -247,6 +268,9 @@ def _main(argv, console) -> int:
         child.add_argument('--image', default='critic-laravel:dev')
         child.add_argument('--timeout', type=float, default=600 if name == 'harness-build' else 120)
         child.add_argument('--output', type=Path, default=Path('runs/harness'))
+        if name == 'harness-build':
+            child.add_argument('--db', choices=('sqlite', 'mysql'), default='sqlite',
+                               help='mysql: bangun harness/mysql di atas critic-laravel:dev (default tag critic-laravel-mysql:dev).')
         if name == 'check-products':
             child.add_argument('spec', type=Path)
             child.add_argument('code', type=Path)
@@ -275,6 +299,9 @@ def _main(argv, console) -> int:
                                   help='Matikan warna ANSI; juga menghormati NO_COLOR.')
     args = parser.parse_args(argv)
     console.configure(getattr(args, 'output_format', 'auto'), getattr(args, 'no_color', False))
+    if args.command == 'spec':
+        print(EXAMPLE if args.contoh else build_template(args.kolom), end='')
+        return 0
     if args.command != 'prompt':
         console.header(args.command)
     if args.command not in ('start', 'prompt', 'validate', 'pilot-plan', 'pilot-metadata',
@@ -310,11 +337,27 @@ def _main(argv, console) -> int:
             result = start_interactive(args.output, model=args.model, temperature=args.temperature,
                                        seed=args.seed, timeout=args.timeout, test_timeout=args.test_timeout,
                                        build_timeout=args.build_timeout, max_revisions=args.max_revisions,
-                                       profile=args.profile)
+                                       profile=args.profile, spec_file=args.spec_file,
+                                       open_file=None if args.no_editor or not sys.stdin.isatty() else open_in_editor,
+                                       wait=watch_file if sys.stdin.isatty() else None,
+                                       precheck=sys.stdin.isatty(), database=args.db)
             if result.get('run_directory') and result['status'] != 'CANCELLED':
                 result.update(loop_summary(Path(result['run_directory'])))
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3, 'CANCELLED': 130}[result['status']]
+
+        if args.command == 'readiness-v3':
+            spec = load_spec(args.spec)
+            if not is_legacy(spec):
+                raise SpecError('readiness-v3 baru mendukung kolom string/integer wajib.')
+            if args.print_controller:
+                print(render_controller(spec), end='')
+                return 0
+            console.stop()
+            _, result = verify_readiness(spec, args.output, base_image=args.base_image, image=args.image,
+                                         pint_image=args.pint_image, timeout=args.timeout, test_timeout=args.test_timeout)
+            emit(result)
+            return {'READY': 0, 'NOT_READY': 1}.get(result['status'], 3)
 
         if args.command == 'pint-build':
             console.stop()
@@ -503,18 +546,22 @@ def _main(argv, console) -> int:
                 runner = DockerRunner(image=args.image or 'critic-laravel:dev', output_root=args.output/'harness', timeout=args.test_timeout)
                 run = run_products
             style = (PintRunner(image=args.pint_image, output_root=args.output/'pint', timeout=args.test_timeout)
-                     if args.profile == LARAVEL_PROFILE else None)
+                     if args.profile in LARAVEL_PROFILES else None)
             folder = run(spec, args.output, client, runner, initial_run=args.initial_run,
                          max_revisions=args.max_revisions, profile=args.profile, style_runner=style)
             result = loop_summary(folder)
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3}[result['status']]
         if args.command in ('harness-build', 'harness-check', 'check-products'):
+            if args.command == 'harness-build' and args.db == 'mysql' and args.image == 'critic-laravel:dev':
+                args.image = 'critic-laravel-mysql:dev'  # never overwrite the SQLite base tag
             runner = DockerRunner(image=args.image, output_root=args.output, timeout=args.timeout)
             if args.command == 'harness-build':
                 if not shutil.which('docker'):
                     raise SandboxError('Docker belum ditemukan; image belum bisa dibangun.')
                 context = Path(__file__).resolve().parents[1]/'harness'
+                if args.db == 'mysql':
+                    context = context/'mysql'
                 console.stop()
                 result = subprocess.run(['docker', 'build', '--tag', args.image, str(context)],
                                         timeout=args.timeout, shell=False, stdout=sys.stderr, stderr=sys.stderr)
@@ -533,9 +580,9 @@ def _main(argv, console) -> int:
         if args.command == 'validate':
             emit({'valid': True, 'spec_id': spec['spec_id'], 'contract': 'v1-basic'})
         elif args.command == 'prompt':
-            print(build_prompt_laravel(spec) if args.profile == LARAVEL_PROFILE else build_prompt(spec))
+            print(build_prompt_laravel(spec) if args.profile in LARAVEL_PROFILES else build_prompt(spec))
         elif args.command == 'analyze':
-            analyzer = analyze_laravel if args.profile == LARAVEL_PROFILE else analyze
+            analyzer = ANALYZERS.get(args.profile, analyze)
             result = analyzer(args.code.read_text(encoding='utf-8-sig'), spec, php=args.php)
             emit(result)
             return 1 if result['findings'] else 0

@@ -14,6 +14,7 @@ from critic_agent.ab_protocol import check_protocol
 from critic_agent.ab_report import ab_report,read_pair
 from critic_agent.final_package import PACKAGE,RESOURCES,package_manifest
 from test_ab_final import META,BoundRunner,make_pair,static_ok
+from unit_rebind import rebound_plan,unit_evidence
 
 
 def reseal(folder,report):
@@ -23,7 +24,7 @@ def reseal(folder,report):
 
 def reviewed_fixture(folder):
     """Synthetic unit attestations in disposable work/, never actual human review."""
-    plan=json.loads((ROOT/'docs/evidence/final-ab-plan-2026-11-23.draft.json').read_bytes())
+    plan=rebound_plan()
     plan.update(status='FROZEN',ready_for_final=True,frozen_at='2001-01-01T00:00:00+00:00',engine_source_sha256=engine_manifest()[0])
     plan['configuration']={'model':'qwen2.5:7b-instruct','model_digest':'a'*64,'endpoint':'http://127.0.0.1:11434',
         'options':{'temperature':0.2,'num_ctx':8192,'num_predict':4096},'max_revisions':3,
@@ -46,8 +47,7 @@ def reviewed_fixture(folder):
     path=folder/'unit-decisions.json';path.write_text(json.dumps(decisions))
     plan['decisions']={**decisions,'evidence_path':relative(ROOT,path)}
     plan['artifacts'].append({'path':relative(ROOT,path),'sha256':sha(path)})
-    evidence=ROOT/'docs/evidence/final-v1-validation-2026-11-23.json'
-    plan['validation_evidence']={'path':relative(ROOT,evidence),'sha256':sha(evidence)}
+    plan['validation_evidence']=unit_evidence(folder)
     plan['artifacts'].append(plan['validation_evidence'])
     path=folder/'UNIT-ONLY-protocol.json';path.write_text(json.dumps(plan))
     return path,plan

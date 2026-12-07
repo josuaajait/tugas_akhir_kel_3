@@ -36,7 +36,7 @@ def validate_spec(data: dict) -> dict:
                  f'{key}: nama class tidak valid.')
     _require(data['controller'].endswith('Controller'), 'Nama controller harus berakhiran Controller.')
     fields = data['fields']
-    _require(isinstance(fields, list) and 1 <= len(fields) <= 20, 'fields: diperlukan 1–20 field.')
+    _require(isinstance(fields, list) and len(fields) >= 1, 'fields: diperlukan minimal 1 field.')
     names = set()
     for field in fields:
         _require(isinstance(field, dict) and set(field) == {'name', 'type', 'rules'},

@@ -1,0 +1,38 @@
+{
+  "failed_tests": 0,
+  "full_repository_regression": false,
+  "passed_tests": 53,
+  "phase": "post_baseline_byte_restoration",
+  "schema_version": "t5-offline-evidence-v1",
+  "scope": "T5 experimental tooling only",
+  "source": "operator_supplied_terminal_output",
+  "suites": [
+    {
+      "duration_seconds": 0.046,
+      "passed": 15,
+      "suite": "test_feedback_v2.py",
+      "total": 15
+    },
+    {
+      "duration_seconds": 0.076,
+      "passed": 13,
+      "suite": "test_feedback_budget.py",
+      "total": 13
+    },
+    {
+      "duration_seconds": 0.072,
+      "passed": 13,
+      "suite": "test_feedback_adapter.py",
+      "total": 13
+    },
+    {
+      "duration_seconds": 0.121,
+      "passed": 12,
+      "suite": "test_revision_prompt_v2.py",
+      "total": 12
+    }
+  ],
+  "tests_executed_by_archiver": false,
+  "total_duration_seconds": 0.315,
+  "total_tests": 53
+}

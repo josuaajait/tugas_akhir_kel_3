@@ -11,7 +11,7 @@ from . import __version__
 from .ollama import ModelError, OllamaClient
 from .prompts import build_prompt
 from .provenance import model_request, run_provenance
-from .spec import validate_spec
+from .typed_spec import validate_spec
 
 
 class ExtractionError(ValueError):
