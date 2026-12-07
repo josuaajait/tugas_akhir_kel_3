@@ -8,14 +8,11 @@
 - Ruleset historis: laravel-12-v1.
 - Prototype: 0.5.0.
 - Baseline finalisasi: 0ab5bc0.
-- Status persetujuan tim: PENDING.
+- Checkpoint integrasi: `169a92a` (main `f9a32b5`).
+- Status keputusan DEC-T2-001–010: APPROVED_AS_REPORTED_BY_TEAM.
+- Status naskah rubrik v4: DRAFT_NOT_FROZEN.
 
-Dokumen ini mencatat usulan keputusan metodologi
-berdasarkan review aturan, pemeriksaan source code,
-dan ruang lingkup spesifikasi penelitian.
-
-Keputusan yang belum disetujui tim tidak dianggap
-sebagai perubahan ruleset yang telah disahkan.
+Dokumen ini mencatat keputusan metodologi berdasarkan review aturan, pemeriksaan source code, dan keputusan tim yang dilaporkan Johannes pada 7 Desember 2026. K-1–K-9 dan P-10 juga tercatat pada notulen/paket rapat di `../laravel-rubric/`. Tanggal rapat sebenarnya, peran peserta, dan paparan penilai masih harus dilengkapi. Persetujuan prinsip sepuluh keputusan tidak sama dengan pengesahan seluruh teks rubrik, implementasi v4, atau penguncian label. Keputusan baru yang belum disetujui tetap ditandai.
 
 ## 2. DEC-T2-001 — Preservasi Ruleset Historis
 
@@ -32,6 +29,7 @@ dan fingerprint historis.
 
 - Pertahankan seluruh 22 aturan.
 - Pertahankan implementasi ruleset historis.
+- Fingerprint laravel-12-v1 yang diverifikasi setelah integrasi: `be315ead2a87c3991d170683e91043bc28e5daff1f3e9c19ede415b8bb07fc44`.
 - Jangan mengganti expected fingerprint.
 - Dokumentasikan keterbatasan implementasi.
 - Gunakan identitas versi baru apabila perubahan
@@ -39,7 +37,7 @@ dan fingerprint historis.
 
 ### Status
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ## 3. DEC-T2-002 — Klasifikasi Dasar Aturan
 
@@ -71,14 +69,14 @@ Distribusi klasifikasi:
 | P | 1 |
 | Total | 22 |
 
-Klasifikasi mengikuti matriks review historis.
+Klasifikasi mengikuti matriks review historis. K-5/K-8 memperkenalkan pemetaan H (harness/spesifikasi) dan R (runtime) pada rancangan v4 serta status wajib/saran yang terpisah dari dasar historis. Lihat `rule-classification.md` bagian 14. Distribusi historis tidak diganti.
 
 Klasifikasi dasar aturan tidak menunjukkan
 severity maupun akurasi implementasi.
 
 ### Status
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ## 4. DEC-T2-003 — Applicability LV-V05
 
@@ -105,7 +103,7 @@ File:
 
     critic_agent/spec.py
 
-Implementasi menetapkan:
+Implementasi historis pada kontrak MVP menetapkan:
 
 - Field hanya mendukung string dan integer.
 - Seluruh field wajib memiliki required.
@@ -128,7 +126,7 @@ memiliki aturan required dan belum menggunakan
 nullable pada deklarasi validasinya.
 
 Kondisi tersebut tidak dapat terpenuhi pada
-spesifikasi yang lolos kontrak MVP saat ini.
+spesifikasi yang lolos kontrak MVP historis.
 
 Tidak adanya temuan LV-V05 tidak membuktikan
 akurasi pendeteksian aturan.
@@ -198,7 +196,7 @@ Field yang berdasarkan spesifikasi diperbolehkan
 bernilai null harus memiliki aturan nullable
 sesuai kontrak validasi yang ditetapkan.
 
-Usulan ini belum diterapkan pada laravel-12-v1.
+Usulan ini belum diterapkan pada laravel-12-v1. Pemisahan `typed_spec.py` dan `typed_resources.py` pada main `f9a32b5` menyediakan jalur spesifikasi bertipe yang mendukung nullable; jangan menggeneralisasi keterbatasan MVP ke seluruh produk terkini. Optional berarti boleh tidak dikirim, bukan otomatis boleh null. Definisi baru, kriteria applicable dan contoh uji nullable v4 masih perlu pengesahan; DEC-T2-003 hanya menetapkan N/A pada spesifikasi historis yang relevan.
 
 ### Dampak terhadap Evaluasi T3
 
@@ -221,7 +219,9 @@ sebesar 100 persen hanya karena tidak ada temuan.
 
 TECHNICAL_APPLICABILITY_CONFIRMED.
 
-METHODOLOGICAL_APPROVAL_PENDING.
+HISTORICAL_APPLICABILITY_APPROVED_AS_REPORTED_BY_TEAM.
+
+NEW_NULLABLE_DEFINITION_PENDING_APPROVAL.
 
 
 ## 5. Penyelesaian Usulan Interpretasi Aturan
@@ -239,7 +239,7 @@ action harus memiliki return type tertentu.
 Rekomendasi:
 
 - Pertahankan kontrak parameter yang telah ditetapkan.
-- Jangan menambahkan kewajiban return type baru.
+- K-7 B: return type bebas, bukan kriteria LV-S07. Revisi formal terhadap ketentuan "tanpa return type" pada draf PRD; kontrak parameter `string $id` dan `Request $request` tetap menjadi acuan versi Laravel yang relevan. LV-S07 merupakan saran pada rancangan v4; ketentuan profil lama tetap berlaku pada reproduksi historis.
 - Return type yang berbeda tidak otomatis menjadi
   pelanggaran LV-S07.
 - Ketepatan return type terhadap nilai yang
@@ -256,7 +256,7 @@ signature parameter controller.
 
 Status:
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ### DEC-T2-005 — Unreachable Return pada LV-R01
 
@@ -267,7 +267,7 @@ yang secara struktur memenuhi kontrak respons.
 
 Rekomendasi:
 
-LV-R01 dinilai sebagai aturan struktur respons.
+LV-R01 dinilai sebagai aturan struktur respons (K-2; DEC-T2-010).
 
 Keberadaan return yang memenuhi kontrak tetap
 dapat dinilai compliant secara struktural,
@@ -290,7 +290,7 @@ Dampak terhadap corpus:
 
 Status:
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ### DEC-T2-006 — Applicability pada Action yang Hilang
 
@@ -301,8 +301,7 @@ oleh kontrak API resource controller.
 
 Rekomendasi:
 
-Ketidaktersediaan action wajib ditangani melalui
-aturan kelengkapan action dan kontrak signature.
+K-3: action yang hilang atau berganti nama diatribusikan ke LV-S04, tidak dihitung ulang sebagai pelanggaran signature atau respons karena cacat yang sama (DEC-T2-010). Pada v4, LV-S04 adalah saran; test perilaku CRUD tetap menentukan kelulusan.
 
 LV-R01 menilai bentuk respons pada action API
 yang tersedia.
@@ -314,8 +313,7 @@ Apabila action yang tersedia melanggar kontrak
 respons, LV-R01 tetap dinilai violation.
 
 Apabila tidak tersedia action yang dapat dinilai,
-label ditetapkan berdasarkan applicability dan
-ketersediaan bukti, bukan otomatis compliant.
+label tidak otomatis compliant. Usulan U bila tidak ada action yang dapat dinilai masih memerlukan konfirmasi operasional sebelum freeze.
 
 Dampak terhadap corpus:
 
@@ -329,7 +327,7 @@ yang tersedia memenuhi kontrak respons.
 
 Status:
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ### DEC-T2-007 — Pelabelan pada Syntax Error
 
@@ -356,7 +354,7 @@ Rekomendasi:
 Dampak terhadap SYN-023:
 
 - Pertahankan hasil reference PHP lint.
-- Pertahankan 20 label UNDETERMINED.
+- Pertahankan LV-S01 V, LV-V05 NA, dan 20 label UNDETERMINED.
 - Jangan memaksakan label biner pada aturan
   yang tidak dapat dinilai secara andal.
 
@@ -374,7 +372,7 @@ True Negative.
 
 Status:
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ### DEC-T2-008 — Penanganan Keterbatasan Implementasi
 
@@ -401,8 +399,7 @@ Rekomendasi:
 - Gunakan identitas versi baru apabila
   implementasi ruleset mengalami perubahan.
 
-Corpus development dapat digunakan untuk
-diagnosis dan pengembangan perbaikan.
+Corpus development dapat digunakan untuk diagnosis dan pengembangan perbaikan setelah label acuan dikunci untuk perbandingan yang relevan. Perubahan detektor harus berdasarkan bukti development T3, menggunakan versi/fingerprint baru dan diselesaikan sebelum freeze paket `final-v3`; tidak ada penyetelan atau versi baru di tengah eksekusi sumatif. Keterbatasan yang ditemukan sesudah freeze dilaporkan, termasuk pada Bab 5.
 
 Evaluasi generalisasi versi perbaikan memerlukan
 data evaluasi terpisah yang sesuai.
@@ -412,92 +409,56 @@ semata-mata agar sesuai dengan prediksi Critic.
 
 Status:
 
-PROPOSED_PENDING_TEAM_APPROVAL.
+APPROVED_AS_REPORTED_BY_TEAM.
 
 ### DEC-T2-009 — Delegasi Validasi pada LV-V04
 
-Permasalahan:
+Permasalahan: EDGE-005 membuat objek validator tetapi tidak menjalankan validasi efektif sebelum menggunakan data.
 
-EDGE-005 membuat objek validator tetapi tidak
-menjalankan validasi sebelum menggunakan data.
+Usulan awal adalah LV-V01 dan LV-V04 sama-sama V. Usulan ini **digantikan** oleh keputusan K-4 B dan DEC-T2-010: cacat tersebut hanya diatribusikan ke LV-V01 bagian inti (V); LV-V04 C untuk cacat itu, bukan NA. Jika terdapat cacat lain yang independen pada LV-V04, nilai berdasarkan bukti. `fails()`/`passes()` yang hasilnya diabaikan tidak membuktikan validasi efektif; bentuk manual yang benar dinilai menurut bagian saran dan kebijakan atribusi. Klarifikasi operasional rinci harus disepakati sebelum freeze.
 
-Tidak terdapat mekanisme yang benar-benar
-mendelegasikan kegagalan validasi kepada Laravel.
+Dampak terhadap corpus: EDGE-005 LV-V04 U → C, LV-V01 tetap V. Ini interpretasi metodologi, bukan perubahan label aktual. Kemungkinan FN LV-V01 adalah hipotesis audit; buktikan dengan prediksi setelah reference label dikunci, bukan dengan mengubah label agar sesuai hasil detektor.
 
-Rekomendasi:
+Status: APPROVED_AS_REPORTED_BY_TEAM (K-4 B).
 
-LV-V04 tidak hanya mensyaratkan ketiadaan
-penanganan manual yang dilarang.
+### DEC-T2-010 — Satu Cacat, Satu Aturan
 
-Controller juga harus menggunakan mekanisme
-validasi yang memungkinkan kegagalan validasi
-ditangani oleh framework sesuai kontrak.
+K-1: satu cacat dicatat pada aturan yang paling tepat. Bila cacat yang sama memenuhi beberapa kriteria, gunakan prioritas S → V/I → E → R → G. Cacat berbeda tetap dapat menghasilkan beberapa V. Jangan memaksakan C pada aturan yang bukti penilaiannya tidak cukup; perlakuan C untuk aspek duplikat mengikuti K-2–K-4, dengan sisa kriteria tetap dinilai. Konflik atribusi dalam kelompok yang sama dan kondisi tanpa action yang dapat dinilai diklarifikasi sebelum freeze. Bukti test perilaku tetap dicatat terpisah.
 
-Pembuatan objek validator tanpa pelaksanaan
-validasi tidak cukup untuk memenuhi LV-V04.
+Pemetaan: DEC-T2-005/K-2 (debugging di LV-R02), DEC-T2-006/K-3 (method hilang di LV-S04), DEC-T2-009/K-4 (validasi tidak efektif di LV-V01). Uji perilaku v3 untuk satu controller sintetis dengan method hilang setelah penguncian label yang relevan atau sebagai diagnosis development terkontrol; catat perbedaan definisi/detektor di Bab 5. Jangan mengklaim hasil sebelum pengujian.
 
-Pelanggaran LV-V01 dan LV-V04 dapat terjadi
-secara bersamaan karena kedua aturan menilai
-aspek berbeda.
-
-Dampak terhadap corpus:
-
-- Case: EDGE-005.
-- Rule: LV-V04.
-- Current label: UNDETERMINED.
-- Proposed label: VIOLATED.
-
-Status:
-
-PROPOSED_PENDING_TEAM_APPROVAL.
+Status: APPROVED_AS_REPORTED_BY_TEAM.
 
 ### Ringkasan Interpretasi Corpus
 
-| Case | Rule | Current | Proposed |
+| Case | Rule | Aktual | Interpretasi disetujui secara prinsip (belum diterapkan) |
 | --- | --- | --- | --- |
 | SYN-020 | LV-R01 | U | C |
-| SYN-024 | LV-R01 | U | C |
-| EDGE-005 | LV-V04 | U | V |
+| SYN-024 | LV-R01 | U | C, jika action lain yang dapat dinilai memenuhi kriteria |
+| EDGE-005 | LV-V04 | U | C untuk cacat validator tidak berjalan (LV-V01 inti V) |
 
-Proyeksi distribusi setelah penerapan ketiga
-usulan tersebut, tanpa perubahan label lainnya:
-
-| Label | Current | Projected |
+| Label | Aktual checkpoint f90931a | Proyeksi setelah rekonsiliasi |
 | --- | ---: | ---: |
-| COMPLIANT | 846 | 848 |
-| VIOLATED | 68 | 69 |
+| COMPLIANT | 846 | 849 |
+| VIOLATED | 68 | 68 |
 | NOT_APPLICABLE | 53 | 53 |
 | UNDETERMINED | 23 | 20 |
 | Total | 990 | 990 |
 
-Proyeksi tersebut bukan distribusi label aktual
-yang telah disahkan.
-
-Tidak dilakukan perubahan label corpus pada T2.
+Proyeksi 917/990 (92,63%) label biner; coverage applicable 917/937 (97,87%). Distribusi aktual tetap 914/990 (92,32%); proyeksi bukan label aktual, bukan ground truth final, dan bukan akurasi Critic. Tidak dilakukan perubahan corpus pada T2.
 
 ### Status Keputusan
 
-- Decision records: 9.
-- Technical applicability LV-V05: confirmed.
-- Team approval: PENDING.
-- Pending corpus interpretations: 3.
-- Applied corpus interpretations: 0.
-- Ground truth finalized: False.
-- Corpus frozen: False.
-- Production source changes: NONE.
+- Decision records: 10/10 keputusan prinsip dilaporkan disetujui tim.
+- Interpretasi terdokumentasi: 3; diterapkan: 0.
+- Ground truth finalized: False; corpus frozen: False.
+- Pengesahan teks rubrik, definisi baru LV-V05, contoh baru K-8, metadata/paparan penilai dan klarifikasi operasional: pending.
 
-Seluruh usulan memerlukan persetujuan metodologi
-sebelum diterapkan pada corpus T3.
+## 6. Persetujuan dan keputusan lintas dokumen
 
+K-5 mengubah kebijakan semua aturan wajib menjadi wajib/saran pada rancangan v4; 8 ID wajib murni (termasuk LV-V05 bersyarat), 12 saran murni, 2 campuran (LV-S05 public/non-static dan LV-V01 inti/cara). Seluruh test perilaku internal wajib lulus; temuan saran dilaporkan, tidak memicu revisi tambahan bila syarat kelulusan terpenuhi. K-6 menetapkan rubrik v4 sebagai versi yang akan dibekukan; belum dilakukan. K-8: LV-S02 dan LV-S03 wajib sebagai kontrak harness, LV-S06 saran. K-9: review awal + akhir A + akhir B, dua pasangan per spesifikasi, stratifikasi, seed `20261207`, seleksi sebelum membuka hasil, termasuk pasangan ERROR dan penggantian sesuai urutan acak yang terdokumentasi. P-10 opsi (a): B generik; A/B menguji manfaat seluruh informasi feedback spesifik, bukan diagnosis terisolasi. P-08, P-11 serta pengesahan/freeze masih terbuka menurut PRD.
 
-## 6. Persetujuan
-
-- Review historis manusia: tercatat.
-- Penelaahan historis berbantuan AI: tercatat.
-- Pemeriksaan teknis applicability LV-V05: selesai.
-- Persetujuan akhir tim: PENDING.
-- Pembekuan ruleset: belum dilakukan.
-- Perubahan implementasi: tidak ada.
+Sumber persetujuan: laporan pengguna tentang seluruh DEC-T2 disetujui tim dan `../laravel-rubric/notulen-keputusan-rubrik-v3.md` serta `rapat-keputusan-rubrik-v3.md`. Tidak ada tanda tangan atau bukti pengesahan naskah final baru. Review manusia independen belum dilakukan. Rubrik tidak boleh dibekukan sebelum persyaratannya terpenuhi. Tidak ada perubahan detektor oleh revisi dokumen ini.
 
 ## 7. Referensi
 
@@ -508,6 +469,10 @@ sebelum diterapkan pada corpus T3.
 - critic_agent/laravel_rules.py
 - rule-definition.md
 - rule-classification.md
+- ../laravel-rubric/notulen-keputusan-rubrik-v3.md
+- ../laravel-rubric/rapat-keputusan-rubrik-v3.md
+- ../laravel-rubric/rubrik-laravel-12-v4.md (draf)
+- ../../PRD_Critic_Agent_v1.4.md
 
 Referensi LV-V05:
 

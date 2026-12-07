@@ -9,7 +9,10 @@
 - Baseline evidence: d88cbe6.
 - Baseline finalisasi: 0ab5bc0.
 - Jumlah aturan: 22.
-- Status: DRAFT_PENDING_TEAM_APPROVAL.
+- Status: HISTORICAL_CLASSIFICATION_RECONCILED; V4_MAPPING_DRAFT.
+- Rekonsiliasi: 7 Desember 2026.
+
+**Cara membaca dokumen:** Bagian 2–11 mempertahankan klasifikasi historis v1 pada checkpoint `b685854` (termasuk istilah dan distribusinya). Bagian 12 dan 14 mencatat status terkini serta pemetaan ke draf rubrik v4. Dasar aturan, sifat wajib/saran, dan severity merupakan tiga dimensi berbeda.
 
 ## 2. Tujuan
 
@@ -191,8 +194,7 @@ usulan klasifikasi historis.
 
 Field optional tidak selalu nullable.
 
-Keputusan definisi dan applicability LV-V05
-akan dibahas secara khusus pada T2.5.
+Keputusan awal T2.5 dipertahankan secara historis. Pada rekonsiliasi 7 Desember, LV-V05 N/A untuk spesifikasi historis tanpa izin null; definisi untuk jalur nullable baru masih menunggu pengesahan.
 
 Tidak dilakukan perubahan implementasi pada
 tahap klasifikasi ini.
@@ -235,7 +237,9 @@ Status:
 - Historical classification reconciliation:
   COMPLETE.
 - Reviewer decision: RECORDED.
-- Team approval: PENDING.
+- Team approval: keputusan klasifikasi historis telah dilaporkan disetujui (DEC-T2-002); pencatatan formal decision record pada T2.10.5.
+- V4 classification/status mapping: DRAFT, belum disahkan.
+- Rubric freeze: NOT PERFORMED.
 - Ruleset implementation changes: NONE.
 - Historical evidence changes: NONE.
 
@@ -246,3 +250,43 @@ Status:
 - evaluation/laravel-development-t2/review-decisions.md
 - evaluation/laravel-development-t2/references.md
 - rule-definition.md
+
+## 14. Pemetaan klasifikasi ke rancangan rubrik v4
+
+K-5 menetapkan kriteria kelulusan wajib/saran dan K-8 memperjelas kontrak harness. Skema historis E/C/P dengan penanda K tetap berlaku untuk evidence lama. Rubrik v4 menambahkan H (kontrak harness/spesifikasi) dan R (prasyarat runtime). H/R bukan pengganti seluruh penanda K. E dapat berstatus saran, C dapat memiliki bagian wajib, dan H/R dapat wajib untuk profil tanpa mengklaim kewajiban universal Laravel.
+
+| ID | Dasar historis | Dasar dalam draf v4 | Status v4 | Alasan ringkas |
+| --- | --- | --- | --- | --- |
+| LV-S01 | P | P | Wajib | Sintaks PHP valid. |
+| LV-S02 | C+K | C+H | Wajib | Namespace kontrak harness. |
+| LV-S03 | C+K | C+H | Wajib | Nama/jumlah class kontrak harness. |
+| LV-S04 | C+K | C | Saran | Laravel mendukung resource parsial; spesifikasi CRUD tetap diuji. |
+| LV-S05 | C+K | C | Campuran | Public wajib; non-static saran. |
+| LV-S06 | C+K | C | Saran | `apiResource` tidak membuat route HTML, bukan larangan keberadaan method. |
+| LV-S07 | C+K | C | Saran | Stub menjadi acuan parameter; return type bebas. |
+| LV-G01 | C+K | E (Pint tersedia) | Saran | Preset gaya adalah pilihan profil. |
+| LV-G05 | C+K | C | Saran | Array dan pipe sama-sama didukung. |
+| LV-V01 | C+K | C | Campuran | Validasi efektif sebelum simpan wajib; pola validasi saran. |
+| LV-V02 | C+K | H | Wajib | Kelengkapan validasi berdasarkan spesifikasi. |
+| LV-V03 | E/C+K | E | Wajib | Larangan input tidak tepercaya pada `ignore()` eksplisit; pola `Rule::unique` tertentu tetap pilihan profil. |
+| LV-V04 | C+K | C | Saran | Respons validasi otomatis adalah pola pilihan. |
+| LV-V05 | E bersyarat+K | E bersyarat | Wajib bersyarat (definisi baru pending) | Izin nilai null berbeda dari optional; N/A pada spesifikasi historis tanpa nullable. |
+| LV-I01 | C+K | C | Saran | Akses data tervalidasi; perlindungan mass assignment model merupakan mekanisme berbeda. |
+| LV-I02 | C+K | C | Saran | Laravel mendukung beberapa cara membaca input. |
+| LV-E01 | C+K | C | Saran | `findOrFail` dipilih profil, bukan satu-satunya pola. |
+| LV-E02 | C+K | E | Saran | Eloquent dipilih; Query Builder juga fitur resmi. |
+| LV-E03 | C+K | C | Saran | Operasi instance dipilih; mass update/delete juga tersedia. |
+| LV-R01 | C+K | C | Saran | Bentuk respons eksplisit merupakan pilihan profil. |
+| LV-R02 | C+K | R | Wajib | Prasyarat runtime profil, bukan larangan tertulis Laravel. |
+| LV-R03 | E | E | Wajib | Penggunaan `env()` mengikuti batas dokumentasi konfigurasi. |
+
+| Status per ID | Jumlah |
+| --- | ---: |
+| Wajib murni (termasuk LV-V05 bersyarat) | 8 |
+| Saran murni | 12 |
+| Campuran wajib/saran | 2 |
+| Total | 22 |
+
+LV-S05 dan LV-V01 masing-masing memiliki dua bagian, bukan dua ID baru. Karena dua ID campuran muncul pada kedua kelompok keputusan, daftar bagian wajib dan saran dapat berjumlah 10 dan 14 tanpa berarti terdapat 24 aturan. Untuk laporan perubahan kepatuhan, pisahkan bagian campuran dan jangan menghitung ulang pasangan controller–rule yang sama. Hasil fungsi, kepatuhan aturan dan Pint dilaporkan terpisah. Status saran tidak menghapus kewajiban menguji perilaku pada spesifikasi CRUD.
+
+Acuan pemetaan: `../laravel-rubric/rubrik-laravel-12-v4.md` (draf), `../laravel-rubric/rapat-keputusan-rubrik-v3.md` dan PRD v1.4. Pemetaan ini belum mengubah kode atau hasil prediksi Critic. Kriteria LV-V05 baru, contoh K-8 dan pengesahan rubrik masih terbuka.

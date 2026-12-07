@@ -12,6 +12,7 @@
 - Jumlah keterbatasan: 9.
 - Status: SOURCE_AUDIT_COMPLETED.
 - Empirical verification: PENDING_T3.
+- Audit ini mendeskripsikan baseline historis `94a439e`; pembaruan status setelah integrasi `169a92a` ada di bagian 15. Tidak ada klaim pengujian empiris baru.
 
 ## 2. Tujuan
 
@@ -84,8 +85,7 @@ Return type tidak diperiksa sebagai bagian dari
 signature tersebut.
 
 Implementation gap:
-Belum terdapat keputusan apakah return type
-merupakan persyaratan wajib dalam LV-S07.
+Saat audit historis belum terdapat keputusan apakah return type merupakan persyaratan wajib LV-S07. K-7/DEC-T2-004 kemudian menetapkan return type bebas; lihat bagian 15.
 
 Potential error:
 Tidak dapat ditetapkan sebagai false negative
@@ -116,7 +116,7 @@ Priority:
 MEDIUM.
 
 Status:
-DEFINITION_CLARIFICATION_PENDING.
+DEFINITION_CLARIFIED_AS_REPORTED_BY_TEAM; runtime tetap diuji.
 
 ### LV-V01 — Validasi Sebelum Persistence
 
@@ -259,17 +259,13 @@ Targeted edge case:
 EDGE-004.
 
 Additional interpretation:
-EDGE-005 juga membutuhkan keputusan LV-V04
-karena validator dibuat tanpa menjalankan
-validasi.
+EDGE-005 pada audit awal membutuhkan keputusan LV-V04. K-4/DEC-T2-009 kini mengatribusikan cacat validator tidak berjalan hanya ke LV-V01 inti (V); LV-V04 C untuk cacat itu, bukan NA.
 
 Recommendation:
 Bedakan konteks HTTP response dari literal angka
 yang tidak berkaitan dengan respons.
 
-Tetapkan apakah LV-V04 memerlukan delegasi
-validasi secara positif, bukan hanya ketiadaan
-penanganan manual.
+Uji konteks literal 422 sebagai hipotesis historis terpisah. Terapkan atribusi K-4/K-1 pada versi baru; tidak menghitung ulang cacat validasi tidak efektif.
 
 Priority:
 MEDIUM.
@@ -323,8 +319,7 @@ MEDIUM.
 Status:
 TECHNICAL_APPLICABILITY_CONFIRMED.
 
-Methodological approval:
-PENDING.
+Methodological approval: applicability historis APPROVED_AS_REPORTED_BY_TEAM. Definisi nullable baru tetap PENDING. Jalur bertipe pada main terbaru tidak memiliki keterbatasan yang sama secara umum.
 
 ### LV-I01 — Penggunaan Data Tervalidasi
 
@@ -539,7 +534,7 @@ HYPOTHESIS_PENDING_EMPIRICAL_VERIFICATION.
 
 | Rule ID | Synthetic | Edge case | Status |
 | --- | --- | --- | --- |
-| LV-S07 | SYN-015 | EDGE-008 | Definition pending |
+| LV-S07 | SYN-015 | EDGE-008 | Definition clarified; not empirically verified |
 | LV-V01 | SYN-016 | EDGE-005 | Not tested |
 | LV-V03 | SYN-009 | EDGE-007 | Not tested |
 | LV-V04 | SYN-013 | EDGE-004 | Not tested |
@@ -644,23 +639,15 @@ lulus pada eksekusi sebelumnya.
 Pengujian tooling tidak sama dengan evaluasi
 empiris kemampuan pendeteksian aturan.
 
-## 9. Interpretasi yang Masih Terbuka
+## 9. Interpretasi setelah keputusan tim
 
-| Case | Rule | Current | Proposed |
+| Case | Rule | Aktual | Interpretasi disetujui secara prinsip (belum diterapkan) |
 | --- | --- | --- | --- |
 | SYN-020 | LV-R01 | U | C |
-| SYN-024 | LV-R01 | U | C |
-| EDGE-005 | LV-V04 | U | V |
+| SYN-024 | LV-R01 | U | C, jika action lain yang dapat dinilai memenuhi kriteria |
+| EDGE-005 | LV-V04 | U | C untuk cacat validator tidak berjalan (LV-V01 inti V) |
 
-Usulan tersebut belum diterapkan.
-
-Sebanyak 20 label tambahan pada SYN-023
-masih berstatus UNDETERMINED karena syntax error.
-
-Keputusan mengenai interpretasi aturan harus
-ditetapkan sebelum pembekuan corpus dan
-tidak boleh disesuaikan berdasarkan prediksi
-Critic Agent.
+Ketiga interpretasi disetujui secara prinsip menurut laporan tim; belum diterapkan. Proyeksi C849/V68/NA53/U20 dari total 990, bukan hasil aktual. Pada SYN-023, pertahankan 1 V (LV-S01), 1 NA (LV-V05), 20 U. Perbedaan reference label dan status detektor NOT_EVALUATED harus dicatat. Rubrik masih draf; klarifikasi yang tersisa dan review independen diselesaikan sebelum penguncian label.
 
 ## 10. Kebijakan Penanganan
 
@@ -756,6 +743,33 @@ checkpoint f90931a:
 - Edge case design mapping: 8/8.
 - Applicability exception: 1/1.
 - Empirical verification: PENDING_T3.
-- Team approval: PENDING.
+- Team approval: keputusan prinsip DEC-T2-001–010 dilaporkan disetujui; pengesahan rubrik dan definisi baru LV-V05 masih pending.
 - Production source changes: NONE.
 - Historical ruleset changes: NONE.
+
+## 15. Rekonsiliasi setelah integrasi T2.10
+
+Inventaris sembilan keterbatasan tetap merupakan hasil audit baseline v1, bukan sembilan bug v3/v4 yang telah dibuktikan. Main `f9a32b5` menambahkan ruleset v2 dan v3, profil bertipe, serta readiness-v3. V2 menyempurnakan atribusi temuan LV-E01; v3 memperketat bentuk return LV-R01 (`response()->json()` atau `response()->noContent()`). Ini perubahan source yang terlihat, bukan bukti bahwa seluruh variasi EDGE-002, SYN-020, atau SYN-024 sudah teratasi. Tidak dilakukan prediksi empiris baru pada korpus T3 selama revisi dokumen.
+
+| Aturan audit | Status rekonsiliasi | Tindak lanjut development |
+| --- | --- | --- |
+| LV-S07 | Return type bebas (K-7); parameter saran pada v4 | Uji bentuk parameter dan runtime terpisah; return type saja bukan V |
+| LV-V01 | Inti wajib, cara saran; validator tidak berjalan hanya diatribusikan ke inti V01 | Uji eksekusi efektif, urutan persistence, dan hasil validasi yang diabaikan |
+| LV-V03 | Wajib bersyarat unique | Uji target tabel/kolom dan identitas ignore tepercaya |
+| LV-V04 | Saran; K-4 menyelesaikan atribusi validator tidak berjalan | Uji literal 422, konteks respons, dan cacat independen |
+| LV-V05 | NA pada spesifikasi historis; definisi baru masih pending | Uji jalur nullable setelah definisi disahkan; jangan menghitung NA sebagai TN |
+| LV-I01 | Saran | Uji asal data dan reassignment |
+| LV-I02 | Saran | Uji batas pengecualian input validator |
+| LV-E03 | Saran | Uji query builder yang disimpan pada variabel |
+| LV-R01 | Saran; v3 memperketat bentuk return; K-2/K-3 memperjelas atribusi | Uji varian respons dan satu kasus method hilang dengan label terkunci atau sebagai diagnosis terkontrol |
+
+K-5 memerlukan implementasi v4 untuk klasifikasi wajib/saran, pemisahan dua bagian aturan campuran, gate pemeriksaan yang tidak melewatkan functional test hanya karena temuan saran, stopping criteria dan prioritas feedback. Seluruh temuan tetap dicatat. Tidak ada perubahan pada detektor v1–v3 oleh rekonsiliasi ini. Perubahan baru berdasarkan bukti development, berversi, diuji regresi, dan selesai sebelum freeze final-v3.
+
+### 15.1 Keterbatasan integrasi dan paket historis (terpisah dari sembilan audit)
+
+- Main yang diintegrasikan: `f9a32b5`; merge lokal: `169a92a`, tanpa conflict. Source profil v1–v3 dari main tidak dimodifikasi oleh revisi dokumen T2. Pemeriksaan Git pada source/evidence dan fingerprint v1 lulus.
+- Regression suite: 348 test dijalankan. Sebelum pemulihan PHP terdapat 23 failure (termasuk subtest) dan 1 skip; setelah PHP 8.3.37 serta Composer autoload terverifikasi, tersisa 6 failure dan 1 skip, tanpa failure PHP yang sebelumnya teridentifikasi. Enam failure tersebar pada `test_ab_final.py` (1), `test_ab_protocol.py` (3), `test_ab_review.py` (1), dan `test_eval_v2.py` (1). Full suite tidak dinyatakan PASS. Angka failure tidak diperlakukan sebagai metrik akurasi Critic atau jumlah unik test yang gagal tanpa rincian subtest.
+- Paket `evaluation/final-v1` dan `evaluation/final-v2` tidak menunjukkan perubahan pada pemeriksaan Git terhadap HEAD sebelum merge. Expected SHA-256 paket `161800f41fcf6601b0e7935fcb2cc01c87506ec420fb0907a6f38262df913a78`, actual `4991001cbd19f47ee82133f7c2670d1d12f582977c8ad035703a9391528e67d6`. Pemeriksaan 640 file final-v1 menunjukkan `i/lf w/lf`. Pola menyerupai masalah historis T1, tetapi pencarian hash/nama test di dokumentasi T1 tidak menemukan kecocokan dan penyebab enam failure belum dikonfirmasi secara definitif. Tidak ada penggantian expected hash atau assertion. Integrasi: COMPLETED_WITH_LIMITATIONS; paket evaluasi historis tetap gagal integrity gate pada lingkungan ini. Pemulihan paket dipisah dari finalisasi T2 dan wajib diselesaikan untuk penggunaan yang memerlukan paket tersebut.
+- PRD v1.4 dan tiga dokumen definisi/klasifikasi/rubrik telah direvisi; pemeriksaan Git tahap T2.10.3–4 tidak melaporkan whitespace error. Verifikasi checksum paket finalisasi baru, commit dokumentasi, push dan PR masih pending.
+
+Kegagalan integritas paket tidak boleh dihitung sebagai FP/FN Critic. Penyebab enam failure belum terkonfirmasi; dokumentasikan sebagai blocker penggunaan paket historis yang bersangkutan, bukan klaim seluruh source kompatibel secara perilaku.

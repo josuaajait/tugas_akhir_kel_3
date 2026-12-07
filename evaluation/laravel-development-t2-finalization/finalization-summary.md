@@ -13,6 +13,7 @@
 - Baseline evidence: d88cbe6.
 - Baseline finalisasi: 0ab5bc0.
 - Checkpoint T3: f90931a.
+- Main terintegrasi: f9a32b5; merge lokal: 169a92a.
 
 ## 2. Tujuan
 
@@ -38,8 +39,8 @@ dengan evidence historis pengembangan.
 | Keterbatasan implementasi | 9/9 |
 | Edge case design mapping | 8/8 |
 | Applicability exception | 1/1 |
-| Decision records | 9/9 |
-| Pending corpus interpretations | 3 |
+| Decision records | 10/10 dilaporkan disetujui secara prinsip |
+| Interpretasi corpus terdokumentasi, belum diterapkan | 3 |
 | Applied corpus interpretations | 0 |
 
 ## 4. Hasil Setiap Tahap
@@ -68,8 +69,7 @@ Seluruh 22 aturan telah didokumentasikan.
 Tidak terdapat missing, unexpected,
 atau duplicate rule ID.
 
-Definisi operasional masih menunggu
-persetujuan akhir tim.
+Keputusan prinsip telah dilaporkan disetujui; pengesahan naskah rubrik v4 dan klarifikasi yang tersisa masih pending.
 
 ### T2.4 — Klasifikasi Aturan
 
@@ -100,7 +100,7 @@ terhadap hipotesis tersebut.
 
 ### T2.7 — Interpretasi Aturan
 
-Sembilan catatan keputusan telah disusun.
+Sepuluh catatan keputusan DEC-T2-001–010 telah disusun dan dilaporkan disetujui secara prinsip. K-4 mengganti usulan lama untuk EDGE-005; K-1 menegaskan satu cacat satu aturan.
 
 Tiga ambiguitas label corpus memiliki
 usulan penyelesaian.
@@ -114,11 +114,25 @@ verifikasi integritas dan pencatatan Git.
 
 ### T2.9 — Integrasi Repository
 
-Push dan pull request dilakukan setelah
-verifikasi dokumentasi dan commit berhasil.
+Paket awal finalisasi telah dicatat pada `b685854` dan didorong ke branch T2. Integrasi perubahan main dan rekonsiliasi metodologi berikutnya dilakukan pada T2.10. PR finalisasi terbaru belum dibuat.
 
-Status integrasi pada checkpoint dokumen:
-PENDING.
+### T2.10 — Rekonsiliasi keputusan dan finalisasi
+
+- Main yang diintegrasikan: `f9a32b5`; merge lokal: `169a92a`, tanpa conflict. Source profil v1–v3 dari main tidak dimodifikasi oleh revisi dokumen T2. Pemeriksaan Git pada source/evidence dan fingerprint v1 lulus.
+- Regression suite: 348 test dijalankan. Sebelum pemulihan PHP terdapat 23 failure (termasuk subtest) dan 1 skip; setelah PHP 8.3.37 serta Composer autoload terverifikasi, tersisa 6 failure dan 1 skip, tanpa failure PHP yang sebelumnya teridentifikasi. Enam failure tersebar pada `test_ab_final.py` (1), `test_ab_protocol.py` (3), `test_ab_review.py` (1), dan `test_eval_v2.py` (1). Full suite tidak dinyatakan PASS. Angka failure tidak diperlakukan sebagai metrik akurasi Critic atau jumlah unik test yang gagal tanpa rincian subtest.
+- Paket `evaluation/final-v1` dan `evaluation/final-v2` tidak menunjukkan perubahan pada pemeriksaan Git terhadap HEAD sebelum merge. Expected SHA-256 paket `161800f41fcf6601b0e7935fcb2cc01c87506ec420fb0907a6f38262df913a78`, actual `4991001cbd19f47ee82133f7c2670d1d12f582977c8ad035703a9391528e67d6`. Pemeriksaan 640 file final-v1 menunjukkan `i/lf w/lf`. Pola menyerupai masalah historis T1, tetapi pencarian hash/nama test di dokumentasi T1 tidak menemukan kecocokan dan penyebab enam failure belum dikonfirmasi secara definitif. Tidak ada penggantian expected hash atau assertion. Integrasi: COMPLETED_WITH_LIMITATIONS; paket evaluasi historis tetap gagal integrity gate pada lingkungan ini. Pemulihan paket dipisah dari finalisasi T2 dan wajib diselesaikan untuk penggunaan yang memerlukan paket tersebut.
+- PRD v1.4 dan tiga dokumen definisi/klasifikasi/rubrik telah direvisi; pemeriksaan Git tahap T2.10.3–4 tidak melaporkan whitespace error. Verifikasi checksum paket finalisasi baru, commit dokumentasi, push dan PR masih pending.
+
+| Tahap | Status pada checkpoint revisi dokumen |
+| --- | --- |
+| T2.10.1 | Keputusan prinsip dilaporkan disetujui |
+| T2.10.2 | COMPLETED_WITH_LIMITATIONS; merge lokal berhasil |
+| T2.10.3 | PRD direvisi; Git diff check bersih |
+| T2.10.4 | Definisi, klasifikasi, rubrik direvisi; Git diff check bersih |
+| T2.10.5 | Lima dokumen konsolidasi direvisi; menunggu verifikasi lokal |
+| T2.10.6 | Checksum dan pemeriksaan integritas baru pending |
+| T2.10.7 | Commit dokumentasi dan push pending |
+| T2.10.8 | PR pending |
 
 ## 5. Artefak Finalisasi
 
@@ -163,27 +177,27 @@ RECONCILED_EXPLORATORY_ONLY.
 
 ## 7. Proyeksi Setelah Persetujuan Interpretasi
 
-Apabila ketiga usulan diterapkan tanpa
-perubahan label lain:
+| Case | Rule | Aktual | Interpretasi disetujui secara prinsip (belum diterapkan) |
+| --- | --- | --- | --- |
+| SYN-020 | LV-R01 | U | C |
+| SYN-024 | LV-R01 | U | C, jika action lain yang dapat dinilai memenuhi kriteria |
+| EDGE-005 | LV-V04 | U | C untuk cacat validator tidak berjalan (LV-V01 inti V) |
 
-| Label | Jumlah |
-| --- | ---: |
-| COMPLIANT | 848 |
-| VIOLATED | 69 |
-| NOT_APPLICABLE | 53 |
-| UNDETERMINED | 20 |
-| Total | 990 |
+| Label | Aktual checkpoint f90931a | Proyeksi setelah rekonsiliasi |
+| --- | ---: | ---: |
+| COMPLIANT | 846 | 849 |
+| VIOLATED | 68 | 68 |
+| NOT_APPLICABLE | 53 | 53 |
+| UNDETERMINED | 23 | 20 |
+| Total | 990 | 990 |
 
-Projected binary coverage: 92.63 persen.
-
-Proyeksi bukan hasil aktual yang telah disahkan
-dan bukan akurasi Critic Agent.
+Projected binary coverage: 917/990 (92,63%); projected applicable binary coverage: 917/937 (97,87%). Aktual tetap 914/990 (92,32%). Proyeksi bukan label aktual yang telah dikunci, dan bukan akurasi Critic Agent. Tidak ada perubahan T3 pada tahap ini.
 
 ## 8. Handoff untuk T3
 
 Sebelum evaluasi empiris:
 
-- Selesaikan persetujuan metodologi T2.
+- Selesaikan pengesahan teks rubrik v4, definisi baru LV-V05, contoh baru K-8, klarifikasi operasional serta peran/paparan penilai. K-1–K-9 dan P-10 tercatat; P-08 dan P-11 masih terbuka.
 - Selaraskan definisi dan pedoman pelabelan.
 - Periksa applicability setiap spesifikasi.
 - Selesaikan ambiguitas reference label.
@@ -192,8 +206,9 @@ Sebelum evaluasi empiris:
 - Verifikasi integritas corpus dan evidence.
 - Bekukan corpus sesuai prosedur yang disetujui.
 - Jalankan prediksi baseline setelah pembekuan.
-- Evaluasi hasil pada tingkat controller-rule.
-- Laporkan precision, recall, FPR, dan F1.
+- Evaluasi utama PRD pada tingkat contoh kode dengan target klasifikasi yang ditetapkan sebelum freeze (P-11). Evaluasi per controller-rule sebagai pelengkap, termasuk bagian wajib/saran; jangan mencampur penyebut.
+- Laporkan precision, recall, FPR, dan F1 bila dipakai sebagai tambahan; NA/U dikecualikan dari confusion matrix biner, status detektor yang dilewati tidak dianggap TN.
+- Lakukan diagnosis baseline berdasarkan evidence development; implementasikan v4 dengan versi/hash baru, tanpa menyetel ulang ketika final-v3 berjalan.
 - Laporkan NOT_EVALUATED serta ERROR terpisah.
 - Pisahkan tool agreement PHP lint dan Pint
   dari independent detection accuracy.
@@ -208,7 +223,7 @@ held-out evaluation corpus.
 
 ## 9. Preservasi Implementasi
 
-Finalisasi T2 tidak mengubah:
+Revisi dokumentasi T2.10.3–5 tidak mengubah source yang telah diintegrasikan dari main maupun:
 
 - critic_agent.
 - harness.
@@ -224,11 +239,13 @@ evaluasi baseline dan penetapan versi baru.
 
 ## 10. Keterbatasan
 
-- Persetujuan akhir tim belum tercatat.
+- Keputusan prinsip tercatat berdasarkan laporan tim, tetapi pengesahan naskah rubrik v4, metadata rapat, dan penugasan/paparan penilai belum lengkap.
+- Enam failure fingerprint/protocol binding tersisa; akar sebab belum terkonfirmasi; full regression suite belum lulus.
+- Implementasi profil v4, keputusan P-08/P-11, definisi nullable baru serta contoh K-8 masih pending.
 - Definisi operasional belum dibekukan.
 - Delapan edge case belum memperoleh hasil
   prediksi empiris Critic pada evaluasi T3.
-- LV-V05 berada di luar cakupan MVP.
+- LV-V05 berada di luar cakupan MVP historis; jalur bertipe terbaru mendukung nullable, definisi baru belum disahkan.
 - Cakupan lengkap unit test belum dipastikan
   melalui output audit yang tersedia.
 - Corpus belum memiliki human-reviewed pairs.
@@ -238,13 +255,13 @@ evaluasi baseline dan penetapan versi baru.
 ## 11. Status Finalisasi
 
 Documentation:
-COMPLETED_PENDING_VERIFICATION.
+RECONCILED_PENDING_LOCAL_VERIFICATION_AND_CHECKSUM.
 
 Technical review:
 COMPLETED_WITH_LIMITATIONS.
 
 Methodological approval:
-PENDING.
+DEC_T2_001_TO_010_APPROVED_AS_REPORTED; RUBRIC_TEXT_APPROVAL_PENDING.
 
 Ruleset frozen:
 FALSE.
@@ -255,16 +272,15 @@ FALSE.
 Empirical accuracy evaluation:
 PENDING_T3.
 
-Production source changes:
-NONE.
+Production source changes by document reconciliation:
+NONE (upstream changes integrated separately).
 
 ## 12. Kesimpulan
 
 Finalisasi T2 menyediakan paket dokumentasi
 yang mempertahankan seluruh 22 aturan,
 mengidentifikasi keterbatasan implementasi,
-dan mendokumentasikan usulan penyelesaian
-interpretasi untuk T3.
+dan mendokumentasikan keputusan prinsip serta interpretasi untuk T3 yang belum diterapkan.
 
 Paket ini dapat digunakan sebagai bahan
 review tim dan persiapan evaluasi development.

@@ -9,13 +9,17 @@
 - Baseline evidence T2: d88cbe6.
 - Baseline finalisasi: 0ab5bc0.
 - Jumlah aturan: 22.
-- Status: DRAFT_PENDING_TEAM_APPROVAL.
+- Status: HISTORICAL_DEFINITION_RETAINED; V4_RECONCILIATION_DRAFT.
+- Rekonsiliasi: 7 Desember 2026.
+- Fingerprint ruleset v1: `be315ead2a87c3991d170683e91043bc28e5daff1f3e9c19ede415b8bb07fc44`.
 
 Dokumen ini merupakan rancangan definisi operasional
 untuk pengujian aturan pada corpus T3.
 
 Dokumen tidak mengubah implementasi maupun identitas
 ruleset historis laravel-12-v1.
+
+**Cara membaca dokumen:** Bagian 2–12 adalah definisi dan kebijakan draf historis pada checkpoint `b685854`; frasa persetujuan yang masih tertunda di bagian tersebut merekam kondisi saat draf awal. Bagian 13 dan 15 mencatat status rekonsiliasi terkini. Untuk rancangan v4, gunakan penyesuaian bagian 15 bersama rubrik v4 setelah disahkan, bukan menganggap teks historis sebagai kriteria v4 yang sudah beku.
 
 ## 2. Tujuan
 
@@ -35,8 +39,8 @@ dalam spesifikasi MVP penelitian.
 Controller menggunakan lima action API resource,
 Eloquent ORM, validasi Laravel, dan respons JSON.
 
-Spesifikasi MVP saat ini menggunakan field string
-dan integer yang bersifat required.
+Spesifikasi MVP historis menggunakan field string
+dan integer yang bersifat required dan tidak nullable. Jalur bertipe tambahan pada main `f9a32b5` diperlakukan terpisah (lihat bagian 15).
 
 Pembatasan tersebut tidak dimaksudkan sebagai
 definisi universal controller Laravel yang benar.
@@ -537,16 +541,13 @@ Critic Agent harus diperiksa melalui T3.
 Definisi tidak boleh dipersempit semata-mata
 agar hasil pengujian Critic Agent terlihat baik.
 
-## 13. Keputusan yang Masih Terbuka
+## 13. Status keputusan setelah rekonsiliasi T2
 
-- Finalisasi klasifikasi dasar E/C/P dan penanda K.
-- Persetujuan applicability LV-V05 pada MVP.
-- Kebijakan LV-S07 mengenai return type.
-- Pelabelan LV-R01 pada action yang hilang dan
-  return yang tidak dapat dicapai.
-- Kebijakan dependensi antarrule pada kandidat
-  dengan syntax error.
-- Persetujuan akhir tim terhadap definisi.
+Keputusan DEC-T2-001–010 telah dilaporkan disetujui tim; pencatatan formal pada `decision-record.md` merupakan pekerjaan T2.10.5. K-1–K-9 serta P-10 tercatat pada paket rapat dan notulen. Persetujuan prinsip tidak sama dengan pengesahan naskah rubrik maupun pembekuan corpus.
+
+- Ditutup pada tingkat keputusan: klasifikasi historis E/C/P/K; LV-V05 N/A pada spesifikasi historis tanpa izin null; LV-S07 tidak menilai return type; pembagian cacat LV-R01/LV-R02/LV-S04 dan LV-V01/LV-V04; perlakuan syntax error dan kebijakan satu cacat satu aturan.
+- Masih terbuka: definisi LV-V05 untuk jalur nullable, detail operasional kasus tanpa satu pun action yang bisa dinilai, contoh baru K-8, metadata dan paparan penilai, pengesahan/hash rubrik serta penguncian label.
+- Implementasi detektor v4, pengujian empirisnya, dan hasil sumatif belum tersedia pada checkpoint integrasi. Label corpus historis tidak diubah oleh dokumen ini.
 
 ## 14. Referensi
 
@@ -564,3 +565,50 @@ evidence historis tetap menjadi dasar penelaahan.
 
 Tidak ada klaim independent human review baru
 pada penyusunan rancangan ini.
+
+## 15. Rekonsiliasi definisi operasional — rancangan v4
+
+Acuan: `PRD_Critic_Agent_v1.4.md`, `evaluation/laravel-rubric/rubrik-laravel-12-v4.md` (draf), dan keputusan tim dalam paket rapat internal. Versi v1–v3 dan hasil historis dipertahankan. Bagian ini adalah delta definisi, bukan klaim implementasi atau ground truth yang telah dikunci.
+
+### 15.1 Status dan perubahan 22 aturan
+
+| ID | Status v4 | Delta terhadap definisi historis |
+| --- | --- | --- |
+| LV-S01 | Wajib | PHP lint tetap prasyarat teknis; syntax error tidak otomatis membuat semua aturan lain V. |
+| LV-S02 | Wajib | Namespace yang tepat adalah kontrak harness, bukan kewajiban universal PSR-4. |
+| LV-S03 | Wajib | Tepat satu class konkret sesuai spesifikasi adalah kontrak harness, bukan kewajiban universal PSR-4. |
+| LV-S04 | Saran | Lima action tetap ditargetkan spesifikasi CRUD; ketiadaan action dicatat di aturan ini dan dampaknya diuji melalui test perilaku. |
+| LV-S05 | Campuran | Public wajib; non-static saran. Catat bagian yang dilanggar; ketiadaan action tidak dihitung ulang. |
+| LV-S06 | Saran | `create`/`edit` tidak dirutekan oleh `apiResource`; keberadaannya bukan larangan Laravel secara umum. |
+| LV-S07 | Saran | Daftar parameter mengikuti kontrak stub dan alias `Request` yang sah; return type tidak dinilai (K-7). |
+| LV-G01 | Saran | Pint tetap diperiksa dengan versi/preset terkunci; pelanggaran gaya tidak menggagalkan LOLOS v4. |
+| LV-G05 | Saran | Bentuk array adalah pilihan profil; bentuk pipe didukung Laravel. |
+| LV-V01 | Campuran | Inti: validasi efektif sebelum simpan wajib. Cara: bentuk validasi yang dipilih profil adalah saran. |
+| LV-V02 | Wajib | Seluruh field spesifikasi harus memiliki aturan validasi sesuai rubrik; dampak constraint diuji secara fungsional. |
+| LV-V03 | Wajib | Aturan berlaku pada field unique; bedakan larangan input tidak tepercaya pada `ignore()` dari bentuk implementasi pilihan profil. |
+| LV-V04 | Saran | Respons validasi otomatis adalah pilihan profil. Validator tidak dijalankan dicatat hanya di LV-V01 untuk cacat tersebut. |
+| LV-V05 | Wajib bersyarat; definisi baru pending | N/A untuk spesifikasi historis tanpa izin null. Usulan v4: field yang boleh bernilai null harus divalidasi dengan `nullable`. Optional tidak identik dengan nullable. |
+| LV-I01 | Saran | Penggunaan data tervalidasi untuk persistence adalah pilihan profil; jangan menyamakan setiap pelanggaran dengan bukti mass assignment. |
+| LV-I02 | Saran | Pembatasan pembacaan input mentah adalah pilihan profil; pertahankan pengecualian argumen validator. |
+| LV-E01 | Saran | `findOrFail`/`firstOrFail` merupakan pola yang dipilih; bentuk alternatif tidak otomatis salah secara fungsional. |
+| LV-E02 | Saran | Eloquent adalah pilihan profil; Query Builder merupakan fitur Laravel. |
+| LV-E03 | Saran | Operasi pada instance model adalah pola profil; evaluasi dampak perubahan data secara fungsional. |
+| LV-R01 | Saran | Nilai bentuk return pada action yang ada, bukan ketercapaian eksekusi atau kebenaran status HTTP. |
+| LV-R02 | Wajib | Larangan debugging/penghentian yang mengganggu respons adalah prasyarat runtime profil. |
+| LV-R03 | Wajib | Pembatasan `env()` mengikuti dokumentasi konfigurasi Laravel. |
+
+Jumlah tetap 22 ID: 8 wajib murni (termasuk LV-V05 bersyarat), 12 saran murni dan 2 campuran. Seluruh test perilaku internal juga menentukan LOLOS v4. Satu aturan campuran tidak menjadi dua ID; catat bagian wajib/saran secara terpisah. Pelanggaran saran saja tidak menyebabkan BELUM LOLOS. Ketidaktersediaan pemeriksaan wajib tidak dianggap lulus. Kegagalan alat ditangani menurut kebijakan ERROR PRD, bukan pelanggaran kode tanpa bukti.
+
+### 15.2 Kebijakan satu cacat dan label
+
+- K-1 / DEC-T2-010: satu cacat dicatat pada aturan yang paling tepat; bila beberapa aturan cocok untuk cacat yang sama, gunakan urutan S → V/I → E → R → G. Cacat yang berbeda tetap dapat menghasilkan beberapa V. Jangan mengubah aturan lain menjadi C hanya karena cacat utama telah dialokasikan: C hanya jika sisa kriteria dapat dinilai dan terpenuhi, atau sesuai pengecualian K-2–K-4. Bila bukti tidak cukup, gunakan U.
+- K-2 / DEC-T2-005: return yang memenuhi bentuk LV-R01 tetap C untuk aspek tersebut walaupun didahului debugging; debugging dinilai pada LV-R02. Ini bukan bukti bahwa respons akan dieksekusi atau benar secara fungsional.
+- K-3 / DEC-T2-006: action hilang dicatat di LV-S04, tidak dihitung ulang pada LV-R01; LV-R01 C jika action lain yang dapat dinilai memenuhi kriteria. Jika tidak ada action yang dapat dinilai, perlakuan U merupakan usulan klarifikasi yang perlu konfirmasi sebelum freeze, bukan kelulusan otomatis.
+- K-4 / DEC-T2-009: validator dibuat tetapi tidak pernah menjalankan validasi efektif: LV-V01 inti V, LV-V04 C untuk cacat itu (bukan NA). Penggunaan `fails()`/`passes()` yang hasilnya diabaikan tidak membuktikan validasi efektif. Jika validasi benar-benar berjalan dan mencegah penyimpanan input invalid, bentuk manual dinilai menurut kriteria saran dengan K-1; perilaku 422 diuji terpisah. Jangan menghitung satu cacat dua kali.
+- DEC-T2-007: bila PHP lint mengonfirmasi syntax error, LV-S01 V; LV-V05 NA bila spesifikasi independen memastikan tidak applicable; aturan lain U bila tidak dapat dinilai. Untuk kasus historis yang dimaksud, distribusi yang diharapkan adalah satu V, satu NA, 20 U, bukan hasil uji baru.
+- Pemetaan label: C = `COMPLIANT`; V = `VIOLATED`; NA = `NOT_APPLICABLE`; U = `UNDETERMINED` (istilah historis Unknown). `NOT_EVALUATED` adalah status detektor ketika pemeriksaan tidak dijalankan, bukan label acuan.
+- NA/U acuan tidak masuk confusion matrix biner. Jangan menjadikan pemeriksaan detektor yang dilewati sebagai TN. Untuk acuan C/V dengan detektor NOT_EVALUATED, catat coverage dan alasan; kebijakan agregasi dibekukan sebelum evaluasi. Penyebut nol dilaporkan N/A. Unit utama PRD tetap per contoh kode; analisis per aturan merupakan pelengkap.
+
+### 15.3 Batas perubahan dan evaluasi
+
+T3 adalah corpus development; hasil penilaian awal tidak otomatis menjadi ground truth final. Label disepakati dan dikunci oleh penilai independen sebelum prediksi komponen dibandingkan. Perubahan detektor baru didasarkan pada evidence development, diberi versi dan fingerprint baru sebelum freeze final-v3, bukan dilakukan pada eksekusi sumatif. Perbedaan rubrik dengan detektor lama dilaporkan, bukan dihilangkan dengan mengganti label agar sesuai prediksi. Tidak ada hasil pengujian baru pada tahap rekonsiliasi dokumen ini.

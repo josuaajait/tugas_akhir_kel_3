@@ -7,8 +7,7 @@ Direktori ini berisi dokumentasi finalisasi
 aturan profil laravel-12-v1 yang digunakan
 oleh prototype Critic Agent 0.5.0.
 
-Finalisasi dilakukan tanpa mengubah ruleset,
-source produksi, atau evidence historis.
+Finalisasi mendokumentasikan baseline historis dan rekonsiliasi kebutuhan rancangan v4. Revisi dokumen tidak mengubah detektor atau evidence historis. Perubahan source anggota tim diintegrasikan terpisah pada merge lokal `169a92a` dari main `f9a32b5`, dengan keterbatasan pengujian tercatat pada ringkasan finalisasi.
 
 ## Identitas Penelitian
 
@@ -22,6 +21,9 @@ source produksi, atau evidence historis.
 | Historical evidence | d88cbe6 |
 | Finalization baseline | 0ab5bc0 |
 | T3 checkpoint | f90931a |
+| Main terintegrasi | f9a32b5 |
+| Merge lokal | 169a92a |
+| Rancangan berikutnya | laravel-12-v4 (belum diimplementasikan) |
 | Jumlah aturan | 22 |
 
 ## Struktur Dokumentasi
@@ -42,13 +44,13 @@ source produksi, atau evidence historis.
   Definisi operasional dan applicability aturan.
 
 - rule-classification.md:
-  Dasar klasifikasi E, C, P, dan K.
+  Dasar historis E, C, P, K; pemetaan v4 dengan H/R dan wajib/saran.
 
 - review-reconciliation.md:
   Rekonsiliasi hasil review manusia dan AI.
 
 - decision-record.md:
-  Sembilan usulan keputusan metodologi.
+  Sepuluh keputusan metodologi DEC-T2-001–010 yang dilaporkan disetujui secara prinsip; pengesahan rubrik tetap pending.
 
 - implementation-limitations.md:
   Sembilan keterbatasan implementasi dan
@@ -71,9 +73,11 @@ source produksi, atau evidence historis.
 | P | 1 |
 | Total | 22 |
 
-LV-V05 tetap dipertahankan dalam inventaris
-historis, tetapi tidak berlaku pada kontrak
-spesifikasi MVP yang valid.
+LV-V05 tetap dipertahankan dalam inventaris historis, tetapi N/A pada kontrak MVP historis tanpa izin null. Jalur bertipe pada main terbaru mendukung nullable; definisi baru v4 masih pending.
+
+Rancangan v4 memisahkan 8 ID wajib murni (termasuk LV-V05 bersyarat), 12 saran murni dan 2 campuran (LV-S05 dan LV-V01). Seluruh test perilaku internal menentukan LOLOS, bersama bagian aturan wajib applicable; saran tidak menggagalkan kelulusan tetapi tetap diperiksa/dilaporkan. Kriteria ini tidak berlaku retrospektif pada profil historis.
+
+Dokumen lintas paket: `../../PRD_Critic_Agent_v1.4.md`, `../laravel-rubric/rubrik-laravel-12-v4.md` (draf), notulen dan paket rapat K-1–K-9/P-10. Dokumen internal yang memuat contoh corpus tidak diberikan kepada penilai.
 
 ## Keterbatasan Implementasi
 
@@ -94,8 +98,9 @@ dasar usulan pelabelan dan evaluasi corpus.
 Corpus terdiri dari 45 controller dan
 990 pasangan controller-rule.
 
-Tiga usulan interpretasi label masih
-menunggu persetujuan.
+Tiga interpretasi label sudah disetujui secara prinsip menurut laporan tim, tetapi belum diterapkan. Aktual C846/V68/NA53/U23; proyeksi C849/V68/NA53/U20. Total tetap 990. Corpus belum di-review manusia independen, belum dibekukan dan bukan held-out. Proyeksi bukan akurasi.
+
+Pekerjaan lanjutan: pengesahan rubrik/definisi LV-V05, contoh K-8, klarifikasi atribusi, review independen dan penguncian label, evaluasi baseline development, implementasi dan pengujian v4 sebelum pembekuan final-v3. P-10 memilih B generik; P-08/P-11 belum diputuskan.
 
 Prediksi Critic tidak boleh digunakan untuk
 menyesuaikan reference label agar terlihat
@@ -106,7 +111,7 @@ sesuai dengan hasil sistem.
 SHA256SUMS.json mencatat SHA-256 dari
 tujuh dokumen dalam direktori ini.
 
-Manifest tidak mencakup dirinya sendiri.
+Manifest tidak mencakup dirinya sendiri. Setelah revisi T2.10.3–5, manifest lama harus diperbarui pada T2.10.6 sebelum commit; dokumen ini belum mengklaim checksum baru terverifikasi. Jangan mengubah manifest evidence historis.
 
 Checksum dihitung dari byte aktual file,
 bukan representasi teks yang telah dinormalisasi
@@ -125,13 +130,14 @@ tanpa perubahan.
 
 ## Status
 
-- Documentation: prepared for verification.
-- Technical audit: completed with limitations.
-- Team approval: pending.
-- Ruleset frozen: false.
-- Corpus frozen: false.
+- Documentation: reconciled; local verification and checksum pending.
+- Technical audit/integration: completed with limitations (six unresolved fingerprint/protocol failures; full suite not PASS).
+- DEC-T2-001–010: approval reported by team; rubric text and new nullable definition pending.
+- Ruleset v4: not implemented/frozen.
+- Corpus frozen: false; independent accuracy evidence: not available.
 - Empirical evaluation: pending T3.
-- Production source changes: none.
+- Production source changes by document reconciliation: none.
+- Documentation commit, push and PR: pending.
 
 Paket ini merupakan checkpoint finalisasi
 dokumentasi, bukan bukti bahwa seluruh
