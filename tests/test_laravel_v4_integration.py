@@ -223,3 +223,23 @@ class LiveLaravelV4PintTests(unittest.TestCase):
             result = check_pint_for_v4(detector, FIXTURE, candidate, SPEC['controller'], unavailable)
             self.assertEqual(result['status'], 'ERROR')
             self.assertEqual(candidate.read_bytes(), FIXTURE.encode('utf-8'))
+
+
+class LaravelV4GroupedFeedbackTests(unittest.TestCase):
+    def test_one_slot_per_root_cause(self):
+        from critic_agent.laravel_profile import build_feedback_v4
+        crash = ('Expected response status code [200] but received 500.\n\nThe following exception occurred during '
+                 'the last request:\n\nError: Class "App\\Http\\Controllers\\Rule" not found in X.php:51\n')
+        dynamic = {'summary': {'cases': [{'name': f'test_update_{n}', 'outcome': 'failure', 'evidence': crash}
+                                         for n in ('a', 'b', 'c')]
+                               + [{'name': 'test_index_lists', 'outcome': 'failure', 'evidence': 'Expected 200'}]}}
+        v02 = [{'source': 'laravel', 'check': 'LV-V02', 'severity': 'MANDATORY', 'location': {'method': m, 'line': n},
+                'explanation': 'missing', 'evidence': f'line {n}'} for m, n in (('store', 19), ('update', 40))]
+        advisory = [dict(v02[0], check='LV-G05', severity='ADVISORY')]
+        feedback = build_feedback_v4(v02 + advisory, dynamic, 0)
+        self.assertEqual(feedback['total_findings'], 6)
+        self.assertEqual([(f['id'], f['check'] if 'check' in f else f['source'], f.get('occurrences', 1))
+                          for f in feedback['findings']],
+                         [('F-01', 'dynamic', 3), ('F-02', 'dynamic', 1), ('F-03', 'LV-V02', 2)])
+        self.assertEqual(feedback['findings'][2]['locations'],
+                         [{'method': 'store', 'line': 19}, {'method': 'update', 'line': 40}])

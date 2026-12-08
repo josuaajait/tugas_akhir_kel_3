@@ -1,0 +1,47 @@
+{
+  "spec_id": "mahasiswa",
+  "spec_version": "1.0",
+  "resource": "mahasiswa",
+  "model": "Mahasiswa",
+  "controller": "MahasiswaController",
+  "fields": [
+    {
+      "name": "nama",
+      "type": "string",
+      "rules": [
+        "required",
+        "string"
+      ]
+    },
+    {
+      "name": "nim",
+      "type": "string",
+      "rules": [
+        "required",
+        "string"
+      ]
+    }
+  ],
+  "operations": {
+    "index": {
+      "success_status": 200
+    },
+    "store": {
+      "success_status": 201,
+      "validation_error_status": 422
+    },
+    "show": {
+      "success_status": 200,
+      "not_found_status": 404
+    },
+    "update": {
+      "success_status": 200,
+      "validation_error_status": 422,
+      "not_found_status": 404
+    },
+    "destroy": {
+      "success_status": 204,
+      "not_found_status": 404
+    }
+  }
+}

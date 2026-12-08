@@ -448,5 +448,18 @@ class LocalPintCrossCheck(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
 
 
+@unittest.skipUnless(shutil.which('php'), 'PHP not available')
+class SometimesFieldTests(unittest.TestCase):
+    def test_sometimes_field_is_not_reported_as_optional_without_nullable(self):
+        import copy
+        from critic_agent.laravel_profile import ANALYZERS
+        spec = copy.deepcopy(SPEC)
+        spec['fields'][1] = {'name': 'price', 'type': 'integer', 'rules': ['sometimes', 'integer', 'min:0'], 'default': 0}
+        code = FIXTURE.replace("'price' => ['required', 'integer', 'min:0']", "'price' => ['sometimes', 'integer', 'min:0']")
+        self.assertIn('LV-V05', [f['check'] for f in analyze_laravel(code, spec)['findings']])  # pinned rule alone
+        for analyze in ANALYZERS.values():
+            self.assertNotIn('LV-V05', [f['check'] for f in analyze(code, spec)['findings']])
+
+
 if __name__ == '__main__':
     unittest.main()

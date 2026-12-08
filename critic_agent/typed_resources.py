@@ -10,9 +10,10 @@ import copy
 from datetime import date, timedelta
 import hashlib
 import json
+import re
 
 from . import resources as legacy
-from .typed_spec import (FORMATS, MAX_LENGTH, TEXTUAL, extended, field_bounds as _bounds, field_format,
+from .typed_spec import (FORMATS, MAX_LENGTH, SCALE, TEXTUAL, extended, field_bounds as _bounds, field_format, field_scale,
                          validate_spec, SpecError)
 
 ROOT, ROLES, _php = legacy.ROOT, legacy.ROLES, legacy._php
@@ -45,8 +46,8 @@ def _proxy(spec):
 def _validate(spec):
     legacy.validate_resource_spec(_proxy(spec))  # spec shape plus class/table name checks
     validate_spec(spec)
-    if all('nullable' in field['rules'] for field in spec['fields']):
-        raise SpecError('Minimal satu kolom harus wajib diisi (nullable false).')
+    if not any('required' in field['rules'] for field in spec['fields']):
+        raise SpecError('Minimal satu kolom harus wajib diisi (required).')
     for field in spec['fields']:
         bounds, kind, name = _bounds(field), field['type'], field['name']
         unique = any(rule.startswith('unique:') for rule in field['rules'])
@@ -87,7 +88,7 @@ def _fixture(field, index):
     if kind == 'decimal':
         low = bounds.get('min', min(0.0, bounds.get('max', 100.0)-100))
         high = bounds.get('max', low+100)
-        return _number(min(high, max(low, round(low+(high-low)*(index+1)/(len(ROLES)+1), 2))))
+        return _number(min(high, max(low, round(low+(high-low)*(index+1)/(len(ROLES)+1), field_scale(field)))))
     if kind == 'boolean':
         return index in (0, 2, 3)
     if kind == 'date':
@@ -129,6 +130,10 @@ def _typed_contract(spec):
             wrong += 'x'
         variants = [('type', INVALID.get(field['type'], wrong))]
         preset = field_format(field)
+        if any(re.fullmatch(SCALE, rule) for rule in field['rules']):
+            step = 10**-(field_scale(field)+1)  # one decimal place more than allowed
+            base = fixtures['new'][name]
+            variants.append(('scale', round(base+step if base+step <= bounds.get('max', base+1) else base-step, 6)))
         if preset == 'url':
             variants.append(('format', 'bukan-url'))
         elif preset:
@@ -142,6 +147,8 @@ def _typed_contract(spec):
                 variants.append((label, outside))
         if 'nullable' in field['rules']:
             valid.append({'name': name+'_null', 'payload': dict(fixtures['new'], **{name: None})})
+        if 'sometimes' in field['rules']:
+            variants.append(('null', None))  # may be omitted, never null
         if any(rule.startswith('unique:') for rule in field['rules']):
             variants.append(('unique', fixtures['other'][name]))
         invalid.extend({'name': name+'_'+label, 'field': name,
@@ -182,7 +189,7 @@ def _column(spec, field):
         size = _bounds(field).get('max', 255)
         return f"$table->string({_php(name)}, {size})->primary();" if kind == 'string' \
             else f"$table->integer({_php(name)})->primary();"
-    expression = f"$table->{COLUMNS.get(kind, 'text')}({_php(name)}"+(', 15, 2)' if kind == 'decimal' else ')')
+    expression = f"$table->{COLUMNS.get(kind, 'text')}({_php(name)}"+(f', 15, {field_scale(field)})' if kind == 'decimal' else ')')
     if 'nullable' in field['rules']:
         expression += '->nullable()'
     if 'default' in field:

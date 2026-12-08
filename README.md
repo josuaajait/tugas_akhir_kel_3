@@ -93,9 +93,12 @@ Di terminal interaktif, program lebih dulu memeriksa Docker, Ollama, PHP, dan mo
 ```powershell
 python -m critic_agent spec --contoh
 python -m critic_agent spec --kolom 3
+python -m critic_agent spec --kolom 3 4
 python -m critic_agent start --spec-file spesifikasi.jsonc
 python -m critic_agent start --no-editor
 ```
+
+**Beberapa tabel.** Jawab pertanyaan jumlah kolom dengan angka dipisah koma (mis. `3,4` = dua tabel), atau tulis sendiri `{ "tables": [ {tabel 1}, {tabel 2} ] }`; format satu tabel tetap berlaku. Setiap tabel diproses berurutan sebagai resource terpisah (build harness, readiness, loop Qwen maksimal tiga revisi sendiri) dan diarsipkan di `tables/<nama_tabel>/` pada folder sesi. Status sesi adalah yang terburuk: `ERROR` > `BELUM LOLOS` > `LOLOS`; hasil per tabel ada di `tables` pada output. Relasi antar tabel (foreign key) belum didukung. Bila satu tabel gagal build/readiness, tabel berikutnya tidak dijalankan.
 
 ### Contoh lain
 

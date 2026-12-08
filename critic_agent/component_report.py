@@ -83,6 +83,7 @@ def component_report(run_directory, *, provisional=False):
         rows.append(row)
     report=summarize_components(rows,provisional=provisional,started_at=manifest['created_at'])
     report.update(engine_sha256=manifest['engine_sha256'],backend=manifest['backend'],
+                  profile=manifest.get('profile','spec-v1'),ruleset_sha256=manifest.get('ruleset_sha256'),
                   source_run_status=manifest['status'],corpus_sha256=manifest['corpus_sha256'])
     write_json(folder/('report-provisional.json' if provisional else 'report-reviewed.json'),report)
     return report

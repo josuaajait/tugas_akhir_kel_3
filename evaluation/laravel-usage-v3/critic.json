@@ -1,0 +1,4464 @@
+{
+  "mahasiswa_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_store_persists_payload_and_preserves_other."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_required_field_rejection_preserves_data with data set \"store_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "mahasiswa_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_store_persists_payload_and_preserves_other."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_required_field_rejection_preserves_data with data set \"store_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "mahasiswa_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 1,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_store_persists_payload_and_preserves_other."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "store"
+        },
+        "explanation": "Pemeriksaan perilaku store gagal pada test_required_field_rejection_preserves_data with data set \"store_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MahasiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "siswa_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "siswa_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nis\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 45
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 55
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "siswa_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nis\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "siswa_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 2,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nis\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "SiswaController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "minuman_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_nama\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_harga\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "minuman_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "minuman_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "minuman_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "no_whitespace_in_blank_line"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `no_whitespace_in_blank_line`: Remove trailing whitespace at the end of blank lines. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "MinumanController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_title\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_page_count\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s42_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s42_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s42_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 1,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s43_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s43_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s43_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "no_whitespace_in_blank_line"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `no_whitespace_in_blank_line`: Remove trailing whitespace at the end of blank lines. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s43_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s44_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 48
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 30
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 41
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s44_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s44_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "no_whitespace_in_blank_line"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `no_whitespace_in_blank_line`: Remove trailing whitespace at the end of blank lines. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "books_basic_s44_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "BookController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s42_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 53
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 63
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s42_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 63
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s42_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 44
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-R01",
+        "location": {
+          "method": "destroy",
+          "line": 59
+        },
+        "explanation": "Return every action with response()->json(data, status) or response()->noContent(). Do not use echo, print, printf, header(), http_response_code() or json_encode()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s42_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 44
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s43_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V02",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "The validation rules must be an inline array (or a local array variable) with a key for every field of the specification."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 62
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s43_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V02",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "The validation rules must be an inline array (or a local array variable) with a key for every field of the specification."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 62
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s43_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 1,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V02",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "The validation rules must be an inline array (or a local array variable) with a key for every field of the specification."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 62
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s44_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "destroy"
+        },
+        "explanation": "Pemeriksaan perilaku destroy gagal pada test_destroy_removes_only_target_and_returns_empty_204."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 53
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 63
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-R01",
+        "location": {
+          "method": "destroy",
+          "line": 71
+        },
+        "explanation": "Return every action with response()->json(data, status) or response()->noContent(). Do not use echo, print, printf, header(), http_response_code() or json_encode()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s44_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 53
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 63
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s44_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 63
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "inventory_items_basic_s44_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_label\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_stock\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_warehouse_code\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_reorder_level\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 44
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "StockItemController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s42_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s42_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s42_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s42_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 2,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s43_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 22
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 62
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s43_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 52
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 32
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 62
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s43_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 44
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s43_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 2,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 44
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s44_a0": {
+    "prediction": "problematic",
+    "dynamic_status": "PASSED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 19
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 20
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "store",
+          "line": 21
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 49
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 50
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G05",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "Write each field's validation rules as an array, e.g. ['required', 'string']."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "concat_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `concat_space`: Concatenation should be spaced according to configuration. Configuration: {\"spacing\": \"none\"}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "single_blank_line_at_eof"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `single_blank_line_at_eof`: A PHP file without end tag must always end with a single empty line feed. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s44_a1": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 51
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "show",
+          "line": 31
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "update",
+          "line": 42
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-E01",
+        "location": {
+          "method": "destroy",
+          "line": 61
+        },
+        "explanation": "Load the record with Model::findOrFail($id) so Laravel returns 404 automatically. Do not use find()/first() with a manual null check or abort(404)."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "not_operator_with_successor_space"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `not_operator_with_successor_space`: Logical NOT operators (`!`) should have one trailing whitespace. Configuration: true. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s44_a2": {
+    "prediction": "problematic",
+    "dynamic_status": "FAILED_INTERNAL",
+    "reused_from": null,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  },
+  "products_basic_s44_a3": {
+    "prediction": "problematic",
+    "dynamic_status": "reused",
+    "reused_from": 2,
+    "findings": [
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_update_changes_only_target."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_name\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_price\"."
+      },
+      {
+        "source": "dynamic",
+        "check": null,
+        "location": {
+          "method": "update"
+        },
+        "explanation": "Pemeriksaan perilaku update gagal pada test_required_field_rejection_preserves_data with data set \"update_sku\"."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-V03",
+        "location": {
+          "method": "update",
+          "line": 43
+        },
+        "explanation": "In update, a unique rule must be Rule::unique(table, column)->ignore($model) where $model is the record loaded with findOrFail. Never pass request input or the raw $id route value to ignore()."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "blank_line_before_statement"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `blank_line_before_statement`: An empty line feed must precede any configured statement. Configuration: {\"statements\": [\"continue\", \"return\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "ordered_imports"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `ordered_imports`: Ordering `use` statements. Configuration: {\"sort_algorithm\": \"alpha\", \"imports_order\": [\"const\", \"class\", \"function\"]}. The diff shows the expected formatting."
+      },
+      {
+        "source": "laravel",
+        "check": "LV-G01",
+        "location": {
+          "class": "ProductController",
+          "pint_rule": "trailing_comma_in_multiline"
+        },
+        "explanation": "Laravel Pint (preset laravel) rule `trailing_comma_in_multiline`: Arguments lists, array destructuring lists, arrays that are multi-line, `match`-lines and parameters lists must have a trailing comma. Configuration: {\"elements\": [\"arrays\"]}. The diff shows the expected formatting."
+      }
+    ]
+  }
+}

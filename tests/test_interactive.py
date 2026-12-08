@@ -271,12 +271,56 @@ class SpecInputTests(unittest.TestCase):
         self.assertEqual(SCHEMA['properties']['fields']['items']['properties']['type']['enum'], ['string', 'text', 'integer', 'decimal', 'boolean', 'date', 'email', 'enum', 'password'])
 
 
+TWO_TABLES_INPUT = """{
+  "tables": [
+    { "table": "books", "fields": [ { "name": "title", "type": "string", "unique": true, "rules": { "max": 80 } },
+                                    { "name": "pages", "type": "integer", "rules": { "min": 1 } } ] },
+    // tabel kedua
+    { "table": "members", "fields": [ { "name": "email", "type": "email", "unique": true } ] }
+  ]
+}
+"""
+
+
+class MultiTableSpecTests(unittest.TestCase):
+    def test_tables_block_gives_one_contract_per_table_and_single_stays_a_list_of_one(self):
+        from critic_agent.spec_input import load_user_specs
+        specs = load_user_specs(TWO_TABLES_INPUT)
+        self.assertEqual([(s['resource'], s['controller']) for s in specs],
+                         [('books', 'BookController'), ('members', 'MemberController')])
+        self.assertIn('unique:members,email', specs[1]['fields'][0]['rules'])
+        self.assertEqual([s['resource'] for s in load_user_specs(BOOKS_INPUT)], ['books'])
+
+    def test_problems_name_the_table_and_point_at_its_line(self):
+        from critic_agent.spec_input import SpecProblems, format_problems, load_user_specs
+        broken = TWO_TABLES_INPUT.replace('"type": "email"', '"type": "mail"')
+        with self.assertRaises(SpecProblems) as caught:
+            load_user_specs(broken)
+        rendered = format_problems(caught.exception)
+        self.assertIn('baris 6: Tabel 2: fields[1].type', rendered)
+        for text, message in ((TWO_TABLES_INPUT.replace('"members"', '"books"'), 'sudah ditulis'),
+                              ('{ "tables": [] }', 'minimal satu tabel'),
+                              ('{ "table": "x", "tables": [ { "table": "y", "fields": [ { "name": "a", '
+                               '"type": "string" } ] } ] }', 'tidak dipakai bersama')):
+            with self.subTest(message=message), self.assertRaises(SpecProblems) as caught:
+                load_user_specs(text)
+            self.assertIn(message, str(caught.exception))
+
+    def test_multi_table_template_parses_into_tables_with_their_columns(self):
+        from critic_agent.interactive import _columns
+        from critic_agent.spec_input import build_template, parse_text
+        self.assertEqual(_columns('3, 4'), [3, 4])
+        data = parse_text(build_template([2, 3]))[0]
+        self.assertEqual([len(table['fields']) for table in data['tables']], [2, 3])
+        self.assertIn('fields', parse_text(build_template([2]))[0])
+
+
 class InteractiveTests(unittest.TestCase):
     def collect(self, values, **kwargs):
         from critic_agent.interactive import collect_spec
         messages = []
         supplied = iter(values)
-        spec, _ = collect_spec(read=lambda prompt: next(supplied), write=messages.append, **kwargs)
+        [spec], _ = collect_spec(read=lambda prompt: next(supplied), write=messages.append, **kwargs)
         return spec, messages
 
     def test_collects_user_fields_into_reusable_contract(self):
@@ -334,7 +378,7 @@ class InteractiveTests(unittest.TestCase):
 
         from critic_agent.interactive import collect_spec
         messages = []
-        spec, source = collect_spec(read=read, write=messages.append,
+        [spec], source = collect_spec(read=read, write=messages.append,
                                     open_file=lambda path: opened.append(path) or True)
         self.assertEqual(spec['model'], 'Book')
         self.assertEqual(source, BOOKS_INPUT+'\n')
@@ -357,7 +401,7 @@ class InteractiveTests(unittest.TestCase):
         from critic_agent.interactive import collect_spec
         messages = []
         values = iter(['1', 'y'])
-        spec, _ = collect_spec(read=lambda prompt: next(values), write=messages.append, wait=wait,
+        [spec], _ = collect_spec(read=lambda prompt: next(values), write=messages.append, wait=wait,
                                open_file=lambda path: opened.append(path) or True)
         text = '\n'.join(messages)
         self.assertIn('Menunggu file disimpan', text)
@@ -575,6 +619,49 @@ class StartExecutionTests(unittest.TestCase):
         self.execute(readiness={'status': 'READY', 'image_id': 'sha256:'+'a'*64}, expected='BELUM LOLOS',
                      profile='laravel-12-v1', style={'status': 'FAILED_STYLE', 'image_id': 'sha256:'+'c'*64,
                                                      'fixers': ['blank_line_before_statement'], 'diff': '+'})
+
+    def test_two_tables_run_separate_loops_and_overall_status_is_the_worst(self):
+        from critic_agent.cli import main
+        from critic_agent.resources import ResourceDockerRunner
+        from test_static import GOOD
+        with temporary_directory() as tmp:
+            folder = Path(tmp)
+            build = folder/'built'
+            build.mkdir()
+            (build/'build_result.json').write_text(json.dumps({'status': 'BUILT'}))
+            spec_file = folder/'two.jsonc'
+            spec_file.write_text(TWO_TABLES_INPUT, encoding='utf-8')
+            built = []
+            # Qwen answers BookController both times: books passes, members fails its static contract.
+            with patch('builtins.input', side_effect=answers()+['y']), \
+                    patch('critic_agent.interactive.doctor', return_value=self.ready()), \
+                    patch('critic_agent.interactive.prepare_base', return_value='critic-laravel:dev'), \
+                    patch('critic_agent.interactive.build_resource',
+                          side_effect=lambda spec, *a, **k: built.append(spec['resource']) or build), \
+                    patch.object(ResourceDockerRunner, 'check_reference', return_value={
+                        'status': 'READY', 'image_id': 'sha256:'+'a'*64}), \
+                    patch.object(ResourceDockerRunner, 'check_candidate', return_value={
+                        'status': 'PASSED_INTERNAL', 'image_id': 'sha256:'+'a'*64,
+                        'summary': {'total': 12, 'passed': 12, 'failure': 0, 'error': 0, 'skipped': 0}}), \
+                    patch('critic_agent.ollama.OllamaClient.generate', return_value={
+                        'done': True, 'response': GOOD.replace('ProductController', 'BookController')}), \
+                    contextlib.redirect_stdout(io.StringIO()) as output, \
+                    contextlib.redirect_stderr(io.StringIO()):
+                code = main(['start', '--output', str(folder/'sessions'), '--max-revisions', '0',
+                             '--profile', 'spec-v1', '--spec-file', str(spec_file)])
+            result = json.loads(output.getvalue())
+            self.assertEqual(built, ['books', 'members'])
+            self.assertEqual((code, result['status']), (1, 'BELUM LOLOS'))
+            self.assertEqual([(t['table'], t['status']) for t in result['tables']],
+                             [('books', 'LOLOS'), ('members', 'BELUM LOLOS')])
+            session = Path(result['session_directory'])
+            self.assertEqual(len(json.loads((session/'spec.json').read_text())), 2)
+            for table in result['tables']:
+                run = Path(table['run_directory'])
+                self.assertEqual(run.parent, session/'tables'/table['table']/'runs')
+                self.assertEqual(json.loads((run/'spec.json').read_text())['resource'], table['table'])
+                self.assertTrue(table['history'])
+            self.assertTrue((session/'tables'/'members'/'readiness.json').is_file())
 
     def execute(self, *, readiness, expected, profile='spec-v1', style=None):
         from critic_agent.interactive import start_interactive

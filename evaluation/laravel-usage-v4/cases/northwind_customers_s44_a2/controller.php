@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Customer;
+use Illuminate\Validation\Rule;
+
+class CustomerController extends Controller
+{
+    public function index()
+    {
+        $customers = Customer::all();
+        return response()->json(['data' => $customers], 200);
+    }
+
+    public function store(Request $request)
+    {
+        $validatedData = $request->validate([
+            'customer_code' => ['required', 'string', 'min:5', 'max:5', Rule::unique('customers', 'customer_code')],
+            'company_name' => ['required', 'string', 'max:40'],
+            'contact_name' => ['nullable', 'string', 'max:30'],
+            'contact_title' => ['nullable', 'string', 'max:30'],
+            'address' => ['nullable', 'string', 'max:60'],
+            'city' => ['nullable', 'string', 'max:15'],
+            'region' => ['nullable', 'string', 'max:15'],
+            'postal_code' => ['nullable', 'string', 'max:10'],
+            'country' => ['nullable', 'string', 'max:15'],
+            'phone' => ['nullable', 'string', 'max:24'],
+            'fax' => ['nullable', 'string', 'max:24'],
+        ]);
+
+        $customer = Customer::create($validatedData);
+
+        return response()->json(['data' => $customer], 201);
+    }
+
+    public function show(string $customer_code)
+    {
+        $customer = Customer::where('customer_code', $customer_code)->firstOrFail();
+
+        return response()->json(['data' => $customer], 200);
+    }
+
+    public function update(Request $request, string $customer_code)
+    {
+        $customer = Customer::where('customer_code', $customer_code)->firstOrFail();
+
+        $validatedData = $request->validate([
+            'company_name' => ['nullable', 'string', 'max:40'],
+            'contact_name' => ['nullable', 'string', 'max:30'],
+            'contact_title' => ['nullable', 'string', 'max:30'],
+            'address' => ['nullable', 'string', 'max:60'],
+            'city' => ['nullable', 'string', 'max:15'],
+            'region' => ['nullable', 'string', 'max:15'],
+            'postal_code' => ['nullable', 'string', 'max:10'],
+            'country' => ['nullable', 'string', 'max:15'],
+            'phone' => ['nullable', 'string', 'max:24'],
+            'fax' => ['nullable', 'string', 'max:24'],
+        ]);
+
+        $customer->update($validatedData);
+
+        return response()->json(['data' => $customer], 200);
+    }
+
+    public function destroy(string $customer_code)
+    {
+        $customer = Customer::where('customer_code', $customer_code)->firstOrFail();
+
+        $customer->delete();
+
+        return response()->json([], 204);
+    }
+}

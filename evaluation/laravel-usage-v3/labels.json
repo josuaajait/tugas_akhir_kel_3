@@ -1,0 +1,760 @@
+{
+  "prepared_by": "Claude (asisten AI), atas permintaan pengguna",
+  "prepared_at": "2026-12-07",
+  "human_author_review_attested": false,
+  "review_status": "draft",
+  "method": "Pembacaan controller.php + spec.json terhadap teks aturan docs/draf-aturan-standar-laravel.md (ruleset laravel-12-v3) dan kontrak spesifikasi, ditambah Pint terkunci (pint-evidence.json) untuk LV-G01. Ditulis sebelum critic.json dibuka. Tidak ada suite acuan independen untuk spesifikasi ini, sehingga pelanggaran fungsional berasal dari pembacaan kode, bukan eksekusi. Untuk 24 kasus batch (books_basic, inventory_items_basic, products_basic) label fungsional juga didukung suite acuan development terpisah (reference-evidence.json). Label batch ditulis sebelum keputusan Critic batch dibuka.",
+  "notes": [
+    "destroy mengembalikan response()->json([], 204): tidak dicatat sebagai pelanggaran LV-R01 karena teks aturan mengizinkan response()->json(data, status).",
+    "LV-G01 mencakup seluruh fixer Pint yang gagal, termasuk ordered_imports (LV-G02 diperiksa lewat Pint).",
+    "response()->json('', 204) dan response()->json([], 204) tidak dicatat sebagai LV-R01 karena teks aturan mengizinkan response()->json(data, status).",
+    "Rule::unique('products')->ignore($product->id) tidak dicatat sebagai LV-V03 karena teks aturan mengizinkan key model; kegagalannya adalah import yang hilang."
+  ],
+  "cases": {
+    "books_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "update memvalidasi 'string'/'integer' tanpa required; PUT tanpa field diterima, kontrak mewajibkan 422."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi ditulis sebagai string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "show/update/destroy memakai find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (blank_line_before_statement, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof, trailing_comma_in_multiline)."
+        }
+      ]
+    },
+    "books_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual pada show/update/destroy."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (4 fixer)."
+        }
+      ]
+    },
+    "books_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (blank_line_before_statement, ordered_imports, trailing_comma_in_multiline)."
+        }
+      ]
+    },
+    "books_a3": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (blank_line_before_statement, ordered_imports)."
+        }
+      ]
+    },
+    "mahasiswa_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:nim_unique_extra",
+          "coverage": "reference_only",
+          "detail": "Menambah unique:mahasiswas,nim yang tidak ada di spesifikasi; nim duplikat yang sah ditolak. Cakupan test internal belum diverifikasi."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update memakai string 'unique:mahasiswas,nim,' . $id, bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (6 fixer)."
+        }
+      ]
+    },
+    "mahasiswa_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:nim_unique_extra",
+          "coverage": "reference_only",
+          "detail": "Sama dengan a0; hanya newline akhir file yang berubah."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique update lewat konkatenasi string."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (5 fixer)."
+        }
+      ]
+    },
+    "siswa_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique update lewat 'unique:siswa,nis,' . $id."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (6 fixer)."
+        }
+      ]
+    },
+    "siswa_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "update memakai Rule::unique tanpa use Illuminate\\Validation\\Rule; kelas App\\Http\\Controllers\\Rule tidak ada sehingga update gagal (error 500)."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "show/destroy masih find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (4 fixer)."
+        }
+      ]
+    },
+    "siswa_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Import Rule masih tidak ada; update gagal."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (3 fixer)."
+        }
+      ]
+    },
+    "minuman_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "update tanpa required pada nama dan harga."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (4 fixer)."
+        }
+      ]
+    },
+    "minuman_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (3 fixer)."
+        }
+      ]
+    },
+    "minuman_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (blank_line_before_statement, ordered_imports)."
+        }
+      ]
+    },
+    "minuman_a3": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal (no_whitespace_in_blank_line, ordered_imports)."
+        }
+      ]
+    },
+    "books_basic_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "books_basic_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "books_basic_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, ordered_imports."
+        }
+      ]
+    },
+    "books_basic_s43_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: no_whitespace_in_blank_line, ordered_imports."
+        }
+      ]
+    },
+    "books_basic_s43_a3": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $item->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "inventory_items_basic_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $item->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s42_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $item->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-R01",
+          "coverage": "internal_covered",
+          "detail": "destroy mengembalikan response('', 204), bukan response()->json() atau response()->noContent()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s42_a3": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $item->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s43_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "LV-V02",
+          "coverage": "internal_covered",
+          "detail": "Update tidak punya aturan untuk warehouse_code."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "inventory_items_basic_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "LV-V02",
+          "coverage": "internal_covered",
+          "detail": "Update tidak punya aturan untuk warehouse_code."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "spec:destroy_response",
+          "coverage": "internal_covered",
+          "detail": "response()->empty() tidak ada di ResponseFactory; destroy error, suite acuan gagal pada penghapusan."
+        },
+        {
+          "rule": "LV-R01",
+          "coverage": "internal_covered",
+          "detail": "destroy memakai response()->empty()->status(204)."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a3": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa required (dan inventory s43 tanpa aturan warehouse_code); suite acuan gagal pada PUT dengan field hilang."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $item->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, ordered_imports."
+        }
+      ]
+    },
+    "products_basic_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $product->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "products_basic_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "products_basic_s42_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, ordered_imports."
+        }
+      ]
+    },
+    "products_basic_s43_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $product->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: concat_space, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof."
+        }
+      ]
+    },
+    "products_basic_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: not_operator_with_successor_space, ordered_imports."
+        }
+      ]
+    },
+    "products_basic_s43_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: ordered_imports."
+        }
+      ]
+    },
+    "products_basic_s44_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-G05",
+          "coverage": "internal_covered",
+          "detail": "Aturan validasi string pipe."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "Unique di update lewat konkatenasi string ('. $product->id), bukan Rule::unique()->ignore($model)."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, concat_space, not_operator_with_successor_space, ordered_imports, single_blank_line_at_eof, trailing_comma_in_multiline."
+        }
+      ]
+    },
+    "products_basic_s44_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-E01",
+          "coverage": "internal_covered",
+          "detail": "find() + 404 manual, bukan findOrFail()."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, not_operator_with_successor_space, ordered_imports, trailing_comma_in_multiline."
+        }
+      ]
+    },
+    "products_basic_s44_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_rule_class_missing",
+          "coverage": "internal_covered",
+          "detail": "Rule::unique dipakai tanpa use Illuminate\\Validation\\Rule; update error, suite acuan gagal 13/33."
+        },
+        {
+          "rule": "LV-G01",
+          "coverage": "internal_covered",
+          "detail": "Pint gagal: blank_line_before_statement, ordered_imports, trailing_comma_in_multiline."
+        }
+      ]
+    }
+  }
+}

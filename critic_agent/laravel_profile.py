@@ -5,6 +5,8 @@ learns the rules through Critic feedback. Signatures follow the official
 `make:controller --api` stub. Profile spec-v1 (prompts.py/feedback.py) is unchanged.
 laravel-12-v2 and v3 differ from v1 only in their ruleset (v2: LV-E01 de-duplication,
 v3: full LV-R01 return check); older rulesets stay selectable to reproduce earlier runs.
+laravel-12-v4 (laravel_profile_v4.py) follows the frozen rubric: only mandatory rules and the internal
+tests decide LOLOS, and its feedback holds the blocking findings grouped per root cause.
 """
 import hashlib
 import json
@@ -31,10 +33,27 @@ LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE, LARAVEL_V3_PROFILE, 
 PROFILES = (SPEC_PROFILE,)+LARAVEL_PROFILES
 _RULESETS = {LARAVEL_V1_PROFILE: laravel_rules, LARAVEL_V2_PROFILE: laravel_rules_v2,
              LARAVEL_V3_PROFILE: laravel_rules_v3, LARAVEL_V4_PROFILE: laravel_profile_v4}
-ANALYZERS = {LARAVEL_V1_PROFILE: laravel_rules.analyze_laravel,
-             LARAVEL_V2_PROFILE: laravel_rules_v2.analyze_laravel_v2,
-             LARAVEL_V3_PROFILE: laravel_rules_v3.analyze_laravel_v3,
-             LARAVEL_V4_PROFILE: laravel_profile_v4.analyze_laravel_v4}
+
+
+def _static_view(spec):
+    """Spec as the pinned rulesets see it: a "sometimes" field (NOT NULL + default) counts as required,
+    so LV-V05 ("optional fields must be nullable") does not demand nullable for a NOT NULL column."""
+    if not any('sometimes' in field.get('rules', ()) for field in spec.get('fields', ())):
+        return spec
+    fields = [dict({k: v for k, v in field.items() if k != 'default'},
+                   rules=['required' if rule == 'sometimes' else rule for rule in field['rules']])
+              if 'sometimes' in field['rules'] else field for field in spec['fields']]
+    return dict(spec, fields=fields)
+
+
+def _viewing(analyze):
+    return lambda code, spec, php='php', **kwargs: analyze(code, _static_view(spec), php, **kwargs)
+
+
+ANALYZERS = {LARAVEL_V1_PROFILE: _viewing(laravel_rules.analyze_laravel),
+             LARAVEL_V2_PROFILE: _viewing(laravel_rules_v2.analyze_laravel_v2),
+             LARAVEL_V3_PROFILE: _viewing(laravel_rules_v3.analyze_laravel_v3),
+             LARAVEL_V4_PROFILE: _viewing(laravel_profile_v4.analyze_laravel_v4)}
 FEEDBACK_LIMIT = 5
 _OLD_SIGNATURES = 'index(), store(Request $request), show($id), update(Request $request, $id), destroy($id).'
 _NEW_SIGNATURES = ('index(), store(Request $request), show(string $id), update(Request $request, string $id), '
@@ -72,6 +91,29 @@ def combine_findings(static_findings, dynamic, style_findings):
     return combined
 
 
+def _root_cause(finding):
+    """Grouping key: same rule and explanation, or for behaviour tests the same server exception."""
+    if finding.get('source') == 'dynamic':
+        _, marker, after = finding['evidence'].partition('The following exception occurred during the last request:')
+        cause = next((line for line in after.splitlines() if line.strip()), '') if marker else ''
+        return ('dynamic', cause or finding['evidence'])
+    return (finding.get('source'), finding.get('check'), finding.get('explanation'))
+
+
+def group_findings(findings):
+    """One item per root cause, in first-seen order; repeats are kept as occurrences and locations."""
+    groups = {}
+    for finding in findings:
+        groups.setdefault(_root_cause(finding), []).append(finding)
+    grouped = []
+    for items in groups.values():
+        item = dict(items[0], id=f'F-{len(grouped)+1:02}')
+        if len(items) > 1:
+            item.update(occurrences=len(items), locations=[i['location'] for i in items])
+        grouped.append(item)
+    return grouped
+
+
 def build_feedback_laravel(findings: list, iteration: int, limit: int = FEEDBACK_LIMIT) -> dict:
     keys = ('id', 'source', 'check', 'location', 'explanation', 'evidence', 'documentation')
     selected = [{k: f[k] for k in keys if k in f} for f in findings[:limit]]
@@ -80,11 +122,12 @@ def build_feedback_laravel(findings: list, iteration: int, limit: int = FEEDBACK
 
 
 def build_feedback_v4(static_findings, dynamic, iteration, limit=FEEDBACK_LIMIT):
-    """Prioritize blocking findings and preserve the severity and mixed-rule component."""
+    """Blocking findings only, one slot per root cause; severity and mixed-rule component are kept."""
     mandatory = [f for f in static_findings if f.get('severity') == 'MANDATORY' or f.get('source') == 'format']
     blocking = combine_findings(mandatory, dynamic, [])
-    keys = ('id', 'source', 'check', 'severity', 'violated_part', 'location', 'explanation', 'evidence', 'documentation')
-    selected = [{key: f[key] for key in keys if key in f} for f in blocking[:limit]]
+    keys = ('id', 'source', 'check', 'severity', 'violated_part', 'location', 'occurrences', 'locations',
+            'explanation', 'evidence', 'documentation')
+    selected = [{key: f[key] for key in keys if key in f} for f in group_findings(blocking)[:limit]]
     return {'iteration': iteration, 'status': 'FAIL' if blocking else 'PASS',
             'total_findings': len(blocking), 'findings': selected}
 
@@ -96,4 +139,5 @@ def profile_manifest(profile=LARAVEL_PROFILE):
                 'feedback_limit': FEEDBACK_LIMIT}
     if profile == LARAVEL_V4_PROFILE:
         manifest['detector_sources_sha256'] = ruleset.source_hashes()
+        manifest['feedback_grouping'] = 'root_cause'
     return manifest

@@ -512,6 +512,36 @@ class LaravelChecksV4Tests(unittest.TestCase):
         )
 
 
+    def unique_update(self, rule):
+        spec = deepcopy(SPEC)
+        spec["fields"][0]["rules"].append("unique:widgets,name")
+        code = BASE.replace("'name' => ['required', 'string', 'max:100'],",
+                            "'name' => ['required', 'string', 'max:100', " + rule + "],")
+        return code, spec
+
+    def test_20_not_found_guard_before_validation(self):
+        code, spec = self.unique_update("Rule::unique('widgets', 'name')->ignore($widget)")
+        guarded = code.replace("$widget = Widget::findOrFail($id);",
+                               "$widget = Widget::find($id);\n\n        if (!$widget) {\n"
+                               "            return response()->json(['error' => 'Not found'], 404);\n        }")
+        result = self.analyze(guarded, spec)
+        self.assertEqual(self.part(result, "LV-V01", "core"), "COMPLIANT")
+        self.assertEqual(self.status(result, "LV-V03"), "COMPLIANT")
+        # A guard that does not end the request is still unsupported flow.
+        open_guard = guarded.replace("return response()->json(['error' => 'Not found'], 404);", "$widget = null;")
+        self.assertEqual(self.part(self.analyze(open_guard, spec), "LV-V01", "core"), "NOT_EVALUATED")
+
+    def test_21_unimported_rule(self):
+        code, spec = self.unique_update("Rule::unique('widgets', 'name')->ignore($widget)")
+        result = self.analyze(code.replace("use Illuminate\\Validation\\Rule;\n", ""), spec)
+        self.assertEqual(self.status(result, "LV-V03"), "VIOLATED")
+        self.assertIn("not imported", result["rule_results"]["LV-V03"]["reason"])
+
+    def test_22_concatenated_string_unique(self):
+        code, spec = self.unique_update("'unique:widgets,name,' . $widget->id")
+        self.assertEqual(self.status(self.analyze(code, spec), "LV-V03"), "VIOLATED")
+
+
 if __name__ == "__main__":
 
     unittest.main(verbosity=2)
