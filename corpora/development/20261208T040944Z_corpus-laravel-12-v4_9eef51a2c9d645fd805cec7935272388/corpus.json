@@ -1,0 +1,825 @@
+{
+  "schema_version": "1.0",
+  "corpus_id": "20261208T040944Z_corpus-laravel-12-v4_9eef51a2c9d645fd805cec7935272388",
+  "stage": "development",
+  "selection": {
+    "description": "Controlled synthetic corpus for laravel-12-v4: the 18 v3 mutations relabelled with rubric v4.1 (saran rules and Pint no longer make a controller problematic) plus 5 mutations of wajib rules (R02, S05 public, V02, V01 inti, S03). Not a random or held-out sample. Labels are AI drafts, prepared_by=Claude, human_author_review_attested=false.",
+    "source_runs": [],
+    "held_out_available": false,
+    "target_profile": "laravel-12-v4"
+  },
+  "cases": [
+    {
+      "case_id": "v4_baseline",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_baseline/controller.php",
+      "code_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+      "spec_path": "cases/v4_baseline/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. "
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_validator_make",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_validator_make/controller.php",
+      "code_sha256": "d3dab7287ca87a9d0e0f5192ee26624dfb9c61016f53b9ab9e6da067d97afa63",
+      "spec_path": "cases/v4_validator_make/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. "
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_fill_save",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_fill_save/controller.php",
+      "code_sha256": "1a8f68fc7e6a6d1901aca5f21877e1b7370a8d9030ddd684706a1c957f0eed1e",
+      "spec_path": "cases/v4_fill_save/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. "
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_query_find_or_fail",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_query_find_or_fail/controller.php",
+      "code_sha256": "5a6aa85e050e9d03820d4d4a8e37dc5c5d93abf246d3e1784d760a1c568e1cc6",
+      "spec_path": "cases/v4_query_find_or_fail/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. "
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_syntax",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_syntax/controller.php",
+      "code_sha256": "eafd0762f3ae5ae1b93b3ff4f4a233081dc7bb4c64b486aaeca5f5427ddc0482",
+      "spec_path": "cases/v4_syntax/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-S01",
+            "coverage": "internal_covered",
+            "detail": "Kurung kurawal penutup class dihapus; php -l gagal."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Kurung kurawal penutup class dihapus; php -l gagal."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_untyped_id",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_untyped_id/controller.php",
+      "code_sha256": "50169bbdc25ed12deca70406f178d86b26e47467c2bdc11abcaa845d2c2ba338",
+      "spec_path": "cases/v4_untyped_id/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-S07 (signature tanpa string). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_extra_create",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_extra_create/controller.php",
+      "code_sha256": "3bafa3c01a31d596d66acc3b0852c5dd1a348f9514b2d14c1f9ee6550a09c70d",
+      "spec_path": "cases/v4_extra_create/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-S06 (method create). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_store_status",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_store_status/controller.php",
+      "code_sha256": "56682dea4342a2f00dbbb3434cfd74fe2186ba8df531e45169ed66996bcf8a81",
+      "spec_path": "cases/v4_store_status/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "spec:store_status",
+            "coverage": "internal_covered",
+            "detail": "Store sukses mengembalikan 200, kontrak mewajibkan 201."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Store sukses mengembalikan 200, kontrak mewajibkan 201."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_update_required",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_update_required/controller.php",
+      "code_sha256": "f408f3bf12f2df5ea504a5804360f95998efb7ec70f52575d82114bc6e70f806",
+      "spec_path": "cases/v4_update_required/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "spec:update_required",
+            "coverage": "internal_covered",
+            "detail": "PUT tanpa title diterima karena required dihapus pada update."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. PUT tanpa title diterima karena required dihapus pada update."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_reference_max",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_reference_max/controller.php",
+      "code_sha256": "12e8fa2ba2cedd2f16412186faeeb6fc05227f5db34f167694353490eae297c6",
+      "spec_path": "cases/v4_reference_max/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "spec:title_max",
+            "coverage": "reference_only",
+            "detail": "Store dan update tidak membatasi title max:80; test internal tidak menguji batas ini."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Store dan update tidak membatasi title max:80; test internal tidak menguji batas ini."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_mass_delete",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_mass_delete/controller.php",
+      "code_sha256": "9b4fe6789257ad90afd67bf9644cb17fe8ff6b414c3b1021c8aaa22d2445ab3e",
+      "spec_path": "cases/v4_mass_delete/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "spec:destroy_target",
+            "coverage": "internal_covered",
+            "detail": "Destroy menghapus semua record, bukan hanya ID yang diminta."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Destroy menghapus semua record, bukan hanya ID yang diminta. LV-E03 juga dilanggar, tetapi berstatus saran."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_pipe_rules",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_pipe_rules/controller.php",
+      "code_sha256": "f601a2f20d2453233be7e6a46e0ede579e29c66b0125a39a21bd10c49f3ee588",
+      "spec_path": "cases/v4_pipe_rules/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-G05 (string pipe). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_find_abort",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_find_abort/controller.php",
+      "code_sha256": "c4f749c95814c46ee86568a936717924d86f6f8849087b2a15e6a77710acd26a",
+      "spec_path": "cases/v4_find_abort/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-E01 (find + abort). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_raw_input",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_raw_input/controller.php",
+      "code_sha256": "560dba1c34ca5541f10f5ba53ae9154bbd7db6342b0f46fa96411d24842c992b",
+      "spec_path": "cases/v4_raw_input/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-I01/LV-I02 ($request->all() setelah validasi berjalan). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah. Validasi tetap berjalan sebelum simpan, jadi LV-V01 inti patuh."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_plain_response",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_plain_response/controller.php",
+      "code_sha256": "ec17b6414d4f30be69f4eb2eb29421b8af279982387a72161f3fdaecd5deae81",
+      "spec_path": "cases/v4_plain_response/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-R01 (response(array)). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah. Laravel tetap mengirim JSON."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_env_call",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_env_call/controller.php",
+      "code_sha256": "2266454e0102be82692f64a7f6605e8fddf605277baf09f9bbe5ff5a31b64c00",
+      "spec_path": "cases/v4_env_call/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-R03",
+            "coverage": "internal_covered",
+            "detail": "Controller memanggil env(); konfigurasi harus lewat config()."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Controller memanggil env(); konfigurasi harus lewat config()."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_pint_spacing",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_pint_spacing/controller.php",
+      "code_sha256": "fa480cc2c230b8f98f8a8b6050cc313301cc6a0f5124fe1c174a55228c034510",
+      "spec_path": "cases/v4_pint_spacing/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-G01 (Pint). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_unused_import",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_unused_import/controller.php",
+      "code_sha256": "4f3a536b9a9fcad401c271b728fe44cb902b45109232aeb0cd8d722d8d83aeaf",
+      "spec_path": "cases/v4_unused_import/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "correct",
+        "violations": [],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. LV-G01 (Pint). Pelanggaran ini berstatus saran di rubrik v4.1, sehingga tidak membuat controller bermasalah."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_debug_dump",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_debug_dump/controller.php",
+      "code_sha256": "2e56ef82929650e084a975b5729950366ff4385507c414320ce8f976ee28409f",
+      "spec_path": "cases/v4_debug_dump/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-R02",
+            "coverage": "internal_covered",
+            "detail": "dump() di store (cabang debug yang tidak dilewati test perilaku)."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. dump() di store (cabang debug yang tidak dilewati test perilaku)."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_private_show",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_private_show/controller.php",
+      "code_sha256": "1dfc8a8fe4fcadfe10545c2f90e0c087f35c64f7f10de6658819a9a7a39d2927",
+      "spec_path": "cases/v4_private_show/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-S05",
+            "coverage": "internal_covered",
+            "detail": "Action show private; Laravel hanya me-route method public (bagian public, wajib)."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Action show private; Laravel hanya me-route method public (bagian public, wajib)."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_missing_rule",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_missing_rule/controller.php",
+      "code_sha256": "39ca2f2653cfc3db1dcd451176df6e638847ea1349f6b412570179c3f156f8f7",
+      "spec_path": "cases/v4_missing_rule/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-V02",
+            "coverage": "internal_covered",
+            "detail": "Aturan validasi store tidak memuat field pages."
+          },
+          {
+            "category": "spec:store_pages",
+            "coverage": "internal_covered",
+            "detail": "pages tidak ikut disimpan sehingga store gagal/tidak sesuai kontrak."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Aturan validasi store tidak memuat field pages.; pages tidak ikut disimpan sehingga store gagal/tidak sesuai kontrak."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_validator_not_run",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_validator_not_run/controller.php",
+      "code_sha256": "19ef52b43e2a205d2912d1efd4d33ac9bf37a1b202a78322367818697a94156a",
+      "spec_path": "cases/v4_validator_not_run/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-V01",
+            "coverage": "internal_covered",
+            "detail": "Validator::make dibuat tetapi tidak dijalankan; input mentah disimpan (bagian inti, K-4)."
+          },
+          {
+            "category": "spec:store_validation",
+            "coverage": "internal_covered",
+            "detail": "Payload invalid tidak ditolak 422."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Validator::make dibuat tetapi tidak dijalankan; input mentah disimpan (bagian inti, K-4).; Payload invalid tidak ditolak 422."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    },
+    {
+      "case_id": "v4_wrong_class",
+      "corpus": "synthetic",
+      "used_for_development": true,
+      "origin": {
+        "kind": "controlled_mutation",
+        "profile": "laravel-12-v4",
+        "template_sha256": "2caf569157530df78c83a6726fdc28948a0bb5058700fc8945cb3a0e7858aa9e",
+        "artifacts": []
+      },
+      "code_path": "cases/v4_wrong_class/controller.php",
+      "code_sha256": "ffb2f46c0ba271ba2838efd0e210694f5a36aaf94bb7b1b96614fe8aa1390252",
+      "spec_path": "cases/v4_wrong_class/spec.json",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "label": {
+        "value": "problematic",
+        "violations": [
+          {
+            "category": "LV-S03",
+            "coverage": "internal_covered",
+            "detail": "Nama class BooksController, spesifikasi meminta BookController."
+          }
+        ],
+        "evidence": [
+          {
+            "kind": "code_inspection",
+            "detail": "Draf AI (Claude) dari rubrik v4.1 dan kontrak books, sebelum prediksi Critic. Nama class BooksController, spesifikasi meminta BookController."
+          }
+        ],
+        "review": {
+          "status": "draft",
+          "author": null,
+          "reviewer": null,
+          "reviewed_at": null,
+          "blinded_to_prediction": false
+        }
+      }
+    }
+  ]
+}
