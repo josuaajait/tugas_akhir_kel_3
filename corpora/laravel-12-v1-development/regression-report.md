@@ -161,3 +161,22 @@ terhadap keterbatasan yang telah didokumentasikan.
 
 Label per kasus dan evidence internal tidak
 dipublikasikan melalui pull request ini.
+## Subsequent Publication Decision
+
+Laporan regression testing ini merekam kondisi
+commit 4d531b5 sebelum publikasi snapshot anotasi awal.
+
+Pada tahap integrasi berikutnya, empat file JSON
+snapshot anotasi awal dipublikasikan melalui
+direktori labels/ untuk mendukung kolaborasi
+dan evaluasi eksploratif Critic Agent.
+
+Publikasi tidak mengubah isi, checksum,
+atau status metodologis snapshot.
+
+Label tetap berstatus preliminary AI-assisted,
+bukan ground truth final atau hasil penilaian
+independen secara blind.
+
+Reviewer yang telah melihat label acuan tidak
+dapat dikategorikan sebagai reviewer blind.

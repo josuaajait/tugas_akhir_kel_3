@@ -1,0 +1,69 @@
+{
+  "count": 4,
+  "records": [
+    {
+      "record_id": "REC-001",
+      "case_id": "SYN-006",
+      "rule_ids": [
+        "LV-I01",
+        "LV-I02"
+      ],
+      "preliminary_decision": {
+        "LV-I01": "VIOLATED",
+        "LV-I02": "COMPLIANT"
+      },
+      "reason": "Attribute the shared raw-input defect to LV-I01 under K-1.",
+      "researcher_approval": true,
+      "team_ratified": false,
+      "status": "PENDING_TEAM_RATIFICATION"
+    },
+    {
+      "record_id": "REC-002",
+      "case_id": "SYN-016",
+      "rule_ids": [
+        "LV-V01",
+        "LV-I01"
+      ],
+      "preliminary_decision": {
+        "LV-V01": "VIOLATED",
+        "LV-I01": "VIOLATED"
+      },
+      "reason": "Validation order and persistence data provenance are treated as distinct defects.",
+      "researcher_approval": true,
+      "team_ratified": false,
+      "status": "PENDING_TEAM_RATIFICATION"
+    },
+    {
+      "record_id": "REC-004",
+      "case_id": "EDGE-005",
+      "rule_ids": [
+        "LV-V01",
+        "LV-I01"
+      ],
+      "preliminary_decision": {
+        "LV-V01": "VIOLATED",
+        "LV-I01": "VIOLATED"
+      },
+      "reason": "Ineffective validation and persistence using getData() require separate corrections.",
+      "researcher_approval": true,
+      "team_ratified": false,
+      "status": "PENDING_TEAM_RATIFICATION"
+    },
+    {
+      "record_id": "REC-007",
+      "case_id": "QWN-008",
+      "rule_ids": [
+        "LV-V02",
+        "LV-V03"
+      ],
+      "preliminary_decision": {
+        "LV-V02": "VIOLATED",
+        "LV-V03": "VIOLATED"
+      },
+      "reason": "Field coverage and unique validation attribution require team ratification.",
+      "researcher_approval": true,
+      "team_ratified": false,
+      "status": "PENDING_TEAM_RATIFICATION"
+    }
+  ]
+}
