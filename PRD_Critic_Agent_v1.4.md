@@ -1,9 +1,9 @@
 # PRD: Rancang Bangun Mekanisme Critic Agent untuk Self-Debugging pada Kode Program yang Dihasilkan oleh Qwen2.5-7B-Instruct
 
 **Jenis dokumen:** Product Requirements Document (prototipe Tugas Akhir D-III)  
-**Versi:** 1.4 — **DRAF revisi rekonsiliasi T2, belum disahkan tim**
+**Versi:** 1.4 — **DRAF revisi rekonsiliasi T2 dan sinkronisasi T3.2, belum disahkan sebagai PRD final**
 
-**Tanggal draf:** 6 Desember 2026; revisi rekonsiliasi T2: 7 Desember 2026. Draf awal disusun Claude (asisten AI) atas permintaan pemilik repo dari PRD v1.3, `docs/addendum-prd-standar-laravel.md`, dan audit 6 Desember 2026. Revisi T2 disusun berbantuan AI berdasarkan keputusan tim yang dilaporkan dan dokumen repository; pengesahan dokumen revisi belum dilakukan. PRD v1.3 tetap berlaku sebagai acuan definisi lama dan tidak diubah.
+**Tanggal draf:** 6 Desember 2026; revisi rekonsiliasi T2 dan sinkronisasi pembekuan rubrik T3.2: 7 Desember 2026. Draf awal disusun Claude (asisten AI) atas permintaan pemilik repo dari PRD v1.3, `docs/addendum-prd-standar-laravel.md`, dan audit 6 Desember 2026. Revisi T2 disusun berbantuan AI berdasarkan keputusan tim yang dilaporkan dan dokumen repository; pengesahan PRD secara keseluruhan belum dilakukan. Pengesahan dan pembekuan rubrik v4 pada T3.2 dicatat terpisah; keduanya tidak berarti PRD final atau protokol evaluasi telah disahkan. PRD v1.3 tetap berlaku sebagai acuan definisi lama dan tidak diubah.
 
 **Penulis:** Tim peneliti — Mikhael Josua Roganda; Johannes Christian Pratama Sitorus; Joys Lamlam Dominiq Christy Tampubolon (sesuai proposal)
 
@@ -16,21 +16,29 @@
 - **Prompt awal tidak menyebut standar Laravel.** Signature mengikuti stub resmi `make:controller --api` (bagian 9.1.1).
 - **Ruleset berversi** (FR-21) dan **Pint** (FR-22). Nomor FR-15/FR-16 pada addendum bentrok dengan FR yang sudah ada, jadi diganti menjadi FR-21/FR-22.
 - **Bagian 12.9 baru:** penilaian independen kepatuhan, tiga panel hasil yang tidak boleh dicampur, dan batas klaim. Isinya mengikuti audit 6 Desember 2026 (V-01–V-07).
-- **Hal yang belum diputuskan** dicatat pada 14.2. Status pertanyaan diperbarui berdasarkan rekonsiliasi T2, tanpa menyatakan pengesahan atau pembekuan telah selesai.
+- **Hal yang belum diputuskan** dicatat pada 14.2. Status pertanyaan diperbarui berdasarkan rekonsiliasi T2 dan pembekuan rubrik T3.2; pembekuan protokol, corpus, label dan artefak evaluasi akhir tetap belum dilakukan.
 
 **Rekonsiliasi metodologi T2 — 7 Desember 2026:**
 
-- Dasar perubahan: review T2 atas 22 aturan dan keputusan K-1–K-9 serta P-10 yang dilaporkan tim dalam `evaluation/laravel-rubric/rapat-keputusan-rubrik-v3.md` dan `notulen-keputusan-rubrik-v3.md` (direktori yang sama), serta draf `rubrik-laravel-12-v4.md`. Tanggal rapat sebenarnya dan pengesahan dokumen masih harus dicatat tim. Keputusan T2 yang telah disampaikan tim perlu direkonsiliasi pada decision record T2.
+- Dasar perubahan: review T2 atas 22 aturan dan keputusan K-1–K-9 serta P-10 yang dilaporkan tim dalam `evaluation/laravel-rubric/rapat-keputusan-rubrik-v3.md` dan `notulen-keputusan-rubrik-v3.md` (direktori yang sama), serta `rubrik-laravel-12-v4.md`. Keputusan T2 telah direkonsiliasi pada decision record T2 dan digabungkan melalui PR #8. Status pengesahan dan pembekuan rubrik diperbarui pada catatan T3.2 di bawah.
 - Profil `spec-v1` dan `laravel-12-v1/v2/v3` dipertahankan sebagai profil historis dengan definisi, implementasi, fingerprint dan hasil masing-masing. Perubahan kebijakan penerimaan diterapkan hanya pada versi baru.
 - K-5 dan K-8: rancangan `laravel-12-v4` membedakan aturan wajib dan saran. Aturan wajib yang applicable dan seluruh test perilaku internal menentukan LOLOS; temuan saran tetap diperiksa dan dilaporkan. Temuan wajib diprioritaskan sebelum saran dalam feedback bila revisi diperlukan. Definisi ini menggantikan keputusan 4 Desember untuk profil baru, bukan untuk data historis.
-- K-1–K-4: satu cacat dicatat pada aturan yang paling tepat; prioritas S → V/I → E → R → G (konfirmasi pada pengesahan rubrik). Cacat yang berbeda dapat melanggar aturan berbeda. LV-R01 menilai struktur respons pada action yang tersedia; debugging ditangani LV-R02; method hilang ditangani LV-S04. Validator yang tidak pernah dijalankan merupakan pelanggaran inti LV-V01, bukan pelanggaran tambahan LV-V04 untuk cacat yang sama.
+- K-1–K-4: satu cacat dicatat pada aturan yang paling tepat; prioritas S → V/I → E → R → G sesuai rubrik v4 yang disahkan. Cacat yang berbeda dapat melanggar aturan berbeda. LV-R01 menilai struktur respons pada action yang tersedia; debugging ditangani LV-R02; method hilang ditangani LV-S04. Validator yang tidak pernah dijalankan merupakan pelanggaran inti LV-V01, bukan pelanggaran tambahan LV-V04 untuk cacat yang sama.
 - K-7: return type tidak menjadi kriteria LV-S07; kegagalan runtime akibat return type tetap dapat dinilai melalui test perilaku. K-8: dasar LV-S02/LV-S03 adalah kontrak harness/spesifikasi, bukan kewajiban universal Laravel; LV-S06 menjadi saran.
-- LV-V05: kontrak historis yang seluruh field-nya required dan tidak nullable tetap N/A. Jalur spesifikasi bertipe tambahan telah tersedia pada source main (`f9a32b5`); usulan definisi v4 berdasarkan izin nilai null, bukan sekadar field optional, masih memerlukan pengesahan.
+- LV-V05: kontrak historis yang seluruh field-nya required dan tidak nullable tetap N/A. Jalur spesifikasi bertipe tambahan telah tersedia pada source main (`f9a32b5`); definisi v4 berdasarkan izin nilai null, bukan sekadar field optional, disetujui pada T3.2. Applicability tetap ditentukan dari kontrak terikat setiap kasus.
 - K-9: review perubahan kepatuhan memakai kode awal bersama, akhir A, dan akhir B; dua pasangan per spesifikasi, stratifikasi per spesifikasi dan seed `20261207`; penanganan label khusus dan penggantian sampel mengikuti 12.9.
 - P-10: B tetap generik; ablasi mengukur manfaat seluruh paket informasi feedback spesifik, bukan efek rincian diagnosis saja.
-- K-6: rubrik v4 dipersiapkan untuk dibekukan sebelum pelabelan. Rubrik v4 belum disahkan; profil v4 belum diimplementasikan; konfigurasi, label dan protokol final belum dibekukan. P-08, P-11 dan ambang K2 serta pertanyaan lain yang masih terbuka tetap dicatat pada 14.2.
+- K-6: rubrik v4 telah disahkan dan dibekukan pada T3.2. Profil detektor v4 belum diimplementasikan; konfigurasi, label dan protokol final belum dibekukan. P-08, P-11 dan ambang K2 serta pertanyaan lain yang masih terbuka tetap dicatat pada 14.2.
 
-Catatan ini merupakan perubahan kebutuhan penelitian berdasarkan evaluasi formatif, bukan klaim implementasi, hasil evaluasi sumatif atau persetujuan pembimbing atas semua rincian teknis baru.
+**Sinkronisasi T3.2 — 7 Desember 2026:**
+
+- Berdasarkan konfirmasi Johannes Sitorus, rapat berlangsung pada 7 Desember 2026 dengan Mikhael Josua Roganda (Project Manager) dan Johannes Sitorus (anggota); seluruh tim menyetujui rubrik dan tiga klarifikasi tambahan T3.2. Contoh K-8 telah disusun sebagai ilustrasi baru di catatan rapat, bukan sebagai data corpus.
+- LV-V05: field yang menurut spesifikasi boleh bernilai null harus memakai aturan `nullable`; optional tidak otomatis nullable. LV-R01: jika tidak ada action yang dapat dinilai, gunakan `UNDETERMINED`, bukan `COMPLIANT` otomatis. LV-V01/LV-V04: validasi tidak efektif dicatat pada bagian inti LV-V01; penanganan respons validasi manual yang efektif diatribusikan ke LV-V04 apabila merujuk cacat yang sama dengan bentuk validasi. Cacat berbeda tetap dinilai terpisah.
+- Pembekuan rubrik berhasil melalui `freeze_rubric.py` pada `2026-12-07T16:01:45+00:00` (23.01.45 WIB). Manifest `evaluation/laravel-rubric/rubrik-laravel-12-v4.freeze.json` mencatat identitas rubrik dan catatan rapat. Kedua SHA-256 diverifikasi secara independen menggunakan PowerShell `Get-FileHash` dengan hasil True/True (lihat bagian 15).
+- Rubrik v4 yang dibekukan tidak ditimpa; perubahan kriteria berikutnya harus memakai versi baru (misalnya v4.1), dengan riwayat dan alasan yang terdokumentasi. Pengesahan rubrik tidak menetapkan penilai independen, tidak mengunci reference label/corpus, tidak membekukan protokol evaluasi, dan tidak mengesahkan PRD ini secara keseluruhan.
+- Integrasi T3 pada commit `549b082` mencatat 52/52 tooling test lulus tanpa failure/error dan corpus tetap utuh. Ini merupakan verifikasi kompatibilitas tooling, bukan ketepatan deteksi atau kelulusan keseluruhan produk. Enam failure fingerprint historis belum diverifikasi ulang. Pengembangan typed specification dan harness MySQL pada main `81c503f` telah terintegrasi; sinkronisasi T3.2 ini tidak mengubah kontrak historis SQLite atau menetapkan perluasan tersebut sebagai ruang lingkup evaluasi final. Kesesuaian implementasi baru dengan kontrak dan suite evaluasi perlu divalidasi terpisah.
+
+Catatan ini merupakan perubahan kebutuhan penelitian berdasarkan evaluasi formatif dan pencatatan pembekuan rubrik, bukan klaim implementasi v4, hasil evaluasi sumatif atau persetujuan pembimbing atas semua rincian teknis baru.
 
 **Catatan perubahan v1.3:**
 
@@ -53,7 +61,7 @@ Critic Agent **tidak memakai LLM**. Ia bekerja dengan **analisis statis** dan **
 
 Self-debugging didefinisikan sebagai pemeriksaan dan perbaikan kode secara otomatis tanpa intervensi manusia selama loop. Bukti pemeriksaan berasal dari alat eksternal; Qwen berperan sebagai pembangkit dan perevisi kode. Critic Agent sendiri tidak merevisi kode dengan LLM.
 
-Yang dioptimasi adalah **kesesuaian kode terhadap spesifikasi permintaan user dan kepatuhan terhadap standar Laravel** menurut dokumentasi resmi Laravel 12.x dan profil penelitian `laravel-12-v*`, bukan performa (kecepatan/memori). Tidak semua aturan profil merupakan kewajiban Laravel: sebagian berasal dari kontrak harness/spesifikasi, prasyarat runtime, atau pilihan proyek. Rancangan v4 membedakan aturan wajib dan saran (draf `evaluation/laravel-rubric/rubrik-laravel-12-v4.md`); versi historis tetap memakai definisi masing-masing. Evaluasi memisahkan ketepatan deteksi Critic, perubahan kode awal–akhir, dan perbedaan hasil umpan balik spesifik–generik. LOLOS merupakan putusan internal profil, bukan jaminan lulus test acuan atau tidak adanya temuan saran.
+Yang dioptimasi adalah **kesesuaian kode terhadap spesifikasi permintaan user dan kepatuhan terhadap standar Laravel** menurut dokumentasi resmi Laravel 12.x dan profil penelitian `laravel-12-v*`, bukan performa (kecepatan/memori). Tidak semua aturan profil merupakan kewajiban Laravel: sebagian berasal dari kontrak harness/spesifikasi, prasyarat runtime, atau pilihan proyek. Rancangan v4 membedakan aturan wajib dan saran (rubrik beku `evaluation/laravel-rubric/rubrik-laravel-12-v4.md`); versi historis tetap memakai definisi masing-masing. Evaluasi memisahkan ketepatan deteksi Critic, perubahan kode awal–akhir, dan perbedaan hasil umpan balik spesifik–generik. LOLOS merupakan putusan internal profil, bukan jaminan lulus test acuan atau tidak adanya temuan saran.
 
 **Definisi operasional agent:** Critic adalah komponen otomatis berbasis aturan yang menerima kode dan spesifikasi, menjalankan alat pemeriksaan, menggabungkan bukti menjadi penilaian, lalu memilih temuan untuk umpan balik dalam loop yang dikelola orkestrator. Istilah agent tidak mengandaikan LLM, pembelajaran, atau perencanaan umum di dalam Critic. Analisis statis memeriksa sintaks, kontrak struktur, dan aturan standar Laravel berbasis token (validasi, input, Eloquent, respons, runtime). Gaya kode diperiksa Laravel Pint. Bukti kesesuaian perilaku terutama berasal dari test dinamis. Kontribusi yang dievaluasi adalah integrasi pemeriksaan dan umpan balik otomatis, bukan kebaruan algoritma analisis statis.
 
@@ -333,7 +341,7 @@ Respons validasi 422 memuat objek `errors` dengan nama field yang bermasalah; te
 
 Kontrak dasar ini adalah keputusan implementasi PRD, dimasukkan ke prompt dan dokumentasi skema. Variasi format respons, metode update, atau aturan lain wajib dinyatakan eksplisit sebelum pembekuan. Spec Validator menolak aturan yang tidak didukung skema atau test acuan. Aturan yang sah tetapi belum dicakup test internal diberi label `reference_only` dalam matriks cakupan, bukan dianggap telah diperiksa. Setiap kasus memiliki ID aturan yang dipetakan pada bagian 12.6.
 
-Pada jalur spesifikasi bertipe tambahan, kontrak nilai null, field wajib, tipe, batas, fixture, dan perilaku POST/PUT harus dinyatakan sesuai skema dan suite yang digunakan. Optional (boleh tidak dikirim) tidak sama dengan nullable (boleh bernilai null). Dukungan tipe baru tidak otomatis memperluas cakupan evaluasi historis. Applicability LV-V05 mengikuti 12.9; definisi barunya menunggu pengesahan.
+Pada jalur spesifikasi bertipe tambahan, kontrak nilai null, field wajib, tipe, batas, fixture, dan perilaku POST/PUT harus dinyatakan sesuai skema dan suite yang digunakan. Optional (boleh tidak dikirim) tidak sama dengan nullable (boleh bernilai null). Dukungan tipe baru tidak otomatis memperluas cakupan evaluasi historis. Applicability LV-V05 mengikuti definisi yang disahkan pada rubrik v4 dan bagian 12.9; gunakan kontrak nilai null yang terikat pada kasus.
 
 ### 9.1.1 Kontrak integrasi Laravel
 
@@ -436,11 +444,11 @@ Laporan agregat dan komponen mengikuti bagian 12.8. Setiap proporsi disertai pem
 | **BELUM LOLOS** | Kandidat belum memenuhi kriteria kelulusan profil yang digunakan setelah revisi ke-3, menghasilkan kode identik sebelum batas tercapai, atau tetap gagal menghasilkan format kode yang valid setelah kesempatan revisi habis. Kandidat terakhir tetap menjadi keluaran akhir. |
 | **ERROR** | Proses tidak dapat diverifikasi karena masalah sistem (bukan kesalahan kode Qwen). Pint gagal berjalan atau keluarannya tidak terbaca termasuk `environment_error`. |
 
-**Pemetaan status aturan rancangan v4 (K-5; rubrik masih draf):**
+**Pemetaan status aturan rancangan v4 (K-5; rubrik telah disahkan dan dibekukan):**
 
 | Status | Aturan atau bagian aturan |
 | --- | --- |
-| Wajib | LV-S01, LV-S02, LV-S03, LV-S05 (public), LV-V01 (inti: validasi efektif sebelum simpan), LV-V02, LV-V03, LV-V05 (bila applicable; definisi baru belum disahkan), LV-R02, LV-R03, seluruh test perilaku internal sesuai spesifikasi. |
+| Wajib | LV-S01, LV-S02, LV-S03, LV-S05 (public), LV-V01 (inti: validasi efektif sebelum simpan), LV-V02, LV-V03, LV-V05 (bila applicable menurut kontrak nullable), LV-R02, LV-R03, seluruh test perilaku internal sesuai spesifikasi. |
 | Saran | LV-S04, LV-S05 (non-static), LV-S06, LV-S07, LV-V01 (cara validasi), LV-V04, LV-I01, LV-I02, LV-E01, LV-E02, LV-E03, LV-R01, LV-G01 (Pint), LV-G05. |
 
 Inventaris tetap 22 ID aturan; LV-S05 dan LV-V01 masing-masing memiliki bagian wajib dan saran, bukan ID tambahan. Method wajib yang hilang tetap dapat menyebabkan kegagalan test perilaku meskipun LV-S04 berstatus saran. Dasar aturan (E/C/P/K atau prasyarat runtime) dicatat terpisah dari status wajib/saran. Pemetaan ini adalah kebutuhan rancangan v4, bukan perilaku yang sudah diimplementasikan.
@@ -613,7 +621,7 @@ Ambil keluaran asli menurut aturan yang ditetapkan sebelum seleksi, misalnya sem
 
 **Pelabelan:** tiap contoh memiliki `case_id`, spesifikasi, label benar/bermasalah terhadap kontrak penuh, daftar pelanggaran, bukti respons/data, dan kategori `internal_covered` atau `reference_only` per pelanggaran. Penetapan label tidak bersumber dari prediksi Critic yang sedang dievaluasi. Gunakan pembacaan kode dan eksekusi independen terhadap kontrak; peninjau kedua menilai sebelum melihat hasil Critic. Nama penulis/peninjau dan penyelesaian perbedaan label dicatat menurut 12.6. Label yang belum disepakati ditandai belum dapat dinilai. Untuk korpus komponen, dua penilai menyelesaikan label independen dan mengunci label sebelum prediksi Critic dijalankan. Korpus development T3 (45 controller × 22 aturan) belum menjadi ground truth final; perubahan label hanya berdasarkan rubrik dan bukti, bukan prediksi Critic.
 
-**Unit klasifikasi utama adalah satu contoh kode**, bukan satu temuan. Pada profil historis, gunakan definisi positif/negatif sesuai protokol historis. Untuk rancangan v4, bedakan prediksi kegagalan syarat kelulusan (aturan wajib dan test perilaku) dari keberadaan temuan saran. Ground truth dan prediksi harus memakai target klasifikasi yang sama; temuan saran saja tidak otomatis berarti BELUM LOLOS. Analisis deteksi seluruh aturan, termasuk saran dan bagian aturan campuran, dilaporkan terpisah sebagai pelengkap. Definisi operasional target tingkat kode dan agregasi final harus ditetapkan sebelum pembekuan (P-11); jangan mengubah definisi setelah melihat hasil.
+**Unit klasifikasi utama adalah satu contoh kode**, bukan satu temuan. Pada profil historis, gunakan definisi positif/negatif sesuai protokol historis. Untuk rancangan v4, bedakan prediksi kegagalan syarat kelulusan (aturan wajib dan test perilaku) dari keberadaan temuan saran. Ground truth dan prediksi harus memakai target klasifikasi yang sama; temuan saran saja tidak otomatis berarti BELUM LOLOS. Analisis deteksi seluruh aturan, termasuk saran dan bagian aturan campuran, dilaporkan terpisah sebagai pelengkap. Definisi operasional target tingkat kode dan agregasi final harus ditetapkan sebelum pembekuan protokol evaluasi terkait (P-11); jangan mengubah definisi setelah melihat hasil.
 
 | Ground truth | Prediksi Critic | Kategori |
 | --- | --- | --- |
@@ -628,7 +636,7 @@ Ambil keluaran asli menurut aturan yang ditetapkan sebelum seleksi, misalnya sem
 
 Sajikan confusion matrix terpisah per asal korpus. Bedakan kemampuan pada mutasi dalam cakupan dari kemampuan terhadap kontrak penuh. Dalam penilaian kontrak penuh, kode dengan satu-satunya pelanggaran `reference_only` yang lolos Critic tetap **FN**, bukan dihapus untuk memperbesar recall. Analisis subset dalam cakupan boleh dilaporkan dengan definisi/penyebut eksplisit, tanpa mengklaimnya sebagai recall keseluruhan. Pada contoh dengan banyak pelanggaran, audit kecocokan alasan deteksi karena TP tingkat kode tidak membuktikan semua kesalahan ditemukan.
 
-Penilaian per aturan/temuan bersifat tambahan dan tidak menggantikan metrik tingkat kode. `NOT_APPLICABLE` dan `UNDETERMINED` pada reference label dikecualikan dari confusion matrix biner, dengan jumlah dan alasan dilaporkan. `NOT_EVALUATED` adalah status pemeriksaan Critic, bukan label acuan dan tidak otomatis TN. Untuk pasangan acuan C/V yang tidak diperiksa Critic, laporkan coverage serta alasan; perlakuan agregasi akhir ditetapkan sebelum pembekuan. Bila tidak ada kasus applicable, metrik per aturan dilaporkan N/A. Syntax error yang dikonfirmasi lint melanggar LV-S01; aturan lain tidak otomatis melanggar atau patuh. K-1–K-4, K-7 dan applicability mengikuti rubrik yang disahkan. ERROR lingkungan dan label belum pasti dilaporkan terpisah; aturan pembilang/penyebut mengikuti 12.3 dan kelengkapan pelaporan mengikuti 12.8.
+Penilaian per aturan/temuan bersifat tambahan dan tidak menggantikan metrik tingkat kode. `NOT_APPLICABLE` dan `UNDETERMINED` pada reference label dikecualikan dari confusion matrix biner, dengan jumlah dan alasan dilaporkan. `NOT_EVALUATED` adalah status pemeriksaan Critic, bukan label acuan dan tidak otomatis TN. Untuk pasangan acuan C/V yang tidak diperiksa Critic, laporkan coverage serta alasan; perlakuan agregasi akhir ditetapkan sebelum pembekuan protokol evaluasi terkait (P-11). Bila tidak ada kasus applicable, metrik per aturan dilaporkan N/A. Syntax error yang dikonfirmasi lint melanggar LV-S01; aturan lain tidak otomatis melanggar atau patuh. K-1–K-4, K-7 dan applicability mengikuti rubrik yang disahkan. ERROR lingkungan dan label belum pasti dilaporkan terpisah; aturan pembilang/penyebut mengikuti 12.3 dan kelengkapan pelaporan mengikuti 12.8.
 
 ### 12.6 Persiapan dan pembekuan evaluasi
 
@@ -673,12 +681,12 @@ Kesimpulan awal–akhir hanya menggambarkan perubahan setelah loop. Sesuai P-10,
 | Dimensi | Alat ukur akhir |
 | --- | --- |
 | Fungsi | Suite acuan, seperti v1.3. |
-| Aturan LV-* token | Review manusia independen memakai rubrik yang disahkan dan dibekukan; kandidat rubrik adalah `evaluation/laravel-rubric/rubrik-laravel-12-v4.md` (masih draf). Rubrik v3 dipertahankan sebagai riwayat. Penilai tidak melihat prediksi Critic. |
+| Aturan LV-* token | Review manusia independen memakai `evaluation/laravel-rubric/rubrik-laravel-12-v4.md`, yang disahkan dan dibekukan pada 7 Desember 2026 (manifest `.freeze.json`, bagian 15). Rubrik v3 dipertahankan sebagai riwayat. Penilai tidak melihat prediksi Critic. |
 | Gaya | Pint terkunci. Untuk klaim sempit "lolos Pint versi dan preset X", Pint adalah alat ukur yang tepat. |
 
 **Prosedur penilaian independen.**
 
-1. Rubrik disahkan dan dibekukan sebelum pelabelan; catat versi, hash, peserta, tanggal sebenarnya, penugasan, paparan kasus, dan keputusan yang masih terbuka. Jangan mendistribusikan notulen atau contoh korpus yang mengungkap label kepada penilai.
+1. Rubrik disahkan dan dibekukan sebelum pelabelan independen; gerbang pembekuan rubrik v4 telah terpenuhi pada T3.2 (lihat bagian 15). Verifikasi hash sebelum penggunaan; penugasan dan paparan penilai independen masih harus dicatat, demikian pula keputusan protokol yang masih terbuka. Jangan mendistribusikan notulen atau contoh korpus yang mengungkap label kepada penilai.
 2. Paket memakai ID acak, menyamarkan identitas awal/akhir dan cabang A/B, dan tidak berisi prediksi Critic atau saran AI.
 3. Dua penilai berbeda yang bukan pembuat aturan/kasus. Paparan sebelumnya dicatat.
 4. Label, alasan, perbedaan, dan penyelesaiannya disimpan.
@@ -690,9 +698,9 @@ Laporkan per aturan jumlah melanggar→patuh, patuh→melanggar dan tetap, diser
 
 **Kapasitas review.** Dua penilai atas seluruh korpus T3 (45 × 22) berarti 1.980 keputusan awal sebelum rekonsiliasi. Sampel terjadwal yang mencakup kasus patuh, melanggar, dan keluaran Qwen baru, dengan penyebut yang dilaporkan jujur, diperbolehkan. Simpan kedua keputusan awal, perselisihan, dan jumlah kasus yang benar-benar selesai.
 
-Satu contoh patuh dan satu melanggar per aturan memberi bukti cakupan awal, **bukan** estimasi akurasi yang stabil. Pada kontrak historis dengan semua field `required` dan tanpa izin null (termasuk spesifikasi T3 yang telah diidentifikasi), LV-V05 berstatus `NOT_APPLICABLE`; verifikasi spesifikasi terikat tiap kasus. Tidak adanya temuan bukan bukti akurasi LV-V05. Jalur bertipe tambahan telah mendukung nullable pada source main `f9a32b5`. Definisi v4 yang diusulkan: field yang menurut spesifikasi boleh bernilai null memakai validasi `nullable`, sedangkan optional tidak otomatis nullable. Usulan belum disahkan; penyelesaian applicability dan kontrak nullable diperlukan sebelum rubrik dibekukan. Jangan menyatakan LV-V05 selalu N/A pada semua spesifikasi baru.
+Satu contoh patuh dan satu melanggar per aturan memberi bukti cakupan awal, **bukan** estimasi akurasi yang stabil. Pada kontrak historis dengan semua field `required` dan tanpa izin null (termasuk spesifikasi T3 yang telah diidentifikasi), LV-V05 berstatus `NOT_APPLICABLE`; verifikasi spesifikasi terikat tiap kasus. Tidak adanya temuan bukan bukti akurasi LV-V05. Jalur bertipe tambahan telah mendukung nullable pada source main `f9a32b5`. Definisi v4 yang disahkan dan dibekukan: field yang menurut spesifikasi boleh bernilai null memakai validasi `nullable`, sedangkan optional tidak otomatis nullable. Applicability ditentukan dari kontrak input tiap kasus, termasuk perilaku field default bila relevan. Jangan menyimpulkan bahwa dukungan field default selalu sama dengan izin nilai null tanpa memeriksa kontrak. Jangan menyatakan LV-V05 selalu N/A pada semua spesifikasi baru.
 
-**Atribusi cacat (K-1–K-4, K-7, K-8):** gunakan satu cacat pada aturan paling tepat, dengan prioritas S → V/I → E → R → G sesuai keputusan tim yang masih perlu konfirmasi saat pengesahan rubrik. Cacat berbeda dapat dinilai pada aturan berbeda. LV-R01 menilai struktur respons pada action yang tersedia, bukan keterjangkauan runtime; debugging dinilai LV-R02. Method hilang dihitung LV-S04; LV-R01 tidak otomatis melanggar karena action hilang, dan patuh hanya bila bagian yang dapat dinilai memenuhi kriteria. Bila tidak ada bukti yang dapat dinilai, gunakan label khusus sesuai rubrik. Validator yang dibuat tanpa menjalankan validasi efektif melanggar LV-V01 inti, bukan LV-V04 untuk cacat yang sama. Pemeriksaan `fails()`/`passes()` yang tidak digunakan untuk mengendalikan penyimpanan tidak membuktikan validasi efektif. LV-S07 menilai daftar parameter, bukan return type. LV-S02/LV-S03 berasal dari kontrak integrasi; LV-S06 adalah saran. Selisih perilaku detektor historis dengan definisi rubrik dicatat sebagai keterbatasan/temuan empiris, bukan alasan mengubah label agar sesuai prediksi.
+**Atribusi cacat (K-1–K-4, K-7, K-8):** gunakan satu cacat pada aturan paling tepat, dengan prioritas S → V/I → E → R → G sesuai keputusan tim pada rubrik v4 yang telah disahkan. Cacat berbeda dapat dinilai pada aturan berbeda. LV-R01 menilai struktur respons pada action yang tersedia, bukan keterjangkauan runtime; debugging dinilai LV-R02. Method hilang dihitung LV-S04; LV-R01 tidak otomatis melanggar karena action hilang, dan patuh hanya bila bagian yang dapat dinilai memenuhi kriteria. Bila tidak ada action yang dapat dinilai, gunakan `UNDETERMINED`, bukan kelulusan otomatis. Validator yang dibuat tanpa menjalankan validasi efektif melanggar LV-V01 inti, bukan LV-V04 untuk cacat yang sama. Pemeriksaan `fails()`/`passes()` yang tidak digunakan untuk mengendalikan penyimpanan tidak membuktikan validasi efektif. Untuk validasi yang efektif dengan penanganan respons manual, atribusikan cacat yang sama ke LV-V04 (saran), bukan kembali ke bagian cara LV-V01; cacat independen tetap dapat dinilai terpisah. LV-S07 menilai daftar parameter, bukan return type. LV-S02/LV-S03 berasal dari kontrak integrasi; LV-S06 adalah saran. Selisih perilaku detektor historis dengan definisi rubrik dicatat sebagai keterbatasan/temuan empiris, bukan alasan mengubah label agar sesuai prediksi.
 
 **Tiga panel hasil yang tidak boleh dicampur:**
 
@@ -700,7 +708,7 @@ Satu contoh patuh dan satu melanggar per aturan memberi bukti cakupan awal, **bu
 | --- | --- |
 | Historis `spec-v1` | Hasil fungsional development, matriks komponen lama, validasi teknis final-v1/v2, satu pasangan A/B development. Definisi LOLOS lama. |
 | Development profil Laravel | T1 (`laravel-12-v1`), penghitungan ulang dengan v2/v3, T4 (`readiness-v3`), T5 offline. Versi ruleset dicantumkan di setiap tabel. |
-| Sumatif paket `final-v3` | **Belum tersedia.** Rancangan profil v4 dan evaluator `final-v3` harus diimplementasikan, divalidasi dan dibekukan bersama rubrik, review, protokol, model, suite, image dan manifest sebelum run final. |
+| Sumatif paket `final-v3` | **Belum tersedia.** Rancangan profil v4 dan evaluator `final-v3` harus diimplementasikan, divalidasi dan dibekukan bersama review, protokol, model, suite, image dan manifest sebelum run final; identitas rubrik v4 yang telah dibekukan diverifikasi dan diikat pada paket tersebut. |
 
 Membandingkan persentase LOLOS lintas definisi mencampurkan kualitas kode, syarat penerimaan, prompt signature, dan kesempatan umpan balik. Hal ini dilarang tanpa penjelasan. Penghitungan ulang temuan versi baru pada kode lama tidak menunjukkan apa yang akan dihasilkan Qwen seandainya menerima umpan balik versi baru.
 
@@ -759,10 +767,10 @@ Membandingkan persentase LOLOS lintas definisi mencampurkan kualitas kode, syara
 | P-06 | Berapa jumlah contoh kode komponen dan ambang precision/recall/FPR? | Tetapkan distribusi per korpus/cakupan dan ambang bersama pembimbing sebelum sumatif; hasil data formatif tetap dilabeli sebagai formatif. |
 | P-07 | Siapa pembuat dan peninjau setiap artefak evaluasi? | Tim mencatat penugasan silang pada M2 dan menyelesaikan bukti peninjauan sebelum M3; jangan mengasumsikan peninjau sudah mengerjakan. |
 | P-08 | **Belum diputuskan.** Batas dan bentuk umpan balik profil Laravel: tetap 5 (B01), semua temuan (B05), atau dikelompokkan (G06)? | Bukti offline T5 tersedia. Strategi terpilih diuji dengan Qwen pada data development tambahan sebelum pembekuan. Jangan diubah setelah melihat hasil final. |
-| P-09 | Cara evaluasi independen kepatuhan standar? | Rancangan 12.9: rubrik beku, dua penilai manusia independen, Pint terkunci, sampling K-9. Prosedur telah diperinci; penugasan, bukti review, dan pengesahan final masih terbuka. |
+| P-09 | Cara evaluasi independen kepatuhan standar? | Rancangan 12.9: rubrik beku, dua penilai manusia independen, Pint terkunci, sampling K-9. Rubrik v4 disahkan dan dibekukan; penugasan penilai independen, bukti review, serta pengesahan protokol evaluasi masih terbuka. |
 | P-10 | **Keputusan tim tercatat: (a).** | B tetap generik; ukur manfaat seluruh informasi spesifik, bukan diagnosis saja. Masukkan ke protokol sebelum pembekuan; adapter Laravel belum selesai. |
 | P-11 | **Belum diputuskan.** Outcome utama dan aturan keputusan evaluasi sumatif paket `final-v3`? | Tetapkan target tingkat kode, metrik utama, perlakuan status pemeriksaan dan aturan keputusan sebelum run final. |
-| P-12 | **Keputusan K-1–K-9 tercatat; pengesahan rubrik masih terbuka.** | Selesaikan definisi LV-V05 untuk nullable, konfirmasi prioritas K-1, contoh baru K-8 (bukan dari korpus), tanggal rapat, peran/paparan penilai, dan pengesahan/hash rubrik v4 sebelum pelabelan. Jangan menyatakan pembekuan telah dilakukan. |
+| P-12 | **Selesai untuk pengesahan dan pembekuan rubrik v4 (T3.2).** | K-1–K-9 dan tiga klarifikasi tambahan telah disetujui tim pada 7 Desember 2026; contoh K-8 dan catatan rapat tersedia, manifest pembekuan dibuat, kedua hash diverifikasi. Penunjukan dan paparan penilai independen tetap terbuka (P-07/P-09); P-11 serta pembekuan protokol dan corpus belum selesai. |
 | P-13 | **Belum diputuskan.** Review paket final-v2 (0/401 keputusan): diselesaikan penuh, review sampel dengan penyebut nyata, atau dihentikan sebagai arsip? | Putuskan tim; klaim "final-v2 selesai direview" hanya boleh bila formulir benar-benar selesai. |
 | P-14 | **Belum diputuskan.** Ambang K2 (usulan 80/75/20) untuk definisi baru? | Tetapkan bersama pembimbing sebelum sumatif. |
 
@@ -782,9 +790,26 @@ Membandingkan persentase LOLOS lintas definisi mencampurkan kualitas kode, syara
 | Penguatan evaluasi: manfaat informasi feedback spesifik dibandingkan generik | T6; FR-20; P-10 opsi (a); ablasi 12.2; batas klaim 12.8 |
 | Perubahan arah v1.4: spesifikasi dan standar Laravel | T1, T4, T5; FR-03, FR-07, FR-10, FR-21, FR-22; bagian 9.1.1, 10, 12.9 |
 | Rekonsiliasi T2: K-1–K-4 dan K-7/K-8 | FR-07, 9.1.1, 12.5, 12.9; kriteria rubrik v4, satu cacat satu aturan, return type bebas, dasar aturan dibedakan. |
-| Rekonsiliasi T2: K-5/K-6 dan DEC-T2-003 | FR-10, FR-12, FR-21/22, 10, 12.6, 12.9; wajib/saran, preservasi versi historis, applicability LV-V05 (definisi baru masih terbuka), pembekuan rubrik/profil baru. |
+| Rekonsiliasi T2: K-5/K-6 dan DEC-T2-003 | FR-10, FR-12, FR-21/22, 10, 12.6, 12.9; wajib/saran, preservasi versi historis, applicability LV-V05 (definisi baru disahkan pada T3.2), pembekuan rubrik; implementasi dan pembekuan profil baru masih diperlukan. |
 | Rekonsiliasi T2: K-9 dan P-10 | FR-15/17/20, 12.2, 12.8–12.9, 14.2; review berpasangan, sampling terstratifikasi, B generik. |
+| T3.2: pengesahan dan pembekuan rubrik Laravel v4 | FR-07/17/21, 9.1, 10, 12.5–12.6, 12.9 dan P-12; LV-V05, LV-R01, atribusi LV-V01/LV-V04, manifest dan hash di bawah. |
 | Pelaksanaan bertahap dalam batas waktu TA | Pembagian FR bagian 5 dan milestone bagian 16 |
+
+**Keterlacakan pembekuan rubrik T3.2 (K-6 / P-12):**
+
+| Artefak | Identitas / SHA-256 |
+| --- | --- |
+| Rubrik | `evaluation/laravel-rubric/rubrik-laravel-12-v4.md` |
+| SHA-256 rubrik | `df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1` |
+| Catatan rapat | `evaluation/laravel-rubric/rapat-keputusan-rubrik-v3.md` |
+| SHA-256 catatan rapat | `cd00fae7625a59ea24f835a8d15a1fe043dd3032c40cea3ba3b16677f9a03613` |
+| Manifest | `evaluation/laravel-rubric/rubrik-laravel-12-v4.freeze.json` |
+| Tanggal rapat | 2026-12-07 |
+| Peserta yang tercatat | Mikhael Josua Roganda (PM); Johannes Sitorus (anggota) |
+| Waktu pembekuan UTC | `2026-12-07T16:01:45+00:00` |
+| Verifikasi independen | `Rubric integrity: True`; `Decision record integrity: True` |
+
+Manifest ini mengikat rubrik dan catatan rapat, bukan versi detektor, label corpus atau konfigurasi eksperimen. Pemeriksaan hash membuktikan kecocokan byte berkas terhadap manifest, bukan independensi penilai atau kebenaran seluruh hasil penelitian. P-11, P-08 dan keputusan terbuka lainnya tetap mengikuti 14.2.
 
 ## 16. Milestone dan penanggung jawab
 

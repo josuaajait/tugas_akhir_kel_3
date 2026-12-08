@@ -1,0 +1,182 @@
+{
+  "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f",
+  "source_root": "evaluation/laravel-development-t1",
+  "model": "qwen2.5:7b-instruct",
+  "dataset_type": "development",
+  "held_out": false,
+  "original_attempts": 14,
+  "unique_cases": 12,
+  "duplicate_occurrences": 2,
+  "deduplication": "exact_controller_and_spec_sha256",
+  "exclude_from_blind_review_packet": true,
+  "cases": [
+    {
+      "case_id": "QWN-001",
+      "controller_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "occurrences": [
+        {
+          "resource": "products",
+          "attempt": 0,
+          "source": "evaluation/laravel-development-t1/products/attempts/0/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-002",
+      "controller_sha256": "d76af7194f3cd5eb1f22d0deacbfc41bf2344a188dab37fad9726542a31b3133",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "occurrences": [
+        {
+          "resource": "products",
+          "attempt": 1,
+          "source": "evaluation/laravel-development-t1/products/attempts/1/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-003",
+      "controller_sha256": "a8782ae82d919e069d623da399cd4d903dfce3197a1361c200f3022fc5967d6a",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "occurrences": [
+        {
+          "resource": "products",
+          "attempt": 2,
+          "source": "evaluation/laravel-development-t1/products/attempts/2/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        },
+        {
+          "resource": "products",
+          "attempt": 3,
+          "source": "evaluation/laravel-development-t1/products/attempts/3/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-004",
+      "controller_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "occurrences": [
+        {
+          "resource": "books",
+          "attempt": 0,
+          "source": "evaluation/laravel-development-t1/books/attempts/0/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-005",
+      "controller_sha256": "67dbdbe82beed59ed027d1e3b06372868735dbe6e6f3e1eccc0fddad2486bbbc",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "occurrences": [
+        {
+          "resource": "books",
+          "attempt": 1,
+          "source": "evaluation/laravel-development-t1/books/attempts/1/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-006",
+      "controller_sha256": "75fb720046c65308a83c5265ba885de0cc8e99be9ccad4d60a12edd0459bc8df",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "occurrences": [
+        {
+          "resource": "books",
+          "attempt": 2,
+          "source": "evaluation/laravel-development-t1/books/attempts/2/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-007",
+      "controller_sha256": "4cf22da73c9e4ffcf6b412c08e4d548ae4e1593c05b917171ccb2597f2449ba3",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "occurrences": [
+        {
+          "resource": "books",
+          "attempt": 3,
+          "source": "evaluation/laravel-development-t1/books/attempts/3/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-008",
+      "controller_sha256": "e45b70a7967bae99248285ccbb30dda22d045378c01e277d027b651f7ab6ae8f",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf",
+      "occurrences": [
+        {
+          "resource": "inventory_items",
+          "attempt": 0,
+          "source": "evaluation/laravel-development-t1/inventory_items/attempts/0/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        },
+        {
+          "resource": "inventory_items",
+          "attempt": 1,
+          "source": "evaluation/laravel-development-t1/inventory_items/attempts/1/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-009",
+      "controller_sha256": "452d34c690551627e4d18274b3f3278b362eb3786556a3b119a787a52be602a3",
+      "spec_sha256": "174d0606d23e85e0bbd2e71a71a68696c51dcaef62c6f69b8cc9d0922d67e70c",
+      "occurrences": [
+        {
+          "resource": "notes",
+          "attempt": 0,
+          "source": "evaluation/laravel-development-t1/notes/attempts/0/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-010",
+      "controller_sha256": "34edae064bf2656863ccd1193e322fa6b7482f8c3f9b55123e7e3d42d6db0bd6",
+      "spec_sha256": "174d0606d23e85e0bbd2e71a71a68696c51dcaef62c6f69b8cc9d0922d67e70c",
+      "occurrences": [
+        {
+          "resource": "notes",
+          "attempt": 1,
+          "source": "evaluation/laravel-development-t1/notes/attempts/1/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-011",
+      "controller_sha256": "6a11dccc776eec596e1e846bc0d0aa9d0a53e94fe5c0014211641dc1b6220a2b",
+      "spec_sha256": "174d0606d23e85e0bbd2e71a71a68696c51dcaef62c6f69b8cc9d0922d67e70c",
+      "occurrences": [
+        {
+          "resource": "notes",
+          "attempt": 2,
+          "source": "evaluation/laravel-development-t1/notes/attempts/2/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    },
+    {
+      "case_id": "QWN-012",
+      "controller_sha256": "d8001d60e9151726e89be43b73a6ad640ca06efb98120d96f10c51842f2030a7",
+      "spec_sha256": "174d0606d23e85e0bbd2e71a71a68696c51dcaef62c6f69b8cc9d0922d67e70c",
+      "occurrences": [
+        {
+          "resource": "notes",
+          "attempt": 3,
+          "source": "evaluation/laravel-development-t1/notes/attempts/3/controller.php",
+          "source_commit": "94a439e5bffd256f838ed575fd027c30edf8473f"
+        }
+      ]
+    }
+  ]
+}
