@@ -1,0 +1,120 @@
+{
+  "spec_id": "northwind_products",
+  "spec_version": "1.0",
+  "resource": "products",
+  "model": "Product",
+  "controller": "ProductController",
+  "fields": [
+    {
+      "name": "product_name",
+      "type": "string",
+      "rules": [
+        "required",
+        "string",
+        "max:40"
+      ]
+    },
+    {
+      "name": "supplier_id",
+      "type": "integer",
+      "rules": [
+        "nullable",
+        "integer",
+        "min:1"
+      ]
+    },
+    {
+      "name": "category_id",
+      "type": "integer",
+      "rules": [
+        "nullable",
+        "integer",
+        "min:1"
+      ]
+    },
+    {
+      "name": "quantity_per_unit",
+      "type": "string",
+      "rules": [
+        "nullable",
+        "string",
+        "max:20"
+      ]
+    },
+    {
+      "name": "unit_price",
+      "type": "decimal",
+      "rules": [
+        "nullable",
+        "numeric",
+        "decimal:0,4",
+        "min:0"
+      ],
+      "default": 0
+    },
+    {
+      "name": "units_in_stock",
+      "type": "integer",
+      "rules": [
+        "nullable",
+        "integer",
+        "min:0",
+        "max:32767"
+      ],
+      "default": 0
+    },
+    {
+      "name": "units_on_order",
+      "type": "integer",
+      "rules": [
+        "nullable",
+        "integer",
+        "min:0",
+        "max:32767"
+      ],
+      "default": 0
+    },
+    {
+      "name": "reorder_level",
+      "type": "integer",
+      "rules": [
+        "nullable",
+        "integer",
+        "min:0",
+        "max:32767"
+      ],
+      "default": 0
+    },
+    {
+      "name": "discontinued",
+      "type": "boolean",
+      "rules": [
+        "sometimes",
+        "boolean"
+      ],
+      "default": false
+    }
+  ],
+  "operations": {
+    "index": {
+      "success_status": 200
+    },
+    "store": {
+      "success_status": 201,
+      "validation_error_status": 422
+    },
+    "show": {
+      "success_status": 200,
+      "not_found_status": 404
+    },
+    "update": {
+      "success_status": 200,
+      "validation_error_status": 422,
+      "not_found_status": 404
+    },
+    "destroy": {
+      "success_status": 204,
+      "not_found_status": 404
+    }
+  }
+}

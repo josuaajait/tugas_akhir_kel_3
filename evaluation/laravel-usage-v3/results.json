@@ -1,0 +1,764 @@
+{
+  "profile": "laravel-12-v3",
+  "label_status": "draft",
+  "raw_cases": 49,
+  "excluded": {
+    "duplicate": 12,
+    "no_code": 0,
+    "unlabeled": 0
+  },
+  "eligible": 37,
+  "matrix": {
+    "TP": 37,
+    "FN": 0,
+    "FP": 0,
+    "TN": 0
+  },
+  "precision": {
+    "numerator": 37,
+    "denominator": 37,
+    "percent": 100.0
+  },
+  "recall": {
+    "numerator": 37,
+    "denominator": 37,
+    "percent": 100.0
+  },
+  "fpr": {
+    "numerator": 0,
+    "denominator": 0,
+    "percent": null
+  },
+  "cases": [
+    {
+      "case_id": "mahasiswa_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:nim_unique_extra",
+        "LV-V03",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "spec:*"
+      ],
+      "missed": [
+        "LV-V03"
+      ],
+      "critic_extra": [],
+      "reason_match": "sebagian"
+    },
+    {
+      "case_id": "mahasiswa_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:nim_unique_extra",
+        "LV-V03",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "spec:*"
+      ],
+      "missed": [
+        "LV-V03"
+      ],
+      "critic_extra": [],
+      "reason_match": "sebagian"
+    },
+    {
+      "case_id": "siswa_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-V03",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "siswa_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "siswa_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "minuman_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "minuman_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "minuman_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "minuman_a3",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_a3",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_basic_s42_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_basic_s42_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_basic_s43_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_basic_s43_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "books_basic_s43_a3",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-E01",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-V03",
+        "LV-R01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-R01",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a3",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-V02",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V02",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-V02",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V02",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "spec:destroy_response",
+        "LV-R01",
+        "LV-V03",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-R01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-V03",
+        "LV-G05",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-V03",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a3",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_required",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s42_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s42_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s42_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s43_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s43_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s43_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s44_a0",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "LV-G05",
+        "LV-E01",
+        "LV-V03",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-G05",
+        "LV-V03"
+      ],
+      "missed": [],
+      "critic_extra": [],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s44_a1",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-E01",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-E01",
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    },
+    {
+      "case_id": "products_basic_s44_a2",
+      "truth": "problematic",
+      "prediction": "problematic",
+      "cell": "TP",
+      "label_rules": [
+        "spec:update_rule_class_missing",
+        "LV-G01"
+      ],
+      "critic_rules": [
+        "LV-G01",
+        "LV-V03",
+        "spec:*"
+      ],
+      "missed": [],
+      "critic_extra": [
+        "LV-V03"
+      ],
+      "reason_match": "cocok"
+    }
+  ]
+}

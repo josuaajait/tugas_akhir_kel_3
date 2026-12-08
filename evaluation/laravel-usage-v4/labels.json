@@ -1,0 +1,342 @@
+{
+  "profile": "laravel-12-v4",
+  "rubric": "evaluation/laravel-rubric/rubrik-laravel-12-v4.1.md (DRAF)",
+  "prepared_by": "Claude (asisten AI), atas permintaan pengguna",
+  "prepared_at": "2026-12-08",
+  "human_author_review_attested": false,
+  "review_status": "draft",
+  "method": "Pembacaan controller.php + spec.json terhadap rubrik v4.1 dan kontrak harness (model/migrasi/route customers dibaca dari konteks build), ditambah suite acuan development (reference-evidence.json) untuk books_basic, inventory_items_basic, products_basic. Northwind tidak punya suite acuan, sehingga label fungsionalnya dari pembacaan kode. Pint (pint-evidence.json) dicatat tetapi LV-G01 adalah saran dan tidak memengaruhi label. Ditulis sebelum critic.json dibuka.",
+  "positive_definition": "bermasalah = minimal satu aturan wajib rubrik v4.1 VIOLATED atau pelanggaran kontrak fungsional (spec:*). Aturan saran tidak dicatat sebagai pelanggaran.",
+  "notes": [
+    "String unique dengan id pengecualian (\"unique:t,c,\" . $x) dicatat LV-V03 karena kriteria PATUH v4.1 mensyaratkan Rule::unique()->ignore($model).",
+    "Rule::unique()->ignore($model->id) dan ->ignore($model) dengan model yang dimuat di update dicatat PATUH LV-V03 (v4.1); kegagalannya adalah import Rule yang hilang (spec:missing_import).",
+    "Update customers tanpa aturan unique sama sekali dicatat sebagai pelanggaran fungsional (spec:update_unique), bukan LV-V03, karena kriteria MELANGGAR LV-V03 tidak menyebut kasus ini.",
+    "Field nullable dengan default 0 (northwind products/orders): perilaku default saat field tidak dikirim tidak dapat dipastikan tanpa suite acuan; tidak dicatat sebagai pelanggaran.",
+    "Semua controller gagal Pint (FAILED_STYLE); ini saran di v4."
+  ],
+  "cases": {
+    "books_basic_s42_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "inventory_items_basic_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "'unique:...,' . $item->id' (string unique, bukan Rule::unique()->ignore). Suite acuan 57/57."
+        }
+      ]
+    },
+    "inventory_items_basic_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    },
+    "inventory_items_basic_s43_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $id"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "inventory_items_basic_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $id"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "inventory_items_basic_s43_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $item->id"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $id"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $item->id"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "inventory_items_basic_s44_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $item->id . ',id'"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "PUT adalah penggantian penuh; update tanpa required menerima payload tanpa field wajib (suite acuan: PUT_missing_* gagal)."
+        }
+      ]
+    },
+    "northwind_categories_s42_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "northwind_customers_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $customer->customer_code"
+        },
+        {
+          "rule": "spec:update_unique_sql",
+          "coverage": "internal_covered",
+          "detail": "Kolom pengecualian default 'id' tidak ada (PK customer_code), sehingga update gagal saat query unique."
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "company_name di update memakai nullable, padahal spesifikasi required dan PUT penggantian penuh; payload tanpa company_name tidak ditolak 422."
+        }
+      ]
+    },
+    "northwind_customers_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $customer->customer_code . ',customer_code'"
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "company_name di update memakai nullable, padahal spesifikasi required dan PUT penggantian penuh; payload tanpa company_name tidak ditolak 422."
+        }
+      ]
+    },
+    "northwind_customers_s43_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $id"
+        },
+        {
+          "rule": "spec:update_unique_sql",
+          "coverage": "internal_covered",
+          "detail": "Kolom pengecualian default 'id' tidak ada (PK customer_code), sehingga update gagal saat query unique."
+        }
+      ]
+    },
+    "northwind_customers_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di store dan update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    },
+    "northwind_customers_s43_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di store dan update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    },
+    "northwind_customers_s44_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_unique",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa aturan unique untuk customer_code; kode milik record lain tidak ditolak 422."
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "company_name di update memakai nullable, padahal spesifikasi required dan PUT penggantian penuh; payload tanpa company_name tidak ditolak 422."
+        }
+      ]
+    },
+    "northwind_customers_s44_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:update_unique",
+          "coverage": "internal_covered",
+          "detail": "Update tanpa aturan unique untuk customer_code; kode milik record lain tidak ditolak 422."
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "company_name di update memakai nullable, padahal spesifikasi required dan PUT penggantian penuh; payload tanpa company_name tidak ditolak 422."
+        }
+      ]
+    },
+    "northwind_customers_s44_a2": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V02",
+          "coverage": "internal_covered",
+          "detail": "customer_code tidak ada di aturan validasi update."
+        },
+        {
+          "rule": "spec:update_required",
+          "coverage": "internal_covered",
+          "detail": "company_name di update memakai nullable, padahal spesifikasi required dan PUT penggantian penuh; payload tanpa company_name tidak ditolak 422."
+        }
+      ]
+    },
+    "northwind_orders_s42_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "northwind_orders_s43_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "northwind_products_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:destroy_response",
+          "coverage": "internal_covered",
+          "detail": "destroy memanggil response()->empty(), method yang tidak ada di ResponseFactory; penghapusan tidak mengembalikan 204."
+        }
+      ]
+    },
+    "northwind_products_s42_a1": {
+      "label": "correct",
+      "violations": []
+    },
+    "northwind_products_s43_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "northwind_products_s44_a0": {
+      "label": "correct",
+      "violations": []
+    },
+    "products_basic_s42_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $product->id. Suite acuan 33/33."
+        }
+      ]
+    },
+    "products_basic_s42_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    },
+    "products_basic_s43_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $product->id. Suite acuan 33/33."
+        }
+      ]
+    },
+    "products_basic_s43_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    },
+    "products_basic_s44_a0": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "LV-V03",
+          "coverage": "internal_covered",
+          "detail": "string unique dengan . $id. Suite acuan 33/33."
+        }
+      ]
+    },
+    "products_basic_s44_a1": {
+      "label": "problematic",
+      "violations": [
+        {
+          "rule": "spec:missing_import",
+          "coverage": "internal_covered",
+          "detail": "Rule:: dipakai di update tanpa use Illuminate\\Validation\\Rule; kelas tidak ditemukan saat runtime."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "books_basic_s42_a0": {
+    "status": "PASSED_REFERENCE",
+    "reason": "all_tests_passed",
+    "image_id": "sha256:5c77ffde066bb23cc6ccb2d907bd1e7d6c723f90d13f520fbe5a91b286a11125",
+    "candidate_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+    "passed": 35,
+    "total": 35,
+    "failed": []
+  },
+  "inventory_items_basic_s42_a0": {
+    "status": "PASSED_REFERENCE",
+    "reason": "all_tests_passed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "941edcabb92b125a6fb4a45735ae8d5fb84d324703b5ae651dd65b13e752f127",
+    "passed": 57,
+    "total": 57,
+    "failed": []
+  },
+  "inventory_items_basic_s42_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "5dd4ea0793d8ed62a25ceee7697cfc2994fc5a3cb387caab3b3c290a3c0a3c01",
+    "passed": 31,
+    "total": 57,
+    "failed": [
+      "test_replacement_returns_and_persists_all_values_only_on_target",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_blank_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_blank_warehouse\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_label_array\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_warehouse_array\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_stock_text\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_reorder_fraction\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_label_too_long\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_warehouse_too_long\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_stock_below_min\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_stock_above_max\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_reorder_below_min\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_reorder_above_max\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_warehouse_duplicate\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_label_at_max\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_warehouse_at_max\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_stock_at_min\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_stock_at_max\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_reorder_at_min\"",
+      "test_boundary_payload_is_accepted_and_persisted with data set \"PUT_reorder_at_max\"",
+      "test_update_accepts_own_unique_values_and_preserves_neighbour",
+      "test_sequential_crud_reads_back_persisted_replacement_and_deletion"
+    ]
+  },
+  "inventory_items_basic_s43_a0": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "3aa7c097b443dd565780c2ab1b792faeac13c2c0495e554ba65642dac72f9016",
+    "passed": 51,
+    "total": 57,
+    "failed": [
+      "test_deletion_is_empty_204_and_removes_only_requested_record",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\"",
+      "test_sequential_crud_reads_back_persisted_replacement_and_deletion"
+    ]
+  },
+  "inventory_items_basic_s43_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "99053877a63cdf83dbdb33039005eebf0341e4b6334602a6350c8c32bd53e86d",
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\""
+    ]
+  },
+  "inventory_items_basic_s43_a2": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "9950ac8963a9839d60b1133c3d301ff751b6b20797a3bc66d125a4bb8781dd2e",
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\""
+    ]
+  },
+  "inventory_items_basic_s44_a0": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "7a7ea7de745e393a1cdf8454843c4c64fd7f269eea45644cc6238aaf80722832",
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\""
+    ]
+  },
+  "inventory_items_basic_s44_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "868f177240fbad63f53d3bfeed93133539c08779d3786700b1c0540aba9bbe15",
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\""
+    ]
+  },
+  "inventory_items_basic_s44_a2": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:4e78952b2c286bdbf2cd09fa7c44b6ff2d355f5318ab74ce23f66c9767159001",
+    "candidate_sha256": "fa67cfb363cc7173a38b1fc9dc14cec625a7382eb45ea6056609a96f72624f25",
+    "passed": 53,
+    "total": 57,
+    "failed": [
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_label\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_stock\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_warehouse_code\"",
+      "test_invalid_payload_reports_named_field_without_database_changes with data set \"PUT_missing_reorder_level\""
+    ]
+  },
+  "northwind_categories_s42_a0": {
+    "status": "no_reference_suite",
+    "reason": "Versi dasar mendukung string dan integer."
+  },
+  "northwind_customers_s42_a0": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s42_a1": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s43_a0": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s43_a1": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s43_a2": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s44_a0": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s44_a1": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_customers_s44_a2": {
+    "status": "no_reference_suite",
+    "reason": "Field wajib dan yang didukung: ['controller', 'fields', 'model', 'operations', 'resource', 'spec_id', 'spec_version']."
+  },
+  "northwind_orders_s42_a0": {
+    "status": "no_reference_suite",
+    "reason": "employee_id: wajib memuat required dan integer."
+  },
+  "northwind_orders_s43_a0": {
+    "status": "no_reference_suite",
+    "reason": "employee_id: wajib memuat required dan integer."
+  },
+  "northwind_products_s42_a0": {
+    "status": "no_reference_suite",
+    "reason": "supplier_id: wajib memuat required dan integer."
+  },
+  "northwind_products_s42_a1": {
+    "status": "no_reference_suite",
+    "reason": "supplier_id: wajib memuat required dan integer."
+  },
+  "northwind_products_s43_a0": {
+    "status": "no_reference_suite",
+    "reason": "supplier_id: wajib memuat required dan integer."
+  },
+  "northwind_products_s44_a0": {
+    "status": "no_reference_suite",
+    "reason": "supplier_id: wajib memuat required dan integer."
+  },
+  "products_basic_s42_a0": {
+    "status": "PASSED_REFERENCE",
+    "reason": "all_tests_passed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+    "passed": 33,
+    "total": 33,
+    "failed": []
+  },
+  "products_basic_s42_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "6bf2f8c7f782d5152bfbe9d884f6a9e5338ae5661a6f26f0d516cce967a79ed6",
+    "passed": 20,
+    "total": 33,
+    "failed": [
+      "test_update_replaces_target_and_preserves_neighbour",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_long_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_negative_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_invalid_integer\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_array_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_duplicate_sku\"",
+      "test_update_retains_own_unique_sku",
+      "test_crud_sequence_reads_back_changes"
+    ]
+  },
+  "products_basic_s43_a0": {
+    "status": "PASSED_REFERENCE",
+    "reason": "all_tests_passed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "f9f078f775003ed99ab387b0e7f665e6e92a3192a198bda88c1c5215786a7662",
+    "passed": 33,
+    "total": 33,
+    "failed": []
+  },
+  "products_basic_s43_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "6306e2d7b02d976d885ac8e9684238a99517235f9bd4a05e2bd741f325c0009a",
+    "passed": 20,
+    "total": 33,
+    "failed": [
+      "test_update_replaces_target_and_preserves_neighbour",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_long_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_negative_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_invalid_integer\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_array_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_duplicate_sku\"",
+      "test_update_retains_own_unique_sku",
+      "test_crud_sequence_reads_back_changes"
+    ]
+  },
+  "products_basic_s44_a0": {
+    "status": "PASSED_REFERENCE",
+    "reason": "all_tests_passed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "7bb5db0537c4f2ddb82d5837574a6524a5e699fb3a35ab5712e6dac97f236f52",
+    "passed": 33,
+    "total": 33,
+    "failed": []
+  },
+  "products_basic_s44_a1": {
+    "status": "FAILED_REFERENCE",
+    "reason": "tests_failed",
+    "image_id": "sha256:81e2a5f8b042ff1da1a766971f830c627c62de657e6805eb62404d485bcc6f66",
+    "candidate_sha256": "42e48e79e424cc32277456d60a0bc8d2a3d46f88be183cf07635de2ef9ebafb1",
+    "passed": 20,
+    "total": 33,
+    "failed": [
+      "test_update_replaces_target_and_preserves_neighbour",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_missing_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_empty_sku\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_long_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_negative_price\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_invalid_integer\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_array_name\"",
+      "test_invalid_input_reports_field_and_preserves_database with data set \"update_duplicate_sku\"",
+      "test_update_retains_own_unique_sku",
+      "test_crud_sequence_reads_back_changes"
+    ]
+  }
+}

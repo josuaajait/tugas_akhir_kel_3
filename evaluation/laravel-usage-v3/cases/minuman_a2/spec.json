@@ -1,0 +1,47 @@
+{
+  "spec_id": "minuman",
+  "spec_version": "1.0",
+  "resource": "minuman",
+  "model": "Minuman",
+  "controller": "MinumanController",
+  "fields": [
+    {
+      "name": "nama",
+      "type": "string",
+      "rules": [
+        "required",
+        "string"
+      ]
+    },
+    {
+      "name": "harga",
+      "type": "decimal",
+      "rules": [
+        "required",
+        "numeric"
+      ]
+    }
+  ],
+  "operations": {
+    "index": {
+      "success_status": 200
+    },
+    "store": {
+      "success_status": 201,
+      "validation_error_status": 422
+    },
+    "show": {
+      "success_status": 200,
+      "not_found_status": 404
+    },
+    "update": {
+      "success_status": 200,
+      "validation_error_status": 422,
+      "not_found_status": 404
+    },
+    "destroy": {
+      "success_status": 204,
+      "not_found_status": 404
+    }
+  }
+}

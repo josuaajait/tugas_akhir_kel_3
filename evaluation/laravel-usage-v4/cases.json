@@ -1,0 +1,425 @@
+{
+  "profile": "laravel-12-v4",
+  "cases": [
+    {
+      "case_id": "books_basic_s42_a0",
+      "resource": "books",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T032933Z_loop_126dc4001f35499e913fdb2eff2c227b",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776"
+    },
+    {
+      "case_id": "books_basic_s43_a0",
+      "resource": "books",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033007Z_loop_2f0d879743ab45a7b4f2b5f9b767743e",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "duplicate_of": "books_basic_s42_a0"
+    },
+    {
+      "case_id": "books_basic_s44_a0",
+      "resource": "books",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033033Z_loop_344a501725ca4cb98bb2c87629f01b12",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "c3f9e97d6a3f14d490258f76bd325f1b4dac5b4dbfd2bb61e5f77d5c50150ff6",
+      "spec_sha256": "6b9094134fc39f36d26de5420d632062661ebad860021afc2a379b92e16a8776",
+      "duplicate_of": "books_basic_s42_a0"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a0",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033059Z_loop_c5536a42dfd54cabb7d430239c00a5e4",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "941edcabb92b125a6fb4a45735ae8d5fb84d324703b5ae651dd65b13e752f127",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a1",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033059Z_loop_c5536a42dfd54cabb7d430239c00a5e4",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "5dd4ea0793d8ed62a25ceee7697cfc2994fc5a3cb387caab3b3c290a3c0a3c01",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s42_a2",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033059Z_loop_c5536a42dfd54cabb7d430239c00a5e4",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "5dd4ea0793d8ed62a25ceee7697cfc2994fc5a3cb387caab3b3c290a3c0a3c01",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf",
+      "duplicate_of": "inventory_items_basic_s42_a1"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a0",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033231Z_loop_b097fedd79b440f6b92244d92914c73d",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "3aa7c097b443dd565780c2ab1b792faeac13c2c0495e554ba65642dac72f9016",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a1",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033231Z_loop_b097fedd79b440f6b92244d92914c73d",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "99053877a63cdf83dbdb33039005eebf0341e4b6334602a6350c8c32bd53e86d",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a2",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033231Z_loop_b097fedd79b440f6b92244d92914c73d",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "9950ac8963a9839d60b1133c3d301ff751b6b20797a3bc66d125a4bb8781dd2e",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s43_a3",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033231Z_loop_b097fedd79b440f6b92244d92914c73d",
+      "attempt": 3,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "9950ac8963a9839d60b1133c3d301ff751b6b20797a3bc66d125a4bb8781dd2e",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf",
+      "duplicate_of": "inventory_items_basic_s43_a2"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a0",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033430Z_loop_3081dba653354701b5cde86873695d96",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "7a7ea7de745e393a1cdf8454843c4c64fd7f269eea45644cc6238aaf80722832",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a1",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033430Z_loop_3081dba653354701b5cde86873695d96",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "868f177240fbad63f53d3bfeed93133539c08779d3786700b1c0540aba9bbe15",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a2",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033430Z_loop_3081dba653354701b5cde86873695d96",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "fa67cfb363cc7173a38b1fc9dc14cec625a7382eb45ea6056609a96f72624f25",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf"
+    },
+    {
+      "case_id": "inventory_items_basic_s44_a3",
+      "resource": "inventory_items",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033430Z_loop_3081dba653354701b5cde86873695d96",
+      "attempt": 3,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "fa67cfb363cc7173a38b1fc9dc14cec625a7382eb45ea6056609a96f72624f25",
+      "spec_sha256": "12d12684bf77200978108132943ed930499887e2a143406a6247a07086f06edf",
+      "duplicate_of": "inventory_items_basic_s44_a2"
+    },
+    {
+      "case_id": "products_basic_s42_a0",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033633Z_loop_2b520cedd27547a9b6d1f8fa90b13683",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "1166d52076f3e08f0d16a4c0f9a4f2c99ae259565df5e6e52607fef7c30fda3d",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s42_a1",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033633Z_loop_2b520cedd27547a9b6d1f8fa90b13683",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6bf2f8c7f782d5152bfbe9d884f6a9e5338ae5661a6f26f0d516cce967a79ed6",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s42_a2",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033633Z_loop_2b520cedd27547a9b6d1f8fa90b13683",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6bf2f8c7f782d5152bfbe9d884f6a9e5338ae5661a6f26f0d516cce967a79ed6",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "duplicate_of": "products_basic_s42_a1"
+    },
+    {
+      "case_id": "products_basic_s43_a0",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033800Z_loop_05028914a8fd48569f5278054e350026",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "f9f078f775003ed99ab387b0e7f665e6e92a3192a198bda88c1c5215786a7662",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s43_a1",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033800Z_loop_05028914a8fd48569f5278054e350026",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6306e2d7b02d976d885ac8e9684238a99517235f9bd4a05e2bd741f325c0009a",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s43_a2",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033800Z_loop_05028914a8fd48569f5278054e350026",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6306e2d7b02d976d885ac8e9684238a99517235f9bd4a05e2bd741f325c0009a",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "duplicate_of": "products_basic_s43_a1"
+    },
+    {
+      "case_id": "products_basic_s44_a0",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033933Z_loop_2ce531d68c034497bc25ca4131892ccd",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "7bb5db0537c4f2ddb82d5837574a6524a5e699fb3a35ab5712e6dac97f236f52",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s44_a1",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033933Z_loop_2ce531d68c034497bc25ca4131892ccd",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "42e48e79e424cc32277456d60a0bc8d2a3d46f88be183cf07635de2ef9ebafb1",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a"
+    },
+    {
+      "case_id": "products_basic_s44_a2",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033933Z_loop_2ce531d68c034497bc25ca4131892ccd",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6bf2f8c7f782d5152bfbe9d884f6a9e5338ae5661a6f26f0d516cce967a79ed6",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "duplicate_of": "products_basic_s42_a1"
+    },
+    {
+      "case_id": "products_basic_s44_a3",
+      "resource": "products",
+      "source_run": "runs/pilot-v4-2026-12-08/20261208T033933Z_loop_2ce531d68c034497bc25ca4131892ccd",
+      "attempt": 3,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6bf2f8c7f782d5152bfbe9d884f6a9e5338ae5661a6f26f0d516cce967a79ed6",
+      "spec_sha256": "c1c0c49235ac68653c97fc899cf6c6837a78be0c5c787f3c78a11af775f95f8a",
+      "duplicate_of": "products_basic_s42_a1"
+    },
+    {
+      "case_id": "northwind_categories_s42_a0",
+      "resource": "categories",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034520Z_loop_7d607191d4dd448d81e2226c8307963b",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "e17f13160f45fdef4dcb63d3bf6653f394cf59a96667300ca64f9a22fd11a4b1",
+      "spec_sha256": "183cf98ed0828da8f95b6e84479f631d41b5ca8b8b0129f1ed81ffec949efe4d"
+    },
+    {
+      "case_id": "northwind_categories_s43_a0",
+      "resource": "categories",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034540Z_loop_f6416d84ce474fbca30a977c6c515e1e",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "e17f13160f45fdef4dcb63d3bf6653f394cf59a96667300ca64f9a22fd11a4b1",
+      "spec_sha256": "183cf98ed0828da8f95b6e84479f631d41b5ca8b8b0129f1ed81ffec949efe4d",
+      "duplicate_of": "northwind_categories_s42_a0"
+    },
+    {
+      "case_id": "northwind_categories_s44_a0",
+      "resource": "categories",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034558Z_loop_85a243e66e9e4df2b15bf89eec2c38a4",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "e17f13160f45fdef4dcb63d3bf6653f394cf59a96667300ca64f9a22fd11a4b1",
+      "spec_sha256": "183cf98ed0828da8f95b6e84479f631d41b5ca8b8b0129f1ed81ffec949efe4d",
+      "duplicate_of": "northwind_categories_s42_a0"
+    },
+    {
+      "case_id": "northwind_customers_s42_a0",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034630Z_loop_67f9b45238684ed9870a996602f2be55",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "f7fdddf23040afec044aa85395a76d7cbc64f208ff368b0808f61550b6766402",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s42_a1",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034630Z_loop_67f9b45238684ed9870a996602f2be55",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "de55c9d0890dc9c8b60970aa811058f84fffdcd6da18d2cdeacbdb6932980241",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s42_a2",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034630Z_loop_67f9b45238684ed9870a996602f2be55",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "de55c9d0890dc9c8b60970aa811058f84fffdcd6da18d2cdeacbdb6932980241",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c",
+      "duplicate_of": "northwind_customers_s42_a1"
+    },
+    {
+      "case_id": "northwind_customers_s43_a0",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034741Z_loop_a2d614136e2449498b955a0bef8f7338",
+      "attempt": 0,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "493846d559444ff5bdfbfd86f455fa433ff486e5b2535730de276f18b14c22b5",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s43_a1",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034741Z_loop_a2d614136e2449498b955a0bef8f7338",
+      "attempt": 1,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "c6d221c8c1cb3a5c62700ed7522e0f0859ff0958e7cbce7fe71b4c194364049c",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s43_a2",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034741Z_loop_a2d614136e2449498b955a0bef8f7338",
+      "attempt": 2,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6f9767f2e35cc47e2c120357d427a6a1e7c975275ee5273ada4f9699f9bbedec",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s43_a3",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034741Z_loop_a2d614136e2449498b955a0bef8f7338",
+      "attempt": 3,
+      "ruleset_sha256": "2d62bce44605a1d45e1f4f00d21d646a6722009b12f6adcfbba06376596e49d9",
+      "code_sha256": "6f9767f2e35cc47e2c120357d427a6a1e7c975275ee5273ada4f9699f9bbedec",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c",
+      "duplicate_of": "northwind_customers_s43_a2"
+    },
+    {
+      "case_id": "northwind_customers_s44_a0",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034931Z_loop_b5a69d22c3394e1ea5b116458badf216",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "2a15079595af61cd5b29d5edde403e8a49aec6f013e86f333950296943c2a15b",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s44_a1",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034931Z_loop_b5a69d22c3394e1ea5b116458badf216",
+      "attempt": 1,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "4699527011066c994b212da9c5ce1f7a198d5028c9af76234fe3a6b095e5b38f",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s44_a2",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034931Z_loop_b5a69d22c3394e1ea5b116458badf216",
+      "attempt": 2,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "86d668ca9e9cc310d983de59bd8bb015f2d7b75d1a847bf48485643b6f0f5075",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c"
+    },
+    {
+      "case_id": "northwind_customers_s44_a3",
+      "resource": "customers",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T034931Z_loop_b5a69d22c3394e1ea5b116458badf216",
+      "attempt": 3,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "86d668ca9e9cc310d983de59bd8bb015f2d7b75d1a847bf48485643b6f0f5075",
+      "spec_sha256": "991ce397546420ee11f51d2f990cac0d945a72b227831b96df0a8ea6e37cff4c",
+      "duplicate_of": "northwind_customers_s44_a2"
+    },
+    {
+      "case_id": "northwind_products_s42_a0",
+      "resource": "products",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035101Z_loop_fb06b6ebba6a43ffadc93379e35b9f03",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "42b04b82d18a791d921d11d4a1e6c9a9e3daae875a5b4b7588cf2c50dd7fb970",
+      "spec_sha256": "2aa7a964f27f6596f6f2b441c1eb2fe81d7ef150bcf4e0a51bd69ba28c31d9d2"
+    },
+    {
+      "case_id": "northwind_products_s42_a1",
+      "resource": "products",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035101Z_loop_fb06b6ebba6a43ffadc93379e35b9f03",
+      "attempt": 1,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "750386b566adc671206a932eb67be7b49f31f0f69ef5dd5bd2e269a08b94b465",
+      "spec_sha256": "2aa7a964f27f6596f6f2b441c1eb2fe81d7ef150bcf4e0a51bd69ba28c31d9d2"
+    },
+    {
+      "case_id": "northwind_products_s43_a0",
+      "resource": "products",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035145Z_loop_c6f5b5d5c40846b5a596d8dee5ed9874",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "c36b47dd0f6322c17252c537107186d678b9de16824771de5deca0232dd5c9cd",
+      "spec_sha256": "2aa7a964f27f6596f6f2b441c1eb2fe81d7ef150bcf4e0a51bd69ba28c31d9d2"
+    },
+    {
+      "case_id": "northwind_products_s44_a0",
+      "resource": "products",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035207Z_loop_a7a957806b3142f29da8cbd413712172",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "8be32e38556d3a920d43d1ee0e0cf0db89471d9db64b275a94cf6fae94a89c24",
+      "spec_sha256": "2aa7a964f27f6596f6f2b441c1eb2fe81d7ef150bcf4e0a51bd69ba28c31d9d2"
+    },
+    {
+      "case_id": "northwind_orders_s42_a0",
+      "resource": "orders",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035255Z_loop_e24e69e90d2f4bce99445b6e58969982",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "929da7d1818a24c21af432bc6b13c7f908e588c935b8eaaf5d9661bef9fa72f3",
+      "spec_sha256": "95deef0e1f9df49d5724f8623c5a1556366062482baabf26cf3c1b972c8826f0"
+    },
+    {
+      "case_id": "northwind_orders_s43_a0",
+      "resource": "orders",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035404Z_loop_1f1ab037ca414a2cb6a9a861e18ac206",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "25b5a7cea378581458e3a815e99513bd08ae8bc98d122a39f02277c47d478f34",
+      "spec_sha256": "95deef0e1f9df49d5724f8623c5a1556366062482baabf26cf3c1b972c8826f0"
+    },
+    {
+      "case_id": "northwind_orders_s44_a0",
+      "resource": "orders",
+      "source_run": "runs/usage-v4-northwind-2026-12-08/20261208T035511Z_loop_314a5558d6434852928294cdaae15891",
+      "attempt": 0,
+      "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+      "code_sha256": "25b5a7cea378581458e3a815e99513bd08ae8bc98d122a39f02277c47d478f34",
+      "spec_sha256": "95deef0e1f9df49d5724f8623c5a1556366062482baabf26cf3c1b972c8826f0",
+      "duplicate_of": "northwind_orders_s43_a0"
+    }
+  ]
+}

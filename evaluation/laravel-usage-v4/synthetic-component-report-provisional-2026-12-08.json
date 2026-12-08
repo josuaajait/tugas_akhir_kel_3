@@ -1,0 +1,238 @@
+{
+  "protocol_version": "1.0",
+  "stage": "development",
+  "label_mode": "provisional_unreviewed",
+  "duplicate_policy": "one eligible code/spec hash per corpus; conflicting labels excluded",
+  "groups": {
+    "synthetic": {
+      "total": 23,
+      "eligible": 23,
+      "excluded": {
+        "duplicate": 0
+      },
+      "draft_labels": 23,
+      "matrix": {
+        "TP": 10,
+        "FP": 0,
+        "TN": 12,
+        "FN": 1
+      },
+      "precision": {
+        "numerator": 10,
+        "denominator": 10,
+        "percent": 100.0
+      },
+      "recall": {
+        "numerator": 10,
+        "denominator": 11,
+        "percent": 90.9090909090909
+      },
+      "fpr": {
+        "numerator": 0,
+        "denominator": 12,
+        "percent": 0.0
+      },
+      "by_coverage": {
+        "correct": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 12,
+          "FN": 0
+        },
+        "internal_covered": {
+          "TP": 10,
+          "FP": 0,
+          "TN": 0,
+          "FN": 0
+        },
+        "reference_only": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 0,
+          "FN": 1
+        }
+      },
+      "included": [
+        {
+          "case_id": "v4_baseline",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_validator_make",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_fill_save",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_query_find_or_fail",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_syntax",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_untyped_id",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_extra_create",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_store_status",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_update_required",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_reference_max",
+          "outcome": "FN",
+          "coverage_group": "reference_only"
+        },
+        {
+          "case_id": "v4_mass_delete",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_pipe_rules",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_find_abort",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_raw_input",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_plain_response",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_env_call",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_pint_spacing",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_unused_import",
+          "outcome": "TN",
+          "coverage_group": "correct"
+        },
+        {
+          "case_id": "v4_debug_dump",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_private_show",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_missing_rule",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_validator_not_run",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        },
+        {
+          "case_id": "v4_wrong_class",
+          "outcome": "TP",
+          "coverage_group": "internal_covered"
+        }
+      ]
+    },
+    "qwen_formative": {
+      "total": 0,
+      "eligible": 0,
+      "excluded": {},
+      "draft_labels": 0,
+      "matrix": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "fpr": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "by_coverage": {},
+      "included": []
+    },
+    "qwen_held_out": {
+      "total": 0,
+      "eligible": 0,
+      "excluded": {},
+      "draft_labels": 0,
+      "matrix": {
+        "TP": 0,
+        "FP": 0,
+        "TN": 0,
+        "FN": 0
+      },
+      "precision": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "fpr": {
+        "numerator": 0,
+        "denominator": 0,
+        "percent": null
+      },
+      "by_coverage": {},
+      "included": []
+    }
+  },
+  "engine_sha256": "96e11425730ac5398e9210a426f32c68297112f814731aef3507cd062c4ae152",
+  "backend": "default_php_docker",
+  "profile": "laravel-12-v4",
+  "ruleset_sha256": "63c9bbc8bd8ad1441bc24edd4cebc36c30f06048eddb5a249ca6b2bc362c897d",
+  "source_run_status": "COMPLETE",
+  "corpus_sha256": "e0d6a02924ce4bc2d446141e53eeefb97c91e30eb2dd1dd44bde4661fa17de1d"
+}
