@@ -135,11 +135,16 @@ def run_components(manifest_path, output_root, *, static_analyzer=None, runner_f
                             raise SandboxError('Image Pint berubah di dalam satu eksekusi komponen.')
                         pinned_style = style_runner.image = style.get('image_id')
                         style_findings = pint_findings(style, record['spec']['controller'])
-                        if profile == LARAVEL_V4_PROFILE:  # same gate as the loop: Pint is saran in v4
-                            style_findings = [dict(f, status='saran') for f in style_findings]
+                        if profile == LARAVEL_V4_PROFILE:  # rubric v4: Pint (LV-G01) is advisory
+                            style_findings = [dict(f, severity='ADVISORY') for f in style_findings]
                         findings = combine_findings(static['findings'], raw if positive else None, style_findings)
-                        # v1-v3 findings carry no status, so every finding still counts there.
-                        positive = positive or any(f.get('status') != 'saran' for f in findings)
+                        if profile == LARAVEL_V4_PROFILE:  # same gate as the loop: mandatory rules + internal tests
+                            mandatory = static['mandatory_status']
+                            if not positive and mandatory not in ('MANDATORY_RULES_PASSED', 'MANDATORY_RULES_FAILED'):
+                                raise ValueError(f'Pemeriksaan wajib v4 tidak tuntas ({mandatory}).')
+                            positive = positive or mandatory == 'MANDATORY_RULES_FAILED'
+                        else:
+                            positive = positive or bool(findings)
                     else:
                         findings = collect_findings([],raw)
                     if positive and not findings:

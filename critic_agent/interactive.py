@@ -25,8 +25,9 @@ from .spec_input import (GUIDE, SCHEMA, SCHEMA_NAME, SpecProblems,
                          build_template, format_problems, load_user_specs, summary)
 from .code_report import render_attempt
 from .console import current_console, progress
-from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES, LARAVEL_V4_PROFILE
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE
+from .pint_v4 import VerifiedPintRunner
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -422,7 +423,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
                 stage('prepare_pint')
                 progress('Menyiapkan Laravel Pint...')
                 pint_image = prepare_pint(session, timeout=build_timeout, write=write)
-                style = PintRunner(image=pint_image, output_root=session/'pint', timeout=test_timeout)
+                style_class = VerifiedPintRunner if profile == LARAVEL_V4_PROFILE else PintRunner
+                style = style_class(image=pint_image, output_root=session/'pint', timeout=test_timeout)
                 result['pint_image'] = pint_image
             stage('loop', image_id=runner.image)
             write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')

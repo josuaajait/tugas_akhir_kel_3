@@ -381,20 +381,23 @@ class LaravelProfileComponentTests(unittest.TestCase):
         with temporary_directory() as tmp, self.assertRaises(ValueError):
             run_components(fixture(Path(tmp)/'corpus', [{}]), Path(tmp)/'runs', profile='laravel-99')
 
-    def test_v4_only_wajib_findings_are_positive(self):
+    def test_v4_only_mandatory_status_decides(self):
         def static(code, spec):
-            status = 'wajib' if 'wajib' in code else 'saran'
-            return {'structure_ok': True, 'findings': [{'source': 'laravel', 'check': 'LV-E01', 'status': status,
-                                                        'location': {'method': 'show'}, 'explanation': 'x', 'evidence': 'x'}]}
+            severity, mandatory = {'advisory': ('ADVISORY', 'MANDATORY_RULES_PASSED'),
+                                   'mandatory': ('MANDATORY', 'MANDATORY_RULES_FAILED'),
+                                   'open': ('ADVISORY', 'MANDATORY_CHECKS_INCOMPLETE')}[code.split('// ')[1].strip()]
+            return {'structure_ok': True, 'mandatory_status': mandatory,
+                    'findings': [{'source': 'laravel', 'check': 'LV-E01', 'severity': severity,
+                                  'location': {'method': 'show'}, 'explanation': 'x', 'evidence': 'x'}]}
 
         class FailingPint(self.Pint):
             def check(self, candidate, controller):
                 return dict(super().check(candidate, controller), status='FAILED_STYLE', fixers=['concat_space'])
         with temporary_directory() as tmp:
-            path = fixture(Path(tmp)/'corpus', [{'code': '<?php // saran\n'}, {'code': '<?php // wajib\n'}])
+            path = fixture(Path(tmp)/'corpus', [{'code': f'<?php // {kind}\n'} for kind in ('advisory', 'mandatory', 'open')])
             runner = self.Runner()
             folder = run_components(path, Path(tmp)/'runs', static_analyzer=static, runner_factory=lambda s, o: runner,
                                     profile='laravel-12-v4', style_runner=FailingPint())
             cases = json.loads((folder/'predictions.json').read_text())['cases']
-            self.assertEqual([c['prediction'] for c in cases], ['correct', 'problematic'])
-            self.assertTrue(any(f['check'] == 'LV-G01' and f['status'] == 'saran' for f in cases[0]['findings']))
+            self.assertEqual([c['prediction'] for c in cases], ['correct', 'problematic', 'unknown'])
+            self.assertTrue(any(f['check'] == 'LV-G01' and f['severity'] == 'ADVISORY' for f in cases[0]['findings']))
