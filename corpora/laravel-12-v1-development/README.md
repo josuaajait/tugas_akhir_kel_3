@@ -143,26 +143,41 @@ Empat keputusan interpretasi masih membutuhkan
 ratifikasi tim.
 
 Rincian perubahan label dan rekonsiliasi per kasus
-disimpan dalam arsip internal penelitian.
+tersedia dalam direktori labels/.
+
 
 ## Data Publication Policy
 
 Repository penelitian tetap bersifat public.
 
-Controller, spesifikasi, rubrik, tooling, pengujian,
-dan ringkasan penelitian dapat dipublikasikan.
+Snapshot anotasi awal dipublikasikan untuk mendukung
+kolaborasi pengembangan dan evaluasi eksploratif
+Critic Agent.
 
-Label per kasus, workbook anotasi, metadata reviewer,
-dan arsip reproduksibilitas disimpan secara internal
-sampai penilaian independen selesai dan publikasi
-disetujui oleh tim penelitian.
+File yang tersedia pada direktori labels/:
 
-Sebagian keputusan anotasi telah tercantum dalam
-riwayat source code repository sebelumnya.
+- preliminary-labels.json
+- pending-reconciliations.json
+- import-manifest.json
+- lock-manifest.json
 
-Potensi paparan tersebut merupakan keterbatasan
-metodologis yang harus dipertimbangkan dalam
-pemilihan reviewer dan evaluasi independensi anotasi.
+Keempat file merupakan salinan snapshot anotasi awal
+yang dipertahankan tanpa perubahan isi dan checksum.
+
+Snapshot berisi 990 anotasi dari 45 controller
+berdasarkan 22 aturan Laravel v4.
+
+Label tersebut bukan ground truth final dan bukan
+hasil penilaian independen secara blind.
+
+Publikasi label sebelum penilaian independen selesai
+menimbulkan risiko paparan label acuan kepada reviewer.
+
+Reviewer yang telah melihat label acuan tidak dapat
+dikategorikan sebagai reviewer blind untuk corpus ini.
+
+Workbook anotasi dan arsip reproduksibilitas
+tetap disimpan secara internal.
 
 ## Preliminary Review Tooling
 

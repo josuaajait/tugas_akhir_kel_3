@@ -1,0 +1,43 @@
+{
+  "corpus_id": "laravel-12-v1-development",
+  "rubric": "laravel-12-v4",
+  "status": "PRELIMINARY_AI_ASSISTED",
+  "review_type": "researcher_preliminary_ai_assisted",
+  "independent_blind_annotation": false,
+  "independent_review_completed": false,
+  "independent_accuracy_evidence": false,
+  "ground_truth_finalized": false,
+  "protocol_compatible_as_final_ground_truth": false,
+  "critic_predictions_used": false,
+  "frozen": false,
+  "held_out": false,
+  "team_ratification": "OUTSTANDING",
+  "imported_at": "2026-12-08T01:58:05.886684+00:00",
+  "reviewers_recorded_in_workbook": [
+    "Johannes Christian Pratama Sitorus"
+  ],
+  "approval_date": "2026-12-08",
+  "approval_channel": "researcher_chat_confirmation",
+  "count": 990,
+  "decisions": {
+    "ACCEPT": 984,
+    "REVISE": 6
+  },
+  "distribution": {
+    "COMPLIANT": 855,
+    "NOT_APPLICABLE": 53,
+    "VIOLATED": 62,
+    "UNDETERMINED": 20
+  },
+  "outstanding_reconciliations": 4,
+  "input_checksums": {
+    "workbook_sha256": "07ebfaec5c28c1c61692736ebf0c7829a010cbf9903dca30a6283208c4fa064c",
+    "reference_sha256": "c0557baa051585447793e2181191f9bfdacd31619abcf9f71380193af97aaccd",
+    "corpus_sha256": "2c0aa608fca902dbfdddc4c4bc3da28ee5b5737510c14c3cd7b468b40628a006",
+    "rubric_sha256": "df9d17b92457ac65fc2605a3501279e3d4c395f52f3794d8f1b22d341ece42a1"
+  },
+  "output_checksums": {
+    "pending-reconciliations.json": "1795e6143d95e13d896fd79c043978cc6ebef5fb74f2eed99425b75793873024",
+    "preliminary-labels.json": "451e0e9888c1f14a1aaa5a27bd96f45e35524f0651ce3f3f41e462f704b72db8"
+  }
+}
