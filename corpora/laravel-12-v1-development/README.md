@@ -450,3 +450,14 @@ Arsip tidak memuat salinan lengkap environment penelitian dan tidak boleh didist
 Laporan lengkap tersedia pada [baseline-v3-report.md](baseline-v3-report.md).
 
 Hasil baseline digunakan sebagai dasar pengembangan detector v4 dan tidak dapat diklaim sebagai akurasi independen atau performa final Critic Agent.
+
+## T3.7.B–F — Detektor Laravel v4
+
+Profil `laravel-12-v4` tersedia sebagai profil pengembangan eksplisit. Run utama memproses 45 controller dan 22 aturan, dengan 990 hasil prediksi dan 990 pasangan evaluasi. Hasil audit, perbandingan dengan v3 dan catatan ketidaksesuaian memakai snapshot preliminary yang sama dengan baseline.
+
+- [Implementasi dan batas analisis](detector-v4-implementation-report.md)
+- [Hasil evaluasi dan audit](detector-v4-evaluation-report.md)
+- [Perbandingan v3–v4 dan common scored set](detector-v3-v4-comparison-report.md)
+- [Analisis ketidaksesuaian dan rekonsiliasi](detector-v4-error-analysis-report.md)
+- [Regresi perangkat lunak](detector-v4-regression-report.md)
+- [Reproduksi, arsip dan serah terima](detector-v4-reproducibility.md)

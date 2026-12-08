@@ -1024,3 +1024,19 @@ T3.7.B — Implementasi dan integrasi detector Laravel v4.
 Implementasi berikutnya mempertahankan ruleset historis v1, v2, dan v3 serta menggunakan rubrik v4 sebagai dasar pengembangan.
 
 Evaluasi v4 harus menggunakan corpus dan snapshot label acuan yang sama untuk kebutuhan perbandingan baseline eksploratif.
+
+## T3.7.B–F — Integrasi v4 dan evaluasi eksploratif
+
+Profil pengembangan `laravel-12-v4` terintegrasi pada registry, CLI, orchestrator, feedback, runner Pint dan tooling komponen. Default v3 dan ketiga fingerprint ruleset historis terverifikasi. Detektor mencatat 22 ID aturan dan dua aturan campuran. Kandidat dievaluasi menggunakan lint, tokenisasi dan Pint yang terisolasi.
+
+| Tahap | Bukti aktual |
+|---|---|
+| B | Semua 33 tes awal lulus. Suite v4 menyertakan kasus positif/negatif tambahan, integrasi produk, dan Pint Docker nyata. |
+| C | Dua run, masing-masing 45 controller, 22 aturan, 990 prediksi dan 990 pasangan evaluasi. Audit sumber, checksum, receipt dan agregasi lulus. |
+| D | Baseline dikunci dan dihitung ulang. Common scored set run utama 698 pasangan aturan dan 38 controller. Iterasi 02 mencakup 700 pasangan aturan dan 38 controller. |
+| E | Run utama mencatat 67 abstensi dengan acuan biner, termasuk tujuh pelanggaran. Iterasi 02 mencatat 65 abstensi dan lima pelanggaran belum diperiksa. Enam FP/FN baseline terkoreksi pada kedua run. EDGE-007/LV-V03 baru diperiksa dan QWN-008/LV-V03 tetap belum terperiksa. |
+| F | Main suite akhir 444 lulus, enam kegagalan historis sama, satu skip, dan nol galat dalam 571,744 detik. Laporan pengujian dan serah terima memuat artefak serta prosedur verifikasi. |
+
+Pada run utama, TP/FP/TN/FN tingkat aturan adalah 55/0/795/0. Iterasi 02 memperbaiki pelacakan provenans write sebelum validasi dengan fingerprint baru. Hanya dua prediksi berubah, sehingga hasil menjadi 57/0/795/0. Kedua hasil disimpan pada folder terpisah. Status tetap `EXPLORATORY_EVALUATION_ONLY`. Empat rekonsiliasi preliminary dan keputusan P-11 tetap terbuka.
+
+[Implementasi](detector-v4-implementation-report.md) · [Evaluasi](detector-v4-evaluation-report.md) · [Perbandingan](detector-v3-v4-comparison-report.md) · [Analisis](detector-v4-error-analysis-report.md) · [Regresi](detector-v4-regression-report.md) · [Serah terima](detector-v4-reproducibility.md)
