@@ -234,6 +234,16 @@ Selalu gunakan `--package final-v2` secara eksplisit; final-v1 dipertahankan seb
 
 </details>
 
+## Profil pengembangan Laravel v4
+
+Pilih `--profile laravel-12-v4` untuk analisis eksplisit 22 aturan, termasuk komponen wajib dan saran pada aturan campuran. Profil default tetap `laravel-12-v3`. Tambahkan `--pint-image critic-pint:dev` pada perintah `analyze` agar Pint Docker yang terverifikasi ikut memeriksa format.
+
+```powershell
+python -m critic_agent analyze examples/products.json tests/fixtures/laravel/ProductController.php --profile laravel-12-v4 --pint-image critic-pint:dev --json
+```
+
+Hasil evaluasi korpus pengembangan berstatus `EXPLORATORY_EVALUATION_ONLY`. [Implementasi](corpora/laravel-12-v1-development/detector-v4-implementation-report.md) · [Evaluasi](corpora/laravel-12-v1-development/detector-v4-evaluation-report.md) · [Reproduksi](corpora/laravel-12-v1-development/detector-v4-reproducibility.md)
+
 ## 🛡️ Prinsip integritas
 
 - Test dan hasil evaluator acuan **tidak pernah** masuk prompt atau feedback internal.
