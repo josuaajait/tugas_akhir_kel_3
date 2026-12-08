@@ -427,6 +427,21 @@ def manual_failure_guard(statements, index, origins):
     return None
 
 
+def not_found_guard(statements, index, origins):
+    """`if (!$model) { return response(...); }` after find(): skip it and treat $model as loaded."""
+    condition = texts(statements[index])
+    if index + 2 >= len(statements) or condition[:2] != ["if", "("] or condition[-2:] != [")", "{"]:
+        return None
+    predicate = condition[2:-2]
+    variable = next((name for name, origin in origins.items() if origin == "model" and predicate in (
+        ["!", name], [name, "===", "null"], ["null", "===", name], ["is_null", "(", name, ")"])), None)
+    response = statements[index + 1]
+    if (variable is None or response[0][0] != "T_RETURN" or not base.valid_response_return(response, 0)
+            or texts(statements[index + 2]) != ["}"]):
+        return None
+    return index + 3, variable
+
+
 def manual_response_line(body, names, validation_status):
     """Detect a bound custom validation response independently of flow support."""
     validation_caught = any(
@@ -546,6 +561,11 @@ def inspect_validation_action(action, names, spec, method):
                 effective = effective or origins[validator] == "validator"
                 manual_line = statement[0][2]
             index = next_index
+            continue
+        missing = not_found_guard(statements, index, origins)
+        if missing:
+            index, variable = missing
+            origins[variable] = "loaded"
             continue
         if not supported_validation_body(statement) or (
             statement[0][0] == "T_RETURN" and index != len(statements) - 1
@@ -683,9 +703,15 @@ def inspect_validation_action(action, names, spec, method):
 
 
 def inspect_unique(value, origins, names, spec, field):
-    if any(rule.startswith("unique:") for rule in rule_strings(value)):
+    # The leading literal also covers concatenated rules such as 'unique:products,sku,' . $product->id.
+    heads = [item[0][1][1:-1] for item in (array_items(value) or [value])
+             if item and item[0][0] == "T_CONSTANT_ENCAPSED_STRING"]
+    if any(rule.startswith("unique:") for head in heads for rule in head.split("|")):
         return V, "Update uses a string unique rule without a model-based ignore."
     for index, kind, name in legacy._calls(value):
+        if kind == "static" and name == "unique" and value[index - 2][1] == "Rule" and (
+                names.resolve("Rule").lower() != legacy.RULE.lower()):
+            return V, "Rule is not imported; add `use Illuminate\\Validation\\Rule;` (it resolves to another class)."
         if (kind != "static" or name != "unique"
                 or names.resolve(value[index - 2][1]).lower() != legacy.RULE.lower()):
             continue
