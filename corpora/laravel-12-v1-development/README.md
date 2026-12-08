@@ -313,3 +313,26 @@ reviewer independen karena mengandung label acuan.
 
 Korpus historis serta evidence T1 dan T2 tetap
 dipertahankan tanpa perubahan.
+
+## Regression Testing and Integration
+
+Regression testing pada 8 Desember 2026:
+
+- Total tests: 554.
+- Passed: 547.
+- Failed: 6.
+- Skipped: 1.
+- Historical failures reproduced on main: 6/6.
+
+Seluruh pengujian tooling T3 dan T5 berhasil.
+
+Regression testing keseluruhan belum sepenuhnya
+lulus karena masalah historis fingerprint dan
+binding protokol A/B.
+
+Laporan pengujian lengkap tersedia pada
+[regression-report.md](regression-report.md).
+
+Integrasi development corpus tidak berarti
+ground truth final atau detector v4 telah
+dinyatakan siap produksi.
