@@ -4,6 +4,7 @@ spec.py stays byte-identical because it is part of the final package hash. Specs
 accepts are validated by spec.py alone (same result, same messages); only specs that use the
 extended features are checked here: types decimal/boolean/date/email/enum/text/password,
 nullable fields, a string format, a field "default" and a spec-level "primary_key".
+A "sometimes" field is NOT NULL with a default: it may be omitted, but not sent as null.
 """
 from datetime import date
 import json
@@ -28,8 +29,9 @@ FORMAT_PATTERNS = {'digits': r'[0-9]+', 'alpha': r'[A-Za-z]+', 'alpha_num': r'[A
                    'url': r'https?://[^\s/$.?#][^\s]*'}
 ENUM_VALUE = r'[A-Za-z0-9_-]{1,64}'
 EMAIL = r'[^@\s]+@[^@\s]+\.[^@\s]+'
+SCALE = r'decimal:0,[1-4]'  # Laravel rule; sets the number of decimal places (default 2)
 _BOUNDS = {kind: (r'(min|max):(-?\d+)', int) for kind in TEXTUAL+('integer',)}
-_BOUNDS.update({'decimal': (r'(min|max):(-?\d+(?:\.\d{1,2})?)', float),
+_BOUNDS.update({'decimal': (r'(min|max):(-?\d+(?:\.\d{1,4})?)', float),
                 'date': (r'(after_or_equal|before_or_equal):(\d{4}-\d{2}-\d{2})', str)})
 
 
@@ -47,6 +49,11 @@ def _rule_value(kind, rule):
 def field_bounds(field):
     """Bounds of a validated field: min/max (int, float or ISO date) and enum values under 'in'."""
     return dict(item for item in (_rule_value(field['type'], rule) for rule in field['rules']) if item)
+
+
+def field_scale(field):
+    """Decimal places of a validated decimal field: N from a decimal:0,N rule, else 2."""
+    return next((int(rule[10:]) for rule in field['rules'] if re.fullmatch(SCALE, rule)), 2)
 
 
 def field_format(field):
@@ -78,8 +85,8 @@ def value_problem(field, value):
             return 'harus tanggal "YYYY-MM-DD".'
     elif kind == 'integer' and type(value) is not int:
         return 'harus angka bulat.'
-    elif kind == 'decimal' and (type(value) not in (int, float) or round(value, 2) != value):
-        return 'harus angka dengan maksimal 2 angka di belakang koma.'
+    elif kind == 'decimal' and (type(value) not in (int, float) or round(value, field_scale(field)) != value):
+        return f'harus angka dengan maksimal {field_scale(field)} angka di belakang koma.'
     if ('min' in bounds and value < bounds['min']) or ('max' in bounds and value > bounds['max']):
         return 'di luar batas min/max.'
     return None
@@ -94,7 +101,7 @@ def extended(data):
     if not isinstance(data, dict):
         return False
     fields = data.get('fields')
-    markers = {'nullable', *FORMATS.values()}
+    markers = {'nullable', 'sometimes', *FORMATS.values()}
     return 'primary_key' in data or isinstance(fields, list) and any(
         isinstance(f, dict) and (f.get('type') not in ('string', 'integer') or 'default' in f
                                  or isinstance(f.get('rules'), list)
@@ -122,11 +129,14 @@ def validate_spec(data):
         _require(isinstance(rules, list) and rules and all(isinstance(r, str) for r in rules), 'rules harus berupa daftar string.')
         _require(len(rules) == len(set(rules)), 'Aturan field tidak boleh duplikat.')
         marker = MARKERS.get(kind)
-        _require(len({'required', 'nullable'} & set(rules)) == 1 and (marker is None or marker in rules),
-                 f'{name}: wajib memuat tepat satu dari required/nullable'+(f' dan {marker}.' if marker else '.'))
+        _require(len({'required', 'nullable', 'sometimes'} & set(rules)) == 1 and (marker is None or marker in rules),
+                 f'{name}: wajib memuat tepat satu dari required/nullable/sometimes'+(f' dan {marker}.' if marker else '.'))
         bounds, formats, unique = {}, [], False
+        scales = [rule for rule in rules if re.fullmatch(SCALE, rule)]
+        _require(not scales or kind == 'decimal' and len(scales) == 1, f'{name}: maksimal satu decimal:0,N, hanya untuk tipe decimal.')
+        scale = field_scale(field) if kind == 'decimal' else None
         for rule in rules:
-            if rule in ('required', 'nullable', marker):
+            if rule in ('required', 'nullable', 'sometimes', marker) or rule in scales:
                 continue
             parsed = _rule_value(kind, rule)
             if parsed:
@@ -142,6 +152,8 @@ def validate_spec(data):
                         raise SpecError(f'{name}: tanggal {value} tidak valid.') from None
                 else:
                     _require(abs(value) <= 1000000, f'{name}: batas invalid/duplikat.')
+                    _require(scale is None or round(value, scale) == value,
+                             f'{name}: batas min/max melebihi {scale} angka di belakang koma.')
                     _require(kind not in TEXTUAL or value >= 0, f'{name}: panjang string harus nonnegatif.')
                 bounds[label] = value
             elif rule in FORMATS.values():
@@ -156,9 +168,10 @@ def validate_spec(data):
         _require(kind != 'password' or 'required' in rules, f'{name}: password harus wajib diisi.')
         _require(kind != 'enum' or 'in' in bounds, f'{name}: enum wajib memuat in:nilai1,nilai2.')
         _require(not {'min', 'max'} <= bounds.keys() or bounds['min'] <= bounds['max'], f'{name}: min melebihi max.')
+        _require('sometimes' not in rules or 'default' in field, f'{name}: sometimes wajib memakai default.')
         if 'default' in field:
-            _require('nullable' in rules and not unique and kind != 'password',
-                     f'{name}: default hanya untuk kolom nullable, bukan unique/password.')
+            _require('required' not in rules and not unique and kind != 'password',
+                     f'{name}: default hanya untuk kolom nullable/sometimes, bukan required/unique/password.')
             problem = value_problem(field, field['default'])
             _require(problem is None, f'{name}: default {problem}')
     if 'primary_key' in data:
@@ -179,4 +192,4 @@ def load_spec(path: Path) -> dict:
 
 
 __all__ = ['OPERATIONS', 'SpecError', 'TYPES', 'MARKERS', 'ENUM_VALUE', 'FORMATS', 'field_bounds',
-           'field_format', 'value_problem', 'validate_spec', 'load_spec']
+           'field_format', 'field_scale', 'value_problem', 'validate_spec', 'load_spec']

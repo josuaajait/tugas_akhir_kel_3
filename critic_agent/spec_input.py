@@ -10,6 +10,7 @@ from datetime import date
 import json
 from json.decoder import scanstring
 import re
+import textwrap
 
 from .typed_resources import validate_resource_spec
 from .typed_spec import (ENUM_VALUE, FORMATS, MARKERS, MAX_LENGTH, OPERATIONS, TEXTUAL, TYPES, SpecError,
@@ -426,6 +427,31 @@ def load_user_text(text):
     return to_contract(data, lines, text)
 
 
+def load_user_specs(text):
+    """Return a list of contracts: one table, or every block of "tables": [ ... ]."""
+    data, lines = parse_text(text)
+    if not (isinstance(data, dict) and 'tables' in data):
+        return [to_contract(data, lines, text)]
+    problems = [((key,), f'{key}: tidak dipakai bersama "tables"; pindahkan ke dalam blok tabel.')
+                for key in data if key not in ('$schema', 'tables')]
+    blocks = data['tables']
+    if not isinstance(blocks, list) or not blocks:
+        raise SpecProblems(problems+[(('tables',), 'tables: harus berisi minimal satu tabel { ... }.')], text, lines)
+    specs = []
+    for number, block in enumerate(blocks, 1):
+        try:
+            spec = to_contract(block, None, text)
+        except SpecProblems as exc:
+            problems += [(('tables', number)+path, f'Tabel {number}: {message}') for path, message in exc.problems]
+            continue
+        if spec['resource'] in {other['resource'] for other in specs}:
+            problems.append((('tables', number, 'table'), f'Tabel {number}: "{spec["resource"]}" sudah ditulis.'))
+        specs.append(spec)
+    if problems:
+        raise SpecProblems(problems, text, lines)
+    return specs
+
+
 # --------------------------------------------------------------------------- reporting
 
 def _line_for(path, lines):
@@ -493,10 +519,12 @@ _HEADER = '''\
 //    Pakai "primary_key" bila kunci data diisi user sendiri, misalnya NIM.
 //  * Kolom wajib dikirim saat menambah (POST) dan mengubah (PUT),
 //    kecuali kolom dengan "nullable": true atau yang punya "default".
+//  * Beberapa tabel: tulis tiap tabel sebagai blok di dalam "tables": [ ... ];
+//    setiap tabel diuji dan direvisi terpisah (relasi antar tabel belum didukung).
 // =====================================================================
-{
-  "$schema": "./%s",   // untuk autocomplete di VS Code; biarkan saja
+'''
 
+_TABLE = '''\
   "table": "",               // WAJIB. Nama tabel, jamak, huruf kecil & _. Contoh: "books", "inventory_items"
   "model_name": null,        // opsional; null = otomatis (books -> Book). Contoh: "Person"
   "controller_name": null,   // opsional; null = otomatis (Book -> BookController)
@@ -538,11 +566,25 @@ _FIELD = '''    // ----- Kolom %d dari %d -----
     }'''
 
 
-def build_template(columns):
+def _table_template(columns):
     if type(columns) is not int or columns < 1:
         raise ValueError('Jumlah kolom minimal 1.')
     blocks = ',\n'.join(_FIELD % (number, columns) for number in range(1, columns+1))
-    return (_HEADER % SCHEMA_NAME)+'\n'+blocks+'\n  ]\n}\n'
+    return _TABLE+'\n'+blocks+'\n  ]\n'
+
+
+def build_template(columns):
+    """columns: one count (one table) or a list of counts, one table each."""
+    counts = columns if isinstance(columns, list) else [columns]
+    if not counts:
+        raise ValueError('Minimal 1 tabel.')
+    start = _HEADER+'{\n  "$schema": "./%s",   // untuk autocomplete di VS Code; biarkan saja\n\n' % SCHEMA_NAME
+    if len(counts) == 1:
+        return start+_table_template(counts[0])+'}\n'
+    tables = ',\n'.join(f'    // ===== Tabel {number} dari {len(counts)} =====\n    {{\n'
+                        + textwrap.indent(_table_template(count), '    ')+'    }'
+                        for number, count in enumerate(counts, 1))
+    return start+'  "tables": [\n'+tables+'\n  ]\n}\n'
 
 
 EXAMPLE = '''\
@@ -567,7 +609,7 @@ SCHEMA = {
     '$schema': 'http://json-schema.org/draft-07/schema#',
     'title': 'Spesifikasi CRUD Laravel — Critic Agent',
     'type': 'object',
-    'required': ['table', 'fields'],
+    'oneOf': [{'required': ['table', 'fields']}, {'required': ['tables']}],
     'additionalProperties': False,
     'properties': {
         '$schema': {'type': 'string'},
@@ -627,6 +669,12 @@ SCHEMA = {
             },
         },
     },
+}
+SCHEMA['properties']['tables'] = {
+    'type': 'array', 'minItems': 1,
+    'description': 'Beberapa tabel; setiap tabel diuji dan direvisi terpisah.',
+    'items': {'type': 'object', 'required': ['table', 'fields'], 'additionalProperties': False,
+              'properties': {k: v for k, v in SCHEMA['properties'].items() if k != '$schema'}},
 }
 
 

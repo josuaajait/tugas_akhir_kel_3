@@ -9,6 +9,8 @@ import time
 from .component_corpus import (PROTOCOL, load_corpus, snapshot_corpus, write_json, sha,
                                reference_contract, validate_reference_evidence)
 from .feedback import collect_findings
+from .laravel_profile import SPEC_PROFILE, LARAVEL_PROFILES, LARAVEL_V4_PROFILE, ANALYZERS, combine_findings, profile_manifest
+from .pint import PintRunner, pint_findings
 from .reference import ReferenceDockerRunner
 from .resource_reference import ResourceReferenceRunner
 from .resources import ResourceDockerRunner
@@ -66,8 +68,20 @@ def _bind(raw, code_hash, pinned, runner):
     return image_id
 
 
-def run_components(manifest_path, output_root, *, static_analyzer=analyze, runner_factory=internal_runner, timeout=120):
+def run_components(manifest_path, output_root, *, static_analyzer=None, runner_factory=internal_runner, timeout=120,
+                   profile=SPEC_PROFILE, style_runner=None):
+    """profile spec-v1 keeps protocol 1.0 behaviour; laravel-12-v* mirrors the loop's checks (structure,
+    internal tests, LV token rules, Pint) on the candidate as-is, without calling Qwen."""
     DockerRunner(timeout=timeout)  # Validate numeric configuration without contacting Docker.
+    laravel = profile in LARAVEL_PROFILES
+    if profile != SPEC_PROFILE and not laravel:
+        raise ValueError('Profil komponen tidak dikenal.')
+    default_backend = static_analyzer is None and runner_factory is internal_runner and (
+        style_runner is None or type(style_runner) is PintRunner)
+    if static_analyzer is None:
+        static_analyzer = ANALYZERS[profile] if laravel else analyze
+    if laravel and style_runner is None:
+        style_runner = PintRunner(output_root=Path(output_root)/'pint', timeout=timeout)
     loaded = load_corpus(manifest_path)
     folder = snapshot_corpus(loaded, output_root, 'component')
     frozen = load_corpus(folder/'corpus.json')
@@ -76,9 +90,11 @@ def run_components(manifest_path, output_root, *, static_analyzer=analyze, runne
                 'source_manifest_sha256':loaded['manifest_sha256'],'source_manifest':str(loaded['manifest_path']),
                 'corpus_sha256':sha((folder/'corpus.json').read_bytes()),'timeout_seconds':timeout,
                 'environment':{'python':platform.python_version(),'platform':platform.platform()},
-                'backend':'default_php_docker' if static_analyzer is analyze and runner_factory is internal_runner else 'injected_or_custom'}
+                'backend':'default_php_docker' if default_backend else 'injected_or_custom'}
+    if laravel:
+        manifest.update(profile_manifest(profile), pint_image=style_runner.image)
     write_json(folder/'run_manifest.json', manifest)
-    rows, cache, runners, pinned = [], {}, {}, {}
+    rows, cache, runners, pinned, pinned_style = [], {}, {}, {}, None
     for record in frozen['records']:
         case = record['case']
         spec_key, key = case['spec_sha256'], (case['spec_sha256'],case['code_sha256'])
@@ -93,8 +109,9 @@ def run_components(manifest_path, output_root, *, static_analyzer=analyze, runne
                 # Ground truth/review/provenance are never arguments to either checker.
                 static = static_analyzer(record['code'].decode('utf-8'), record['spec'])
                 result['static'] = static
-                findings = collect_findings(static['findings'], None)
-                if findings:
+                findings = (combine_findings(static['findings'], None, []) if laravel
+                            else collect_findings(static['findings'], None))
+                if (not static['structure_ok']) if laravel else findings:
                     result.update(prediction='problematic',status='PREDICTED',findings=findings,reason='static_findings')
                 else:
                     if spec_key not in runners:
@@ -106,12 +123,31 @@ def run_components(manifest_path, output_root, *, static_analyzer=analyze, runne
                     if not _complete(raw, runner.candidate_tests):
                         raise SandboxError('Hasil internal ERROR/parsial/skipped atau counter/status bertentangan.')
                     pinned[spec_key] = _bind(raw,case['code_sha256'],pinned.get(spec_key),runner)
-                    findings = collect_findings([],raw)
                     positive = raw['status'] == 'FAILED_INTERNAL'
+                    if laravel:
+                        style = style_runner.check(folder/case['code_path'], record['spec']['controller'])
+                        result['style'] = style
+                        if style.get('status') not in ('PASSED_STYLE','FAILED_STYLE') or style.get('cleanup_exit_code') != 0:
+                            raise SandboxError(f"Pint tidak dapat dinilai: {style.get('reason', style.get('status'))}")
+                        if style.get('candidate_sha256') != case['code_sha256']:
+                            raise SandboxError('Hasil Pint tidak terikat pada hash kandidat yang diuji.')
+                        if pinned_style is not None and style.get('image_id') != pinned_style:
+                            raise SandboxError('Image Pint berubah di dalam satu eksekusi komponen.')
+                        pinned_style = style_runner.image = style.get('image_id')
+                        style_findings = pint_findings(style, record['spec']['controller'])
+                        if profile == LARAVEL_V4_PROFILE:  # same gate as the loop: Pint is saran in v4
+                            style_findings = [dict(f, status='saran') for f in style_findings]
+                        findings = combine_findings(static['findings'], raw if positive else None, style_findings)
+                        # v1-v3 findings carry no status, so every finding still counts there.
+                        positive = positive or any(f.get('status') != 'saran' for f in findings)
+                    else:
+                        findings = collect_findings([],raw)
                     if positive and not findings:
                         raise SandboxError('Status gagal tanpa bukti temuan Critic.')
+                    reason = (('laravel_findings' if positive else 'all_checks_passed') if laravel
+                              else ('internal_findings' if positive else 'all_internal_passed'))
                     result.update(prediction='problematic' if positive else 'correct',status='PREDICTED',
-                                  findings=findings,reason='internal_findings' if positive else 'all_internal_passed')
+                                  findings=findings,reason=reason)
             except (SandboxError, StaticEnvironmentError, OSError, ValueError) as exc:
                 result.update(reason='prediction_error',detail=str(exc))
             cache[key] = (case['case_id'], copy.deepcopy(result))
@@ -123,6 +159,8 @@ def run_components(manifest_path, output_root, *, static_analyzer=analyze, runne
     manifest.update(status='ERROR' if any(row['prediction']=='unknown' for row in rows) else 'COMPLETE',
                     predictions_sha256=sha((folder/'predictions.json').read_bytes()),image_ids=pinned,
                     case_count=len(rows),prediction_errors=sum(row['prediction']=='unknown' for row in rows))
+    if laravel:
+        manifest['pint_image_id'] = pinned_style
     write_json(folder/'run_manifest.json', manifest)
     return folder
 

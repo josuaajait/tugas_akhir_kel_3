@@ -18,7 +18,7 @@ from .static import analyze, StaticEnvironmentError
 from .typed_resources import resource_contract
 from .provenance import model_request, run_provenance
 from .console import progress, notice
-from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, ANALYZERS, PROFILES, build_prompt_laravel,
+from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, LARAVEL_V4_PROFILE, ANALYZERS, PROFILES, build_prompt_laravel,
                               revision_prompt_laravel, combine_findings, build_feedback_laravel, profile_manifest)
 from .pint import pint_findings
 
@@ -226,10 +226,14 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                             style_image_id = style.get('image_id')
                             style_runner.image = style_image_id
                             style_findings = pint_findings(style, spec['controller'])
+                            if profile == LARAVEL_V4_PROFILE:  # rubric v4: Pint (LV-G01) is saran
+                                style_findings = [dict(f, status='saran') for f in style_findings]
                             passed = dynamic['status'] == 'PASSED_INTERNAL'
                             entry['findings'] = combine_findings(static['findings'], None if passed else dynamic,
                                                                  style_findings)
-                            if passed and not entry['findings']:
+                            # Only v4 marks findings saran; for v1-v3 every finding still blocks LOLOS.
+                            if (passed and all(f.get('status') == 'saran' for f in entry['findings'])
+                                    and static.get('mandatory_status') != 'MANDATORY_CHECKS_INCOMPLETE'):
                                 history.update(status='LOLOS', stop_reason='all_checks_passed')
                             elif not passed:
                                 _write_json(attempt_folder/'dynamic.json', dynamic)
@@ -246,7 +250,8 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                     if laravel:
                         feedback = build_feedback_laravel(combine_findings(entry['findings'], None, [])
                                                           if code is None or not entry.get('static', {}).get('structure_ok')
-                                                          else entry['findings'], iteration)
+                                                          else entry['findings'], iteration,
+                                                          group=profile == LARAVEL_V4_PROFILE)
                     else:
                         feedback = build_feedback(entry['findings'] if dynamic is None else [], dynamic, iteration)
                     if not feedback['findings']:

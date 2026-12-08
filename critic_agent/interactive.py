@@ -22,7 +22,7 @@ from .typed_resources import build_resource, ResourceDockerRunner
 from .sandbox import SandboxError
 from .spec import SpecError
 from .spec_input import (GUIDE, SCHEMA, SCHEMA_NAME, SpecProblems,
-                         build_template, format_problems, load_user_text, summary)
+                         build_template, format_problems, load_user_specs, summary)
 from .code_report import render_attempt
 from .console import current_console, progress
 from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES
@@ -116,16 +116,16 @@ def _columns(value):
     if value.lower() in ('batal', 'cancel', 'q'):
         raise EOFError('dibatalkan pengguna')
     try:
-        number = int(value)
+        numbers = [int(part) for part in value.split(',')]
     except ValueError:
-        raise ValueError('Masukkan angka, contoh 3.') from None
-    if number < 1:
+        raise ValueError('Masukkan angka, contoh 3 (satu tabel) atau 3,4 (dua tabel).') from None
+    if min(numbers) < 1:
         raise ValueError('Minimal 1 kolom.')
-    return number
+    return numbers
 
 
 def collect_spec(*, read=None, write=_write, spec_file=None, open_file=None, wait=None):
-    """Return (internal contract, exact user text).
+    """Return (list of internal contracts, one per table, exact user text).
 
     wait(path, signature) blocks until the file is saved (live mode). Without it the user
     presses Enter after saving (used for piped input and tests).
@@ -133,7 +133,8 @@ def collect_spec(*, read=None, write=_write, spec_file=None, open_file=None, wai
     read = read or _read
     template = None
     if spec_file is None:
-        columns = _ask('Berapa kolom yang dibutuhkan? ', _columns, read, write)
+        columns = _ask('Berapa kolom yang dibutuhkan? (beberapa tabel: pisahkan dengan koma, contoh 3,4) ',
+                       _columns, read, write)
         folder = Path(tempfile.mkdtemp(prefix='critic-spec-'))
         spec_file = folder/'spesifikasi.jsonc'
         template = build_template(columns)
@@ -175,7 +176,7 @@ def collect_spec(*, read=None, write=_write, spec_file=None, open_file=None, wai
         previous = text
         stamp = datetime.now().strftime('%H:%M:%S')
         try:
-            spec = load_user_text(text)
+            specs = load_user_specs(text)
         except SpecProblems as exc:
             rendered = format_problems(exc)
             # Compare only the problem lines ("baris N: pesan"), not the code excerpts.
@@ -194,9 +195,9 @@ def collect_spec(*, read=None, write=_write, spec_file=None, open_file=None, wai
             write(f'[{stamp}] Disimpan — belum valid:\n  ✗ {exc}')
             announce = True
             continue
-        write(f'[{stamp}] Disimpan — valid ✓\n'+summary(spec))
+        write(f'[{stamp}] Disimpan — valid ✓\n'+'\n\n'.join(summary(spec) for spec in specs))
         if _ask('Ringkasan sudah sesuai? (y = lanjut, n = edit file lagi): ', _yes_no, read, write):
-            return spec, text
+            return specs, text
         write(f'Silakan edit lagi lalu simpan: {spec_file}')
         announce = True
 
@@ -322,13 +323,15 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
     if database not in ('sqlite', 'mysql'):
         raise ValueError('Database harus sqlite atau mysql.')
     read = read or _read
-    session = None
+    session = entry = folder = None
     result = {'status': 'CANCELLED', 'stage': 'input'}
     try:
         if precheck:
             ensure_prerequisites(model, read=read, write=write)
-        spec, source = collect_spec(read=read, write=write, spec_file=spec_file,
-                                    open_file=open_file, wait=wait)
+        specs, source = collect_spec(read=read, write=write, spec_file=spec_file,
+                                     open_file=open_file, wait=wait)
+        # One table keeps the original single-spec session layout and result keys.
+        spec = specs[0] if len(specs) == 1 else specs
         write(f'Model {model}, suhu {temperature}, seed {seed}, maksimal {max_revisions} revisi.')
         if not _ask('Simpan dan jalankan self-debugging? (y/n): ', _yes_no, read, write):
             return result
@@ -364,45 +367,12 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
         base = prepare_base(session, timeout=build_timeout, write=write)
         if database == 'mysql':
             base = prepare_mysql(session, base, timeout=build_timeout, write=write)
-        image = 'critic-interactive-'+uuid4().hex+':dev'
-        result.update(stage='build_resource', image=image, base_image=base)
-        _save(session/'session.json', result)
-        write('Membangun harness sesuai spesifikasi.')
-        progress('Membangun harness sesuai spesifikasi...')
         command_index = 0
 
         def execute(command, **kwargs):
             nonlocal command_index
             command_index += 1
             return _docker(command, session, f'resource-command-{command_index}', kwargs['timeout'])
-
-        build = build_resource(spec, session/'builds', image=image, base_image=base,
-                               timeout=build_timeout, execute=execute)
-        result['build_directory'] = str(build.resolve())
-        build_result = json.loads((build/'build_result.json').read_text(encoding='utf-8'))
-        if build_result['status'] != 'BUILT':
-            raise SandboxError(build_result.get('detail') or build_result.get('reason') or 'Build resource gagal.')
-        result['stage'] = 'readiness'
-        _save(session/'session.json', result)
-        write('Memeriksa kesiapan harness Docker.')
-        progress('Memeriksa kesiapan harness Docker...')
-        runner = ResourceDockerRunner(spec, image=image, output_root=session/'harness', timeout=test_timeout)
-        readiness = runner.check_reference()
-        _save(session/'readiness.json', readiness)
-        if readiness['status'] != 'READY':
-            raise SandboxError('Harness belum siap. Baca readiness.json pada folder sesi.')
-        runner.image = readiness['image_id']
-        style = None
-        if profile in LARAVEL_PROFILES:
-            result['stage'] = 'prepare_pint'
-            _save(session/'session.json', result)
-            progress('Menyiapkan Laravel Pint...')
-            pint_image = prepare_pint(session, timeout=build_timeout, write=write)
-            style = PintRunner(image=pint_image, output_root=session/'pint', timeout=test_timeout)
-            result['pint_image'] = pint_image
-        result.update(stage='loop', image_id=runner.image)
-        _save(session/'session.json', result)
-        write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')
 
         def report(label, entry, code):
             # Display only; a rendering problem must never change or abort the archived run.
@@ -411,35 +381,88 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
             except Exception as exc:  # noqa: BLE001
                 write(f'{label}: tampilan kode tidak dapat dibuat ({exc}). Lihat arsip attempts/.')
 
-        run = run_resource(spec, session/'runs', client, runner, max_revisions=max_revisions,
-                           profile=profile, style_runner=style, report=report)
-        history = json.loads((run/'history.json').read_text(encoding='utf-8'))
-        result.update(status=history['status'], stage='completed', stop_reason=history['stop_reason'],
-                      revision_count=history['revision_count'], run_directory=str(run.resolve()))
+        def stage(name, **values):
+            result['stage'] = name
+            entry.update(values, stage=name)
+            _save(session/'session.json', result)
+
+        style = None
+        result['base_image'] = base
+        if len(specs) > 1:
+            result['tables'] = []
+        # shortcut: tables run one after another, each as its own resource and loop; no relations between them.
+        for number, spec in enumerate(specs, 1):
+            entry, folder = result, session
+            if len(specs) > 1:
+                entry = {'table': spec['resource'], 'status': 'RUNNING'}
+                result['tables'].append(entry)
+                folder = session/'tables'/spec['resource']
+                folder.mkdir(parents=True)
+                write(f"Tabel {number} dari {len(specs)}: {spec['resource']}")
+            image = 'critic-interactive-'+uuid4().hex+':dev'
+            stage('build_resource', image=image)
+            write('Membangun harness sesuai spesifikasi.')
+            progress('Membangun harness sesuai spesifikasi...')
+            build = build_resource(spec, folder/'builds', image=image, base_image=base,
+                                   timeout=build_timeout, execute=execute)
+            entry['build_directory'] = str(build.resolve())
+            build_result = json.loads((build/'build_result.json').read_text(encoding='utf-8'))
+            if build_result['status'] != 'BUILT':
+                raise SandboxError(build_result.get('detail') or build_result.get('reason') or 'Build resource gagal.')
+            stage('readiness')
+            write('Memeriksa kesiapan harness Docker.')
+            progress('Memeriksa kesiapan harness Docker...')
+            runner = ResourceDockerRunner(spec, image=image, output_root=folder/'harness', timeout=test_timeout)
+            readiness = runner.check_reference()
+            _save(folder/'readiness.json', readiness)
+            if readiness['status'] != 'READY':
+                raise SandboxError('Harness belum siap. Baca readiness.json pada folder sesi.')
+            runner.image = readiness['image_id']
+            if profile in LARAVEL_PROFILES and style is None:
+                stage('prepare_pint')
+                progress('Menyiapkan Laravel Pint...')
+                pint_image = prepare_pint(session, timeout=build_timeout, write=write)
+                style = PintRunner(image=pint_image, output_root=session/'pint', timeout=test_timeout)
+                result['pint_image'] = pint_image
+            stage('loop', image_id=runner.image)
+            write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')
+            run = run_resource(spec, folder/'runs', client, runner, max_revisions=max_revisions,
+                               profile=profile, style_runner=style, report=report)
+            history = json.loads((run/'history.json').read_text(encoding='utf-8'))
+            entry.update(status=history['status'], stop_reason=history['stop_reason'],
+                         revision_count=history['revision_count'], run_directory=str(run.resolve()))
+        if len(specs) > 1:
+            statuses = [table['status'] for table in result['tables']]
+            result['status'] = next((s for s in ('ERROR', 'BELUM LOLOS') if s in statuses), 'LOLOS')
+        result['stage'] = 'completed'
         return result
     except (EOFError, KeyboardInterrupt):
         result.update(status='CANCELLED', reason='input_or_execution_cancelled')
+        if entry is not None and entry is not result:
+            entry.update(status='CANCELLED')
         if session is not None and result.get('stage') == 'loop':
-            # This UUID session owns at most one new loop. Close only its interrupted archive.
-            for run in (session/'runs').glob('*_loop_*'):
+            # This table owns at most one new loop. Close only its interrupted archive.
+            for run in (folder/'runs').glob('*_loop_*'):
                 if not (run/'history.json').is_file() or not (run/'run_manifest.json').is_file():
                     continue
                 history = json.loads((run/'history.json').read_text(encoding='utf-8'))
                 if history['status'] == 'RUNNING':
                     history.update(status='ERROR', stop_reason='user_cancelled')
                     if history['attempts']:
-                        entry = history['attempts'][-1]
-                        entry['error'] = 'Eksekusi dibatalkan pengguna.'
-                        _save(run/'attempts'/str(entry['iteration'])/'result.json', entry)
+                        last = history['attempts'][-1]
+                        last['error'] = 'Eksekusi dibatalkan pengguna.'
+                        _save(run/'attempts'/str(last['iteration'])/'result.json', last)
                     _save(run/'history.json', history)
                     manifest = json.loads((run/'run_manifest.json').read_text(encoding='utf-8'))
                     manifest.update(status='ERROR', stop_reason='user_cancelled',
                                     revision_count=history['revision_count'], final_code_available=False)
                     _save(run/'run_manifest.json', manifest)
-                result['run_directory'] = str(run.resolve())
+                entry['run_directory'] = str(run.resolve())
         return result
     except (OSError, ValueError, SandboxError, subprocess.TimeoutExpired, OutputLimitError) as exc:
         result.update(status='ERROR', reason=str(exc))
+        if entry is not None and entry is not result:
+            entry.update(status='ERROR', reason=str(exc))
         return result
     finally:
         if session is not None:

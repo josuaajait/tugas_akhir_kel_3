@@ -321,3 +321,80 @@ class ComponentExecutionTests(unittest.TestCase):
             self.assertEqual(main(['component-corpus-init','--synthetic-only','--output',tmp]),0)
             self.assertEqual(json.loads(output.getvalue())['case_count'],10)
             model.assert_not_called()
+
+
+class LaravelProfileComponentTests(unittest.TestCase):
+    """component-run --profile laravel-12-v*: structure -> internal tests -> LV rules -> Pint, Docker faked."""
+
+    class Runner:
+        candidate_tests = 12
+        image = 'test'
+        def __init__(self): self.calls = 0
+        def check_candidate(self, path):
+            self.calls += 1
+            return {'status':'PASSED_INTERNAL','image_id':'sha256:'+'a'*64,'cleanup_exit_code':0,
+                    'candidate_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
+                    'summary':{'total':12,'passed':12,'failure':0,'error':0,'skipped':0,'cases':[]}}
+
+    class Pint:
+        image = 'critic-pint:dev'
+        def __init__(self, status='PASSED_STYLE'): self.status, self.calls = status, 0
+        def check(self, candidate, controller):
+            self.calls += 1
+            return {'status':self.status,'image_id':'sha256:'+'c'*64,'cleanup_exit_code':0,'fixers':[],
+                    'candidate_sha256':hashlib.sha256(Path(candidate).read_bytes()).hexdigest()}
+
+    @staticmethod
+    def static(code, spec):
+        rule = {'source':'laravel','check':'LV-V02','location':{'method':'update'},
+                'explanation':'update tanpa validasi','evidence':'x'}
+        if 'broken' in code:
+            return {'structure_ok':False,'findings':[{'source':'static','check':'LV-S01','location':{'line':1},
+                                                      'explanation':'syntax','evidence':'x'}]}
+        return {'structure_ok':True,'findings':[rule] if 'rule' in code else []}
+
+    def run_profile(self, root, codes, pint):
+        path = fixture(root/'corpus', [{'code':c} for c in codes])
+        runner = self.Runner()
+        folder = run_components(path, root/'runs', static_analyzer=self.static, runner_factory=lambda s,o:runner,
+                                profile='laravel-12-v3', style_runner=pint)
+        return folder, runner, json.loads((folder/'predictions.json').read_text())['cases']
+
+    def test_structure_rule_and_clean_candidates(self):
+        with temporary_directory() as tmp:
+            pint = self.Pint()
+            folder, runner, cases = self.run_profile(Path(tmp), ['<?php // broken\n','<?php // rule\n','<?php // ok\n'], pint)
+            self.assertEqual([c['prediction'] for c in cases], ['problematic','problematic','correct'])
+            self.assertEqual([c['reason'] for c in cases], ['static_findings','laravel_findings','all_checks_passed'])
+            self.assertEqual((runner.calls, pint.calls), (2, 2))  # structure failure skips tests and Pint
+            self.assertEqual(cases[1]['findings'][0]['check'], 'LV-V02')
+            manifest = json.loads((folder/'run_manifest.json').read_text())
+            self.assertEqual((manifest['profile'], manifest['pint_image_id']), ('laravel-12-v3', 'sha256:'+'c'*64))
+            self.assertEqual(component_report(folder, provisional=True)['profile'], 'laravel-12-v3')
+
+    def test_pint_unavailable_is_prediction_error_not_negative(self):
+        with temporary_directory() as tmp:
+            _, _, cases = self.run_profile(Path(tmp), ['<?php // ok\n'], self.Pint(status='ERROR'))
+            self.assertEqual((cases[0]['prediction'], cases[0]['reason']), ('unknown', 'prediction_error'))
+
+    def test_unknown_profile_rejected(self):
+        with temporary_directory() as tmp, self.assertRaises(ValueError):
+            run_components(fixture(Path(tmp)/'corpus', [{}]), Path(tmp)/'runs', profile='laravel-99')
+
+    def test_v4_only_wajib_findings_are_positive(self):
+        def static(code, spec):
+            status = 'wajib' if 'wajib' in code else 'saran'
+            return {'structure_ok': True, 'findings': [{'source': 'laravel', 'check': 'LV-E01', 'status': status,
+                                                        'location': {'method': 'show'}, 'explanation': 'x', 'evidence': 'x'}]}
+
+        class FailingPint(self.Pint):
+            def check(self, candidate, controller):
+                return dict(super().check(candidate, controller), status='FAILED_STYLE', fixers=['concat_space'])
+        with temporary_directory() as tmp:
+            path = fixture(Path(tmp)/'corpus', [{'code': '<?php // saran\n'}, {'code': '<?php // wajib\n'}])
+            runner = self.Runner()
+            folder = run_components(path, Path(tmp)/'runs', static_analyzer=static, runner_factory=lambda s, o: runner,
+                                    profile='laravel-12-v4', style_runner=FailingPint())
+            cases = json.loads((folder/'predictions.json').read_text())['cases']
+            self.assertEqual([c['prediction'] for c in cases], ['correct', 'problematic'])
+            self.assertTrue(any(f['check'] == 'LV-G01' and f['status'] == 'saran' for f in cases[0]['findings']))

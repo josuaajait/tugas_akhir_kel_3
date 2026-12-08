@@ -115,12 +115,13 @@ def _main(argv, console) -> int:
     start.add_argument('--db', choices=('sqlite', 'mysql'), default='sqlite',
                        help='Database test: sqlite (default, jalur yang di-hash) atau mysql (server MariaDB di dalam container).')
     start.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                       help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
+                       help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v4: hanya aturan wajib rubrik v4 yang menentukan LOLOS; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     spec_help = sub.add_parser('spec', help='Tampilkan template kosong atau contoh terisi untuk start.')
     spec_choice = spec_help.add_mutually_exclusive_group()
     spec_choice.add_argument('--contoh', action='store_true', help='Contoh yang sudah terisi (hanya dibaca).')
     spec_choice.add_argument('--template', action='store_true', help='Template kosong berpanduan (default).')
-    spec_help.add_argument('--kolom', type=int, default=1, help='Jumlah blok kolom pada template.')
+    spec_help.add_argument('--kolom', type=int, nargs='+', default=[1],
+                           help='Jumlah blok kolom pada template; beberapa angka = beberapa tabel, contoh --kolom 3 4.')
     ready3 = sub.add_parser('readiness-v3', help='Bangun dan periksa controller kesiapan v3 yang patuh standar Laravel (aturan, Pint, test kesiapan).')
     ready3.add_argument('spec', type=Path)
     ready3.add_argument('--base-image', default=None, help='Default: critic-laravel:dev (products) atau critic-resource-<resource>:dev.')
@@ -193,6 +194,10 @@ def _main(argv, console) -> int:
         component.add_argument('corpus', type=Path)
         component.add_argument('--output', type=Path, default=Path('component-evidence' if name=='component-evidence' else 'component-runs'))
         component.add_argument('--timeout', type=float, default=120)
+        if name == 'component-run':
+            # spec-v1 stays the default so archived protocol-1.0 runs reproduce with the documented command.
+            component.add_argument('--profile', choices=PROFILES, default=PROFILES[0],
+                                   help='Profil Critic yang dievaluasi; mis. laravel-12-v3 (terbaru).')
     component_summary = sub.add_parser('component-report', help='Metrik per kode/per korpus; draf hanya melalui --provisional.')
     component_summary.add_argument('run_directory', type=Path)
     component_summary.add_argument('--provisional', action='store_true')
@@ -246,7 +251,7 @@ def _main(argv, console) -> int:
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                      help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
+                      help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v4: hanya aturan wajib rubrik v4 yang menentukan LOLOS; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
     loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)
@@ -341,8 +346,9 @@ def _main(argv, console) -> int:
                                        open_file=None if args.no_editor or not sys.stdin.isatty() else open_in_editor,
                                        wait=watch_file if sys.stdin.isatty() else None,
                                        precheck=sys.stdin.isatty(), database=args.db)
-            if result.get('run_directory') and result['status'] != 'CANCELLED':
-                result.update(loop_summary(Path(result['run_directory'])))
+            for item in result.get('tables') or [result]:
+                if item.get('run_directory') and result['status'] != 'CANCELLED':
+                    item.update(loop_summary(Path(item['run_directory'])))
             emit(result)
             return {'LOLOS': 0, 'BELUM LOLOS': 1, 'ERROR': 3, 'CANCELLED': 130}[result['status']]
 
@@ -448,7 +454,7 @@ def _main(argv, console) -> int:
                       'corpus_manifest':str((folder/'corpus.json').resolve()),
                       'review_packet':str((folder/'review').resolve()),'labels_promoted':False})
             else:
-                folder = run_components(args.corpus,args.output,timeout=args.timeout)
+                folder = run_components(args.corpus,args.output,timeout=args.timeout,profile=args.profile)
                 result = json.loads((folder/'run_manifest.json').read_text(encoding='utf-8'))
                 emit({'status':result['status'],'case_count':result['case_count'],
                       'prediction_errors':result['prediction_errors'],'run_directory':str(folder.resolve())})

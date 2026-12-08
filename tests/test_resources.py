@@ -97,6 +97,51 @@ class ResourceTemplateTests(unittest.TestCase):
         self.assertIn("Rule::unique('books', 'born')->ignore($record)", controller)
         self.assertIn("in_array('required'", files['tests/Feature/ResourceContractTest.php'])
 
+    def test_decimal_scale_rule_sets_places_column_and_case(self):
+        from critic_agent import typed_resources as typed
+        spec = copy.deepcopy(BOOKS)
+        spec['fields'].append({'name': 'price', 'type': 'decimal', 'default': 1.2345,
+                               'rules': ['nullable', 'numeric', 'decimal:0,4', 'min:0', 'max:99.9999']})
+        contract = typed.resource_contract(spec)
+        invalid = {case['name']: case['payload']['price'] for case in contract['readiness_invalid'] if case['field'] == 'price'}
+        self.assertEqual(round(invalid['price_scale']*10**5) % 10, 1 if invalid['price_scale'] > contract['fixtures']['new']['price'] else 9)
+        self.assertIn("$table->decimal('price', 15, 4)->nullable()->default(1.2345);",
+                      typed.render_resource(spec)['database/migrations/2026_11_04_000000_create_resource.php'])
+        self.assertNotIn('price_scale', str(typed.resource_contract(dict(spec, fields=spec['fields'][:2]+[
+            {'name': 'price', 'type': 'decimal', 'rules': ['nullable', 'numeric']}]))))  # no rule: unchanged, 2 places
+        for rules, default in ((['nullable', 'numeric', 'decimal:0,2', 'min:0.125'], None),
+                               (['nullable', 'numeric', 'decimal:0,2'], 1.234),
+                               (['nullable', 'numeric', 'decimal:0,5'], None),
+                               (['nullable', 'numeric', 'decimal:0,2', 'decimal:0,3'], None),
+                               (['required', 'integer', 'decimal:0,2'], None)):
+            bad = copy.deepcopy(BOOKS)
+            bad['fields'].append({'name': 'price', 'type': 'integer' if 'integer' in rules else 'decimal', 'rules': rules,
+                                  **({'default': default} if default is not None else {})})
+            with self.assertRaises(SpecError, msg=rules):
+                typed.validate_resource_spec(bad)
+
+    def test_sometimes_field_is_not_null_with_default(self):
+        from critic_agent import typed_resources as typed
+        spec = copy.deepcopy(BOOKS)
+        spec['fields'].append({'name': 'active', 'type': 'boolean', 'rules': ['sometimes', 'boolean'], 'default': False})
+        contract = typed.resource_contract(spec)
+        self.assertIn(('active_null', None), [(c['name'], c['payload']['active']) for c in contract['readiness_invalid']])
+        self.assertEqual(contract['defaults'], {'active': False})
+        files = typed.render_resource(spec)
+        self.assertIn("$table->boolean('active')->default(false);", files['database/migrations/2026_11_04_000000_create_resource.php'])
+        self.assertIn("'active' => false", files['app/Models/Book.php'])
+        for field in ({'name': 'active', 'type': 'boolean', 'rules': ['sometimes', 'boolean']},  # needs default
+                      {'name': 'active', 'type': 'boolean', 'rules': ['required', 'boolean'], 'default': False},
+                      {'name': 'active', 'type': 'boolean', 'rules': ['sometimes', 'nullable', 'boolean'], 'default': False}):
+            bad = copy.deepcopy(BOOKS)
+            bad['fields'].append(field)
+            with self.assertRaises(SpecError, msg=field):
+                typed.validate_resource_spec(bad)
+        only = copy.deepcopy(BOOKS)
+        only['fields'] = [spec['fields'][-1]]
+        with self.assertRaises(SpecError):  # at least one required field
+            typed.validate_resource_spec(only)
+
     def test_custom_key_password_default_and_format_harness(self):
         from critic_agent import typed_resources as typed
         spec = {**copy.deepcopy(BOOKS), 'resource': 'students', 'model': 'Student', 'controller': 'StudentController',
