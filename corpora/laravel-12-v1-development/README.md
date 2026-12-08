@@ -351,3 +351,102 @@ Laporan pengujian lengkap tersedia pada
 Integrasi development corpus tidak berarti
 ground truth final atau detector v4 telah
 dinyatakan siap produksi.
+## Detector v3 Baseline Evaluation
+
+Evaluasi baseline detector Laravel v3 terhadap preliminary labels Laravel v4 dilaksanakan pada 8 Desember 2026.
+
+### Evaluation Results
+
+- Controller: 45.
+- Rules: 22.
+- Prediction pairs: 990.
+- Evaluation pairs: 990.
+- Detector profile: laravel-12-v3.
+- Reference rubric: laravel-12-v4.
+- Evaluation status: EXPLORATORY_EVALUATION_ONLY.
+
+| Prediction | Count |
+|---|---:|
+| COMPLIANT | 678 |
+| VIOLATED | 60 |
+| NOT_EVALUATED | 252 |
+| ERROR | 0 |
+
+### Performance Metrics
+
+| Metric | Rule-level | Code-level |
+|---|---:|---:|
+| True Positive | 57 | 38 |
+| False Positive | 3 | 1 |
+| True Negative | 675 | 0 |
+| False Negative | 3 | 0 |
+| Precision | 95.00% | 97.44% |
+| Recall | 95.00% | 100.00% |
+| Full reference recall | 91.94% | 92.68% |
+| False Positive Rate | 0.44% | 100.00% |
+| F1-score | 95.00% | 98.70% |
+| Accuracy | 99.19% | 97.44% |
+| Prediction coverage | 80.48% | 86.67% |
+| Overall scored coverage | 74.55% | 86.67% |
+
+Metrik complete-case rule-level dihitung berdasarkan 738 pasangan yang memiliki acuan dan prediksi biner.
+
+Evaluasi code-level menggunakan target eksploratif keberadaan minimal satu pelanggaran, bukan kebijakan kelulusan final controller.
+
+### Baseline Tooling
+
+| File | Responsibility |
+|---|---|
+| tools/run_component_baseline_v3.py | Menghasilkan prediksi aktual detector v3 |
+| tools/test_component_baseline_v3.py | Unit testing batch runner |
+| tools/evaluate_component_baseline_v3.py | Evaluasi terhadap preliminary labels |
+| tools/test_evaluate_component_baseline_v3.py | Unit testing evaluator |
+| baseline-v3-report.md | Dokumentasi hasil dan analisis kelemahan |
+
+### Automated Testing
+
+- Batch runner: 12/12 PASS.
+- Baseline evaluator: 14/14 PASS.
+- T3 tooling regression: 144/144 PASS.
+- Prediction integrity audit: PASS.
+- Evaluation integrity audit: PASS.
+- Documentation verification: 22/22 PASS.
+
+Jumlah pengujian regresi sudah mencakup pengujian batch runner dan evaluator.
+
+### Baseline Evidence Archive
+
+Bukti penelitian disimpan secara internal pada:
+
+`work/laravel-t3-review/component-baseline-v3-reproducibility/`
+
+Arsip memuat 288 file sumber dan satu archive manifest, termasuk 176 file bukti Laravel Pint.
+
+Archive SHA-256:
+
+`455520354652255969634649149a68d5d0f144c78a23f7a163ebcde37c77f12b`
+
+Archive manifest SHA-256:
+
+`cc8607adb4b360a66394c135b71b55c966f69ef0eb27169519b5e980ecc73000`
+
+Seluruh checksum arsip telah diverifikasi.
+
+Arsip tidak memuat salinan lengkap environment penelitian dan tidak boleh didistribusikan kepada reviewer independen.
+
+### Research Status
+
+- Baseline prediction generation: COMPLETE.
+- Exploratory baseline evaluation: COMPLETE.
+- Baseline integrity audit: PASS.
+- Baseline evidence archive: CREATED AND VERIFIED.
+- Detector v4 integration: PENDING.
+- Independent human review: PENDING.
+- Ground truth finalized: NO.
+- Corpus frozen: NO.
+- Held-out evaluation: NO.
+- Summative evaluation: NO.
+
+Laporan lengkap tersedia pada [baseline-v3-report.md](baseline-v3-report.md).
+
+Hasil baseline digunakan sebagai dasar pengembangan detector v4 dan tidak dapat diklaim sebagai akurasi independen atau performa final Critic Agent.

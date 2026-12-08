@@ -825,3 +825,202 @@ Implementasi detektor Laravel v4, pencatatan status pemeriksaan eksplisit, pemis
 - Pengujian adapter dan evaluator tingkat kode: 12/12 PASS (0,057 detik).
 - Regression testing tooling T3: 118/118 PASS (11,555 detik).
 - PHP 8.3.37 dan Laravel Pint: PASS pada smoke test.
+## T3.7.A — Evaluasi Baseline Detector Laravel v3
+
+### Status
+
+COMPLETED_EXPLORATORY_ONLY
+
+Tanggal penyelesaian teknis: 8 Desember 2026.
+
+### Tujuan
+
+Menghasilkan baseline performa detector Laravel v3 sebelum integrasi detector Laravel v4 dengan menggunakan development corpus dan preliminary labels yang telah dikunci.
+
+### Tahapan Implementasi
+
+| Tahap | Pekerjaan | Status |
+|---|---|---|
+| T3.7.A.1 | Implementasi batch runner | COMPLETE |
+| T3.7.A.2 | Unit testing batch runner | PASS |
+| T3.7.A.3 | Pengujian aktual detector | COMPLETE |
+| T3.7.A.4 | Audit integritas prediksi | PASS |
+| T3.7.A.5 | Implementasi evaluator baseline | COMPLETE |
+| T3.7.A.6 | Unit testing evaluator | PASS |
+| T3.7.A.7 | Evaluasi aktual baseline | COMPLETE |
+| T3.7.A.8 | Audit hasil evaluasi | PASS |
+| T3.7.A.9 | Analisis dan dokumentasi | COMPLETE |
+| T3.7.A.10 | Pengarsipan bukti baseline | COMPLETE |
+
+### Implementasi
+
+File yang ditambahkan:
+
+- tools/run_component_baseline_v3.py
+- tools/test_component_baseline_v3.py
+- tools/evaluate_component_baseline_v3.py
+- tools/test_evaluate_component_baseline_v3.py
+- baseline-v3-report.md
+
+Batch runner menggunakan detector Laravel v3 dan Laravel Pint tanpa memberikan label acuan kepada detector.
+
+Evaluator membandingkan setiap pasangan case_id dan rule_id dengan preliminary labels Laravel v4.
+
+Perbedaan versi detector dan rubrik dipertahankan secara eksplisit sebagai evaluasi lintas versi.
+
+### Environment
+
+- Python: 3.13.7.
+- PHP: 8.3.37.
+- Docker: 29.9.2.
+- Laravel Pint: 1.32.3.
+- Preset Pint: laravel.
+- Branch: johannes-t3-corpus.
+
+Commit implementasi batch runner:
+
+`bd3b1009201b4d3ae183de9c8533c83f1477e2b0`
+
+Commit implementasi evaluator:
+
+`90fc8c07a8435937c263187064f5497317ec418e`
+
+### Hasil Pengujian Aktual
+
+| Status prediksi | Jumlah |
+|---|---:|
+| COMPLIANT | 678 |
+| VIOLATED | 60 |
+| NOT_EVALUATED | 252 |
+| ERROR | 0 |
+| Total | 990 |
+
+Seluruh 45 controller diproses tanpa static environment error.
+
+Hasil Laravel Pint:
+
+- PASSED_STYLE: 25.
+- FAILED_STYLE: 19.
+- NOT_EXECUTED: 1.
+
+### Hasil Evaluasi
+
+| Metric | Rule-level | Code-level |
+|---|---:|---:|
+| TP | 57 | 38 |
+| FP | 3 | 1 |
+| TN | 675 | 0 |
+| FN | 3 | 0 |
+| Precision | 95.00% | 97.44% |
+| Recall | 95.00% | 100.00% |
+| Full reference recall | 91.94% | 92.68% |
+| FPR | 0.44% | 100.00% |
+| F1-score | 95.00% | 98.70% |
+| Accuracy | 99.19% | 97.44% |
+| Prediction coverage | 80.48% | 86.67% |
+
+Rule-level evaluation mencakup 738 pasangan biner dari 917 acuan biner.
+
+Code-level evaluation mencakup 39 dari 45 controller.
+
+Metrik complete-case tidak mencakup prediksi NOT_EVALUATED dan ERROR.
+
+### Identifikasi Kelemahan
+
+| Case | Rule | Category |
+|---|---|---|
+| EDGE-004 | LV-V04 | FP |
+| SYN-006 | LV-I02 | FP |
+| SYN-016 | LV-I02 | FP |
+| EDGE-001 | LV-E03 | FN |
+| EDGE-003 | LV-I01 | FN |
+| EDGE-005 | LV-V01 | FN |
+| EDGE-007 | LV-V03 | NOT_EVALUATED |
+| QWN-008 | LV-V03 | NOT_EVALUATED |
+
+Analisis terhadap source code mengidentifikasi kebutuhan perbaikan pada:
+
+- Efektivitas validasi sebelum penyimpanan.
+- Pelacakan provenance data dan reassignment.
+- Pelacakan instance model dan query builder.
+- Pemeriksaan tabel dan kolom unique.
+- Konteks penanganan respons validasi.
+- Atribusi pelanggaran.
+- Pelaporan cakupan pemeriksaan kondisional.
+- Applicability berdasarkan spesifikasi terikat.
+
+Temuan didasarkan pada preliminary labels. Interpretasi yang masih menunggu ratifikasi tim tidak dianggap sebagai keputusan final.
+
+### Automated Testing
+
+| Test suite | Passed | Failed |
+|---|---:|---:|
+| Existing T3 tooling | 118 | 0 |
+| Baseline batch runner | 12 | 0 |
+| Baseline evaluator | 14 | 0 |
+| Total T3 tooling | 144 | 0 |
+
+Durasi regression testing terakhir: 27.451 detik.
+
+Enam kegagalan historis pada main Python suite belum diselesaikan. Full repository suite belum dijalankan ulang setelah perubahan baseline.
+
+### Evidence Integrity
+
+- Controller and specification integrity: 45/45 PASS.
+- Case result integrity: 45/45 PASS.
+- Prediction matrix integrity: 990/990 PASS.
+- Evaluation pair consistency: 990/990 PASS.
+- Rule documentation verification: 22/22 PASS.
+- Primary archive fingerprints: 9/9 PASS.
+- ZIP integrity: PASS.
+- Archived file checksums: PASS.
+
+### Evidence Archive
+
+Direktori:
+
+`work/laravel-t3-review/component-baseline-v3-reproducibility/`
+
+| File | Size (bytes) |
+|---|---:|
+| archive-manifest.json | 63419 |
+| laravel-v3-baseline-evidence.zip | 415960 |
+| SHA256SUMS.txt | 187 |
+
+Jumlah file sumber: 288.
+
+Jumlah file bukti Pint: 176.
+
+SHA-256 archive:
+
+`455520354652255969634649149a68d5d0f144c78a23f7a163ebcde37c77f12b`
+
+SHA-256 archive manifest:
+
+`cc8607adb4b360a66394c135b71b55c966f69ef0eb27169519b5e980ecc73000`
+
+Arsip dibuat pada commit 90fc8c0 sebelum commit dokumentasi akhir, dengan menyertakan baseline-v3-report.md yang telah diverifikasi.
+
+Arsip merupakan bukti internal dan bukan salinan lengkap environment penelitian.
+
+### Methodological Limitations
+
+- Reference labels: preliminary AI-assisted.
+- Independent human review: not completed.
+- Ground truth finalized: false.
+- Corpus frozen: false.
+- Held-out corpus: false.
+- Candidate execution: false.
+- Dynamic tests executed: false.
+- Summative evaluation: false.
+- Final code-level evaluation policy P-11: pending.
+
+Hasil evaluasi merupakan bukti formatif untuk pengembangan detector v4.
+
+### Next Stage
+
+T3.7.B — Implementasi dan integrasi detector Laravel v4.
+
+Implementasi berikutnya mempertahankan ruleset historis v1, v2, dan v3 serta menggunakan rubrik v4 sebagai dasar pengembangan.
+
+Evaluasi v4 harus menggunakan corpus dan snapshot label acuan yang sama untuk kebutuhan perbandingan baseline eksploratif.
