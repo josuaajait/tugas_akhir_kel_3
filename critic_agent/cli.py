@@ -37,8 +37,10 @@ from .ab_protocol import check_protocol, execute_protocol_pair
 from .ab_final import run_synthetic_pair
 from .ab_report import ab_report
 from .eval_registry import VERSIONS,get_validation_api
-from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES, ANALYZERS, build_prompt_laravel
+from .laravel_profile import PROFILES, LARAVEL_PROFILE, LARAVEL_PROFILES, LARAVEL_V4_PROFILE, ANALYZERS, build_prompt_laravel
+from .laravel_profile_v4 import check_pint_for_v4
 from .pint import PintRunner, DEFAULT_IMAGE as PINT_IMAGE, build_pint_image
+from .pint_v4 import VerifiedPintRunner
 from .readiness_v3 import render_controller, verify_readiness
 
 
@@ -246,7 +248,7 @@ def _main(argv, console) -> int:
     loop.add_argument('--image', default=None)
     loop.add_argument('--max-revisions', type=int, choices=range(4), default=3)
     loop.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE,
-                      help='laravel-12-v3 (default): LOLOS = sesuai spesifikasi dan standar Laravel; laravel-12-v2/v1: ruleset lama; spec-v1: perilaku lama.')
+                      help='laravel-12-v3 (default); laravel-12-v4: profil pengembangan dengan aturan wajib dan saran; laravel-12-v2/v1 dan spec-v1: profil lama.')
     loop.add_argument('--pint-image', default=PINT_IMAGE)
     ab = sub.add_parser('run-ab', help='Jalankan pembanding spesifik/generik FR-20 untuk satu pasangan development.')
     ab.add_argument('spec', type=Path)
@@ -280,6 +282,8 @@ def _main(argv, console) -> int:
         if name == 'analyze':
             child.add_argument('code', type=Path)
             child.add_argument('--php', default='php')
+            child.add_argument('--pint-image', help='Opsional untuk analisis laravel-12-v4 dengan Pint Docker.')
+            child.add_argument('--pint-output', type=Path, default=Path('runs/pint'))
         if name in ('analyze', 'prompt'):
             child.add_argument('--profile', choices=PROFILES, default=LARAVEL_PROFILE)
         if name == 'generate':
@@ -545,7 +549,8 @@ def _main(argv, console) -> int:
             else:
                 runner = DockerRunner(image=args.image or 'critic-laravel:dev', output_root=args.output/'harness', timeout=args.test_timeout)
                 run = run_products
-            style = (PintRunner(image=args.pint_image, output_root=args.output/'pint', timeout=args.test_timeout)
+            style_class = VerifiedPintRunner if args.profile == LARAVEL_V4_PROFILE else PintRunner
+            style = (style_class(image=args.pint_image, output_root=args.output/'pint', timeout=args.test_timeout)
                      if args.profile in LARAVEL_PROFILES else None)
             folder = run(spec, args.output, client, runner, initial_run=args.initial_run,
                          max_revisions=args.max_revisions, profile=args.profile, style_runner=style)
@@ -583,6 +588,18 @@ def _main(argv, console) -> int:
             print(build_prompt_laravel(spec) if args.profile in LARAVEL_PROFILES else build_prompt(spec))
         elif args.command == 'analyze':
             analyzer = ANALYZERS.get(args.profile, analyze)
+            if args.profile == LARAVEL_V4_PROFILE:
+                code = args.code.read_bytes().decode('utf-8')
+                result = analyzer(code, spec, php=args.php)
+                if args.pint_image:
+                    runner = VerifiedPintRunner(image=args.pint_image, output_root=args.pint_output)
+                    check_pint_for_v4(result, code, args.code, spec['controller'], runner)
+                emit(result)
+                if result['mandatory_status'] == 'MANDATORY_CHECK_ERROR' or result['style_status'] == 'ERROR':
+                    return 3
+                return 0 if result['mandatory_status'] == 'MANDATORY_RULES_PASSED' else 1
+            if args.pint_image:
+                raise ValueError('--pint-image pada analyze membutuhkan --profile laravel-12-v4.')
             result = analyzer(args.code.read_text(encoding='utf-8-sig'), spec, php=args.php)
             emit(result)
             return 1 if result['findings'] else 0

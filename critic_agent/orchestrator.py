@@ -18,8 +18,10 @@ from .static import analyze, StaticEnvironmentError
 from .typed_resources import resource_contract
 from .provenance import model_request, run_provenance
 from .console import progress, notice
-from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, ANALYZERS, PROFILES, build_prompt_laravel,
-                              revision_prompt_laravel, combine_findings, build_feedback_laravel, profile_manifest)
+from .laravel_profile import (SPEC_PROFILE, LARAVEL_PROFILES, LARAVEL_V4_PROFILE, ANALYZERS, PROFILES,
+                              build_prompt_laravel, revision_prompt_laravel, combine_findings,
+                              build_feedback_laravel, build_feedback_v4, profile_manifest)
+from .laravel_profile_v4 import check_pint_for_v4
 from .pint import pint_findings
 
 
@@ -92,8 +94,11 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
     if profile not in PROFILES:
         raise ValueError('Profil loop tidak dikenal.')
     laravel = profile in LARAVEL_PROFILES
+    laravel_v4 = profile == LARAVEL_V4_PROFILE
     if laravel and (style_runner is None or ab is not None):
         raise ValueError('Profil laravel membutuhkan runner Pint dan belum mendukung protokol A/B.')
+    if laravel_v4 and not callable(getattr(style_runner, 'preflight', None)):
+        raise ValueError('Profil v4 membutuhkan runner Pint dengan pra-pemeriksaan identitas.')
     if static_analyzer is None:
         static_analyzer = ANALYZERS[profile] if laravel else analyze
     imported = _initial_archive(initial_run, spec, client, allow_format_failure=ab is not None) if initial_run else None
@@ -192,6 +197,16 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                              f'{label}: memeriksa sintaks, struktur, dan aturan standar Laravel...')
                     static = static_analyzer(code, spec)
                     entry['static'] = static
+                    if laravel_v4:
+                        if static['mandatory_status'] == 'MANDATORY_CHECK_ERROR':
+                            raise StaticEnvironmentError('Pemeriksaan wajib v4 mengalami galat lingkungan.')
+                        style = check_pint_for_v4(static, code, candidate, spec['controller'], style_runner)
+                        entry.update(style=style, style_status=style['status'])
+                        current_style_image = style.get('image_id')
+                        if style_image_id is not None and current_style_image not in (None, style_image_id):
+                            raise SandboxError('Identitas image Pint berubah selama loop v4.')
+                        if current_style_image is not None:
+                            style_image_id = current_style_image
                     entry['findings'] = list(static['findings'])
                     if (static['structure_ok'] if laravel else not entry['findings']):
                         progress(f'{label}: menjalankan {expected_tests} test internal di Docker...')
@@ -214,7 +229,17 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                         # Real DockerRunner exposes image so subsequent attempts use the pinned ID.
                         if hasattr(runner, 'image'):
                             runner.image = image_id
-                        if laravel:
+                        if laravel_v4:
+                            passed = dynamic['status'] == 'PASSED_INTERNAL'
+                            style_findings = static['rule_results']['LV-G01']['findings']
+                            other_findings = [f for f in static['findings'] if f.get('check') != 'LV-G01']
+                            entry['findings'] = combine_findings(other_findings, None if passed else dynamic,
+                                                                 style_findings)
+                            if passed and static['mandatory_status'] == 'MANDATORY_RULES_PASSED':
+                                history.update(status='LOLOS', stop_reason='all_checks_passed')
+                            elif not passed:
+                                _write_json(attempt_folder/'dynamic.json', dynamic)
+                        elif laravel:
                             progress(f'{label}: memeriksa gaya kode dengan Laravel Pint di Docker...')
                             style = style_runner.check(candidate, spec['controller'])
                             entry['style'] = style
@@ -239,11 +264,18 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
                             entry['findings'] = collect_findings([], dynamic)
                             _write_json(attempt_folder/'dynamic.json', dynamic)
             if history['status'] == 'RUNNING':
-                if iteration == max_revisions:
+                if laravel_v4 and entry.get('static', {}).get('mandatory_status') == 'MANDATORY_CHECKS_INCOMPLETE' and (
+                        entry['dynamic_status'] != 'FAILED_INTERNAL'):
+                    history.update(status='BELUM LOLOS', stop_reason='mandatory_checks_incomplete')
+                elif iteration == max_revisions:
                     history.update(status='BELUM LOLOS', stop_reason='max_revisions')
                 else:
                     dynamic = entry.get('dynamic')
-                    if laravel:
+                    if laravel_v4:
+                        observed = entry.get('static', {}).get('findings', entry['findings'])
+                        feedback = build_feedback_v4(observed, dynamic if entry['dynamic_status'] == 'FAILED_INTERNAL'
+                                                     else None, iteration)
+                    elif laravel:
                         feedback = build_feedback_laravel(combine_findings(entry['findings'], None, [])
                                                           if code is None or not entry.get('static', {}).get('structure_ok')
                                                           else entry['findings'], iteration)

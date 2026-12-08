@@ -1,4 +1,4 @@
-"""Loop profiles laravel-12-v1/v2/v3: spec conformance AND Laravel standard rules.
+"""Loop profiles for spec conformance and Laravel standard rules.
 
 The initial prompt stays user-like and never mentions "Laravel standards"; Qwen only
 learns the rules through Critic feedback. Signatures follow the official
@@ -11,6 +11,7 @@ import json
 
 from .feedback import collect_findings
 from . import laravel_rules, laravel_rules_v2, laravel_rules_v3
+from . import laravel_profile_v4
 from .pint import TABLE_PATH
 from .prompts import build_prompt
 from .typed_spec import validate_spec
@@ -24,14 +25,16 @@ SPEC_PROFILE = 'spec-v1'
 LARAVEL_V1_PROFILE = laravel_rules.RULESET_ID
 LARAVEL_V2_PROFILE = laravel_rules_v2.RULESET_ID
 LARAVEL_V3_PROFILE = laravel_rules_v3.RULESET_ID
+LARAVEL_V4_PROFILE = laravel_profile_v4.RULESET_ID
 LARAVEL_PROFILE = LARAVEL_V3_PROFILE  # default
-LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE, LARAVEL_V3_PROFILE)
+LARAVEL_PROFILES = (LARAVEL_V1_PROFILE, LARAVEL_V2_PROFILE, LARAVEL_V3_PROFILE, LARAVEL_V4_PROFILE)
 PROFILES = (SPEC_PROFILE,)+LARAVEL_PROFILES
 _RULESETS = {LARAVEL_V1_PROFILE: laravel_rules, LARAVEL_V2_PROFILE: laravel_rules_v2,
-             LARAVEL_V3_PROFILE: laravel_rules_v3}
+             LARAVEL_V3_PROFILE: laravel_rules_v3, LARAVEL_V4_PROFILE: laravel_profile_v4}
 ANALYZERS = {LARAVEL_V1_PROFILE: laravel_rules.analyze_laravel,
              LARAVEL_V2_PROFILE: laravel_rules_v2.analyze_laravel_v2,
-             LARAVEL_V3_PROFILE: laravel_rules_v3.analyze_laravel_v3}
+             LARAVEL_V3_PROFILE: laravel_rules_v3.analyze_laravel_v3,
+             LARAVEL_V4_PROFILE: laravel_profile_v4.analyze_laravel_v4}
 FEEDBACK_LIMIT = 5
 _OLD_SIGNATURES = 'index(), store(Request $request), show($id), update(Request $request, $id), destroy($id).'
 _NEW_SIGNATURES = ('index(), store(Request $request), show(string $id), update(Request $request, string $id), '
@@ -76,8 +79,21 @@ def build_feedback_laravel(findings: list, iteration: int, limit: int = FEEDBACK
             'total_findings': len(findings), 'findings': selected}
 
 
+def build_feedback_v4(static_findings, dynamic, iteration, limit=FEEDBACK_LIMIT):
+    """Prioritize blocking findings and preserve the severity and mixed-rule component."""
+    mandatory = [f for f in static_findings if f.get('severity') == 'MANDATORY' or f.get('source') == 'format']
+    blocking = combine_findings(mandatory, dynamic, [])
+    keys = ('id', 'source', 'check', 'severity', 'violated_part', 'location', 'explanation', 'evidence', 'documentation')
+    selected = [{key: f[key] for key in keys if key in f} for f in blocking[:limit]]
+    return {'iteration': iteration, 'status': 'FAIL' if blocking else 'PASS',
+            'total_findings': len(blocking), 'findings': selected}
+
+
 def profile_manifest(profile=LARAVEL_PROFILE):
     ruleset = _RULESETS[profile]
-    return {'profile': profile, 'ruleset': ruleset.RULESET_ID, 'ruleset_sha256': ruleset.ruleset_sha256(),
-            'pint_table_sha256': hashlib.sha256(TABLE_PATH.read_bytes()).hexdigest(),
-            'feedback_limit': FEEDBACK_LIMIT}
+    manifest = {'profile': profile, 'ruleset': ruleset.RULESET_ID, 'ruleset_sha256': ruleset.ruleset_sha256(),
+                'pint_table_sha256': hashlib.sha256(TABLE_PATH.read_bytes()).hexdigest(),
+                'feedback_limit': FEEDBACK_LIMIT}
+    if profile == LARAVEL_V4_PROFILE:
+        manifest['detector_sources_sha256'] = ruleset.source_hashes()
+    return manifest
