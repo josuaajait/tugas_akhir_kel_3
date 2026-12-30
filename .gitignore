@@ -18,3 +18,11 @@ harness/laravel/.phpunit.result.cache
 
 # Dokumentasi internal disimpan lokal, tidak di repo
 docs/
+
+# Naskah TA dan bahan semhas disimpan lokal, tidak di repo
+/output/
+/naskah/
+/Catatan_Semhas_Critic_Agent.txt
+/Command_Demo_Semhas_Critic_Agent.txt
+/Panduan_Lengkap_Command_Critic_Agent.txt
+/Northwind_4_Tabel_Input_Interaktif.txt
