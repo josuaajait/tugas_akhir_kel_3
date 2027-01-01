@@ -663,6 +663,36 @@ class StartExecutionTests(unittest.TestCase):
                 self.assertTrue(table['history'])
             self.assertTrue((session/'tables'/'members'/'readiness.json').is_file())
 
+    def test_each_unfinished_iteration_waits_for_user_approval(self):
+        from critic_agent.interactive import start_interactive
+        from critic_agent.resources import ResourceDockerRunner
+        # answers after the attempts -> (model calls, stop reason, session status)
+        cases = [(['y'], 1, 'user_stopped', 'BELUM LOLOS'), (['x', 'n', 'y'], 2, 'user_stopped', 'BELUM LOLOS'),
+                 (['n', 'n'], 3, 'max_revisions', 'BELUM LOLOS'), ([EOFError], 1, 'user_cancelled', 'CANCELLED')]
+        for replies, calls, reason, status in cases:
+            with self.subTest(replies=replies), temporary_directory() as tmp:
+                folder = Path(tmp)
+                build = folder/'built'
+                build.mkdir()
+                (build/'build_result.json').write_text(json.dumps({'status': 'BUILT'}))
+                responses = [{'done': True, 'response': f'No PHP code {n}.'} for n in range(3)]
+                with patch('builtins.input', side_effect=answers()+['y']+replies) as asked, \
+                        patch('critic_agent.interactive.doctor', return_value=self.ready()), \
+                        patch('critic_agent.interactive.prepare_base', return_value='critic-laravel:dev'), \
+                        patch('critic_agent.interactive.build_resource', return_value=build), \
+                        patch.object(ResourceDockerRunner, 'check_reference', return_value={
+                            'status': 'READY', 'image_id': 'sha256:'+'a'*64}), \
+                        patch('critic_agent.ollama.OllamaClient.generate', side_effect=responses) as model, \
+                        contextlib.redirect_stderr(io.StringIO()):
+                    result = start_interactive(folder/'sessions', write=lambda text: None, max_revisions=2,
+                                               profile='spec-v1', spec_file=books_file(folder),
+                                               approve_iterations=True)
+                self.assertEqual((model.call_count, asked.call_count), (calls, 2+len(replies)))
+                self.assertEqual(result['status'], status)
+                for name in ('history.json', 'run_manifest.json'):
+                    saved = json.loads((Path(result['run_directory'])/name).read_text())
+                    self.assertEqual((saved['stop_reason'], saved['revision_count']), (reason, calls-1))
+
     def execute(self, *, readiness, expected, profile='spec-v1', style=None):
         from critic_agent.interactive import start_interactive
         from critic_agent.pint import PintRunner
@@ -720,6 +750,28 @@ class StartExecutionTests(unittest.TestCase):
 
 
 class BasePreparationTests(unittest.TestCase):
+    def test_start_build_only_chmods_copied_files_and_keeps_the_contract(self):
+        from critic_agent import typed_resources
+        from critic_agent.interactive import build_resource
+        from critic_agent.spec_input import load_user_specs
+        render = typed_resources.render_resource
+        for spec in load_user_specs(TWO_TABLES_INPUT):  # one legacy spec, one typed spec
+            with self.subTest(table=spec['resource']), temporary_directory() as tmp:
+                def execute(command, **kwargs):
+                    data = {'Id': 'sha256:'+'a'*64, 'Config': {'Entrypoint': ['php', '/opt/critic-entrypoint.php']}}
+                    return subprocess.CompletedProcess(command, 0, json.dumps(data).encode(), b'')
+
+                folder = build_resource(spec, Path(tmp), execute=execute)
+                result = json.loads((folder/'build_result.json').read_text())
+                dockerfile = (folder/'context'/'Dockerfile').read_text()
+                self.assertEqual(result['status'], 'BUILT')
+                self.assertEqual(result['contract_sha256'], typed_resources.resource_contract(spec)['contract_sha256'])
+                self.assertNotIn('a+rX /opt/harness ', dockerfile)
+                for line in dockerfile.splitlines():
+                    if line.startswith('COPY '):  # every copied path is still made readable
+                        self.assertIn(' '+line.split()[-1].rstrip('/'), dockerfile.split('RUN chmod', 1)[1])
+        self.assertIs(typed_resources.render_resource, render)
+
     def test_existing_base_is_reused_and_missing_base_gets_owned_tag(self):
         from critic_agent.interactive import prepare_base
         for exists in (True, False):

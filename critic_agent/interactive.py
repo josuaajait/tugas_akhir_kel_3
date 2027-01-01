@@ -18,7 +18,8 @@ from .doctor import doctor
 from .ollama import OllamaClient
 from .orchestrator import run_resource
 from .process import bounded_run, OutputLimitError
-from .typed_resources import build_resource, ResourceDockerRunner
+from . import typed_resources
+from .typed_resources import ResourceDockerRunner
 from .sandbox import SandboxError
 from .spec import SpecError
 from .spec_input import (GUIDE, SCHEMA, SCHEMA_NAME, SpecProblems,
@@ -209,6 +210,34 @@ def _save(path, data):
     temporary.replace(path)
 
 
+FULL_CHMOD = 'RUN chmod -R a+rX /opt/harness /opt/critic-runtime.php'
+# The base image already made /opt/harness readable; only the copied files need it.
+COPIED_CHMOD = 'RUN chmod -R a+rX '+' '.join(
+    '/opt/harness/'+name for name in ('app', 'database', 'routes', 'tests', 'critic', 'phpunit.xml'))+' /opt/critic-runtime.php'
+
+
+def build_resource(spec, output_root, **kwargs):
+    """Same harness, without copying all of vendor/ into a new layer (minutes per table).
+
+    The Dockerfile is replaced here because resources.py and typed_resources.py are part of
+    the contract fingerprint. Not thread-safe, like typed_resources._dispatching.
+    """
+    render = typed_resources.render_resource
+
+    def render_fast(spec):
+        files = render(spec)
+        if files['Dockerfile'].count(FULL_CHMOD) != 1:
+            raise ValueError('Dockerfile resources.py berubah; langkah chmod perlu ditinjau.')
+        files['Dockerfile'] = files['Dockerfile'].replace(FULL_CHMOD, COPIED_CHMOD)
+        return files
+
+    typed_resources.render_resource = render_fast
+    try:
+        return typed_resources.build_resource(spec, output_root, **kwargs)
+    finally:
+        typed_resources.render_resource = render
+
+
 def _docker(command, folder, name, timeout):
     """Archive each trusted preparation command, including failed/partial output."""
     record = {'command': command, 'timeout_seconds': timeout}
@@ -312,7 +341,7 @@ def ensure_prerequisites(model, *, read, write):
 def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0.2, seed=42,
                       timeout=300, test_timeout=120, build_timeout=600, max_revisions=3,
                       read=None, write=_write, profile=LARAVEL_PROFILE, spec_file=None, open_file=None,
-                      wait=None, precheck=False, database='sqlite'):
+                      wait=None, precheck=False, database='sqlite', approve_iterations=False):
     # Validate CLI options before asking questions or creating any files.
     client = OllamaClient(model=model, temperature=temperature, seed=seed, timeout=timeout)
     if any(not math.isfinite(value) or value <= 0 for value in (test_timeout, build_timeout)):
@@ -349,7 +378,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
                   'configuration': {'model': model, 'options': client.options,
                                     'model_timeout_seconds': timeout, 'test_timeout_seconds': test_timeout,
                                     'build_timeout_seconds': build_timeout, 'max_revisions': max_revisions,
-                                    'profile': profile, 'database': database},
+                                    'profile': profile, 'database': database,
+                                    'approve_iterations': approve_iterations},
                   'created_at': datetime.now(timezone.utc).isoformat()}
         _save(session/'session.json', result)
         write(f'Spesifikasi dan riwayat sesi disimpan di {session}')
@@ -381,6 +411,11 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
                 write(render_attempt(label, entry, code))
             except Exception as exc:  # noqa: BLE001
                 write(f'{label}: tampilan kode tidak dapat dibuat ({exc}). Lihat arsip attempts/.')
+
+        def approve(label, revision):
+            enough = _ask(f"{label} ({entry.get('table', 'controller')}) belum lolos. Sudah cukup? "
+                          f'(y = berhenti di sini, n = lanjut revisi {revision}): ', _yes_no, read, write)
+            return not enough
 
         def stage(name, **values):
             result['stage'] = name
@@ -429,7 +464,8 @@ def start_interactive(output_root, *, model='qwen2.5:7b-instruct', temperature=0
             stage('loop', image_id=runner.image)
             write('Menjalankan Qwen dan loop self-debugging. Setiap percobaan diarsipkan.')
             run = run_resource(spec, folder/'runs', client, runner, max_revisions=max_revisions,
-                               profile=profile, style_runner=style, report=report)
+                               profile=profile, style_runner=style, report=report,
+                               approve=approve if approve_iterations else None)
             history = json.loads((run/'history.json').read_text(encoding='utf-8'))
             entry.update(status=history['status'], stop_reason=history['stop_reason'],
                          revision_count=history['revision_count'], run_directory=str(run.resolve()))

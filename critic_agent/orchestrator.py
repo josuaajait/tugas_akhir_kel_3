@@ -72,7 +72,7 @@ def run_products(spec, output_root, client, runner, *, initial_run=None,
 
 def run_resource(spec, output_root, client, runner, *, initial_run=None,
                  max_revisions=3, static_analyzer=None, ab=None, profile=SPEC_PROFILE, style_runner=None,
-                 report=None):
+                 report=None, approve=None):
     contract = resource_contract(spec)
     if (getattr(runner, 'spec', None) != spec
             or getattr(runner, 'contract_sha256', None) != contract['contract_sha256']
@@ -82,13 +82,14 @@ def run_resource(spec, output_root, client, runner, *, initial_run=None,
                      max_revisions=max_revisions, static_analyzer=static_analyzer,
                      expected_tests=contract['internal_tests'], stage='resource_revision_loop',
                      contract_sha256=contract['contract_sha256'], ab=ab,
-                     profile=profile, style_runner=style_runner, report=report)
+                     profile=profile, style_runner=style_runner, report=report, approve=approve)
 
 
 def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, static_analyzer,
               expected_tests, stage, contract_sha256=None, ab=None, profile=SPEC_PROFILE, style_runner=None,
-              report=None):
-    """report(label, entry, code) is an optional display hook called after each archived attempt."""
+              report=None, approve=None):
+    """report(label, entry, code) is an optional display hook called after each archived attempt.
+    approve(label, next_revision) may return False to stop before the next revision; it never grants LOLOS."""
     if type(max_revisions) is not int or not 0 <= max_revisions <= 3:
         raise ValueError('Batas revisi harus bilangan bulat 0–3.')
     if profile not in PROFILES:
@@ -316,6 +317,11 @@ def _run_loop(spec, output_root, client, runner, *, initial_run, max_revisions, 
             notice(message, 'OK' if history['status'] == 'LOLOS' else 'WARN')
         elif entry['dynamic_status'] != 'reused':
             notice(f"{label}: {len(entry['findings'])} temuan; test dinamis dilewati.", 'WARN')
+        if history['status'] == 'RUNNING' and approve is not None and not approve(label, iteration+1):
+            history.update(status='BELUM LOLOS', stop_reason='user_stopped')
+            _write_json(folder/'history.json', history)
+            with (folder/'run.log').open('a', encoding='utf-8') as log:
+                log.write(f'Stopped by user after attempt {iteration}.\n')
         if history['status'] == 'RUNNING':
             notice(f'Feedback disimpan; melanjutkan ke revisi {iteration+1}.')
         if history['status'] != 'RUNNING':

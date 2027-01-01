@@ -349,7 +349,8 @@ def _main(argv, console) -> int:
                                        profile=args.profile, spec_file=args.spec_file,
                                        open_file=None if args.no_editor or not sys.stdin.isatty() else open_in_editor,
                                        wait=watch_file if sys.stdin.isatty() else None,
-                                       precheck=sys.stdin.isatty(), database=args.db)
+                                       precheck=sys.stdin.isatty(), database=args.db,
+                                       approve_iterations=sys.stdin.isatty())
             for item in result.get('tables') or [result]:
                 if item.get('run_directory') and result['status'] != 'CANCELLED':
                     item.update(loop_summary(Path(item['run_directory'])))
